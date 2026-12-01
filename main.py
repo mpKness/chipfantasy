@@ -3,6 +3,9 @@ import json
 import os
 import webbrowser
 import csv
+import random
+import sys
+import time
 from datetime import datetime, timezone
 from urllib.parse import parse_qs, urlparse
 
@@ -23,7 +26,7 @@ TOKEN_FILE = os.getenv("YAHOO_TOKEN_FILE", "yahoo_token.json")
 # Use the numeric league key from your JSON
 # 461.l.418123 is fantasy football 2025
 # 449.l.979792 is fantasy football 2024
-LEAGUE_KEY = os.getenv("YAHOO_LEAGUE_KEY", "449.l.418123")
+LEAGUE_KEY = os.getenv("YAHOO_LEAGUE_KEY", "461.l.418123")
 # ===========================================================
 
 AUTH_BASE_URL = "https://api.login.yahoo.com/oauth2/request_auth"
@@ -99,24 +102,78 @@ def get_token():
     return do_initial_auth_flow()
 
 
-def yahoo_get(path: str, params=None):
-    token = get_token()
-    oauth = get_oauth_session(token=token)
+# ---------- HTTP: retries, backoff and pacing ----------
 
+# Tunable from the command line (see main()).
+REQUEST_DELAY = 1.0      # seconds to wait between Yahoo API calls
+MAX_RETRIES = 5          # retries after the first attempt
+BACKOFF_BASE = 2.0       # first retry waits ~2s, then 4s, 8s, ... (plus jitter)
+BACKOFF_MAX = 60.0       # never wait longer than this between retries
+RETRY_STATUSES = {429, 500, 502, 503, 504, 999}  # 999 = Yahoo's "slow down" code
+
+_oauth_session = None
+_last_request_at = 0.0
+
+
+def _get_session() -> OAuth2Session:
+    """Build the OAuth session once and reuse it (it refreshes its own token)."""
+    global _oauth_session
+    if _oauth_session is None:
+        _oauth_session = get_oauth_session(token=get_token())
+    return _oauth_session
+
+
+def _pace():
+    """Sleep so consecutive API calls are at least REQUEST_DELAY seconds apart."""
+    global _last_request_at
+    wait = REQUEST_DELAY - (time.monotonic() - _last_request_at)
+    if wait > 0:
+        time.sleep(wait)
+    _last_request_at = time.monotonic()
+
+
+def _backoff_seconds(attempt: int, resp=None) -> float:
+    if resp is not None:
+        retry_after = resp.headers.get("Retry-After")
+        if retry_after and retry_after.isdigit():
+            return min(float(retry_after), BACKOFF_MAX)
+    delay = BACKOFF_BASE * (2 ** attempt)
+    return min(delay, BACKOFF_MAX) + random.uniform(0, 1)
+
+
+def yahoo_get(path: str, params=None):
     url = f"{FANTASY_ENDPOINT}{path}"
-    params = params or {}
+    params = dict(params or {})
     params["format"] = "json"  # force JSON
 
-    resp = oauth.get(url, params=params)
+    for attempt in range(MAX_RETRIES + 1):
+        _pace()
+        try:
+            resp = _get_session().get(url, params=params, timeout=30)
+        except (requests.ConnectionError, requests.Timeout) as e:
+            if attempt == MAX_RETRIES:
+                raise
+            wait = _backoff_seconds(attempt)
+            print(f"  Network error ({e.__class__.__name__}), retrying in {wait:.1f}s "
+                  f"[{attempt + 1}/{MAX_RETRIES}]")
+            time.sleep(wait)
+            continue
 
-    if not resp.ok:
+        if resp.ok:
+            return resp.json()
+
+        if resp.status_code in RETRY_STATUSES and attempt < MAX_RETRIES:
+            wait = _backoff_seconds(attempt, resp)
+            print(f"  HTTP {resp.status_code} from Yahoo, retrying in {wait:.1f}s "
+                  f"[{attempt + 1}/{MAX_RETRIES}]")
+            time.sleep(wait)
+            continue
+
         print("Request failed:", resp.status_code)
         print("Content-Type:", resp.headers.get("Content-Type"))
         print("Body (first 500 chars):")
         print(resp.text[:500])
         resp.raise_for_status()
-
-    return resp.json()
 
 
 def get_league_scoreboard(league_key: str, week: int):
@@ -402,64 +459,171 @@ def write_players_csv(rows, out_path: str):
             w.writerow({k: r.get(k) for k in fieldnames})
 
 
-def main():
-    ap = argparse.ArgumentParser(description="Export Yahoo Fantasy Football weekly matchup + player performance")
-    ap.add_argument("--week", type=int, required=True, help="Week number to export (e.g. 1)")
-    ap.add_argument("--league-key", type=str, default=LEAGUE_KEY, help="Yahoo league key (default from env/config)")
-    ap.add_argument("--matchups-out", type=str, default=None, help="Matchups CSV path")
-    ap.add_argument("--players-out", type=str, default=None, help="Players CSV path")
-    ap.add_argument("--dump", action="store_true", help="Dump raw league scoreboard JSON")
-    args = ap.parse_args()
+def get_league_meta(league_key: str) -> dict:
+    """League metadata: season, start_week, end_week, current_week, is_finished, ..."""
+    data = yahoo_get(f"/league/{league_key}", params={})
+    league = data["fantasy_content"]["league"]
+    return league[0] if isinstance(league, list) else league
 
-    matchups_out = args.matchups_out or f"yahoo_week_{args.week}.csv"
-    players_out = args.players_out or f"yahoo_week_{args.week}_players.csv"
 
-    data = get_league_scoreboard(args.league_key, args.week)
+def parse_weeks(spec: str):
+    """Turn '1-17', '1,3,5-8' or '4' into a sorted list of unique week numbers."""
+    weeks = set()
+    for part in spec.split(","):
+        part = part.strip()
+        if not part:
+            continue
+        if "-" in part:
+            lo, hi = part.split("-", 1)
+            lo, hi = int(lo), int(hi)
+            if lo > hi:
+                raise argparse.ArgumentTypeError(f"Bad week range '{part}' (start is after end)")
+            weeks.update(range(lo, hi + 1))
+        else:
+            weeks.add(int(part))
+    if not weeks or min(weeks) < 1:
+        raise argparse.ArgumentTypeError(f"Bad --weeks value '{spec}'")
+    return sorted(weeks)
 
-    if args.dump:
-        with open(f"raw_week_{args.week}.json", "w", encoding="utf-8") as f:
+
+def season_weeks(league_key: str):
+    """All weeks of the league's season that have been played (or are in progress)."""
+    meta = get_league_meta(league_key)
+    start = int(meta.get("start_week") or 1)
+    end = int(meta.get("end_week") or 17)
+    if str(meta.get("is_finished")) != "1" and meta.get("current_week"):
+        end = min(end, int(meta["current_week"]))
+    print(f"Season {meta.get('season', '?')} ({meta.get('name', league_key)}): weeks {start}-{end}")
+    return list(range(start, end + 1)), meta.get("season")
+
+
+def export_week(league_key: str, week: int, dump: bool = False):
+    """Fetch one week and return (matchup_rows, player_rows)."""
+    data = get_league_scoreboard(league_key, week)
+
+    if dump:
+        with open(f"raw_week_{week}.json", "w", encoding="utf-8") as f:
             json.dump(data, f, indent=2)
-        print(f"Wrote raw_week_{args.week}.json")
+        print(f"Wrote raw_week_{week}.json")
 
-    try:
-        matchups = parse_scoreboard(data, args.week)
-    except ScoreboardParseError as e:
-        raise SystemExit(f"Error: {e}")
+    # 1) Matchup summary + team keys for the player export
+    matchups = parse_scoreboard(data, week)
 
-    # 1) Matchup summary CSV
-    write_matchups_csv(matchups, matchups_out)
-    print(f"Wrote {len(matchups)} rows to {matchups_out}")
-
-    # 2) Player performance CSV
-    all_player_rows = []
+    # 2) Player performance
+    player_rows = []
     for m in matchups:
         for team_name, team_key, opp_name in [
             (m["team1"], m["team1_key"], m["team2"]),
             (m["team2"], m["team2_key"], m["team1"]),
         ]:
-            roster_stats_json = get_team_roster_with_weekly_points(team_key, args.week)
+            roster_stats_json = get_team_roster_with_weekly_points(team_key, week)
             team_player_rows = parse_team_players_from_roster_stats(
-                roster_stats_json, args.week, team_name=team_name, team_key=team_key
+                roster_stats_json, week, team_name=team_name, team_key=team_key
             )
 
             # attach matchup context
             for r in team_player_rows:
                 r["matchup_index"] = m["matchup_index"]
                 r["opponent_name"] = opp_name
-                all_player_rows.append(r)
+                player_rows.append(r)
 
             print(f"  Team '{team_name}' ({team_key}): {len(team_player_rows)} players")
 
     # Sort: group by team, players in lineup order (QB, WR, RB, TE, FLEX, K, DEF,
     # then bench), keeping Yahoo's order within a slot.
-    all_player_rows.sort(key=lambda r: (
+    player_rows.sort(key=lambda r: (
         r["team_name"], lineup_sort_key(r["roster_slot"]), r["roster_order"]
     ))
 
-    write_players_csv(all_player_rows, players_out)
-    print(f"Wrote {len(all_player_rows)} rows to {players_out}")
+    return matchups, player_rows
 
+
+def _weeks_label(weeks):
+    if weeks == list(range(weeks[0], weeks[-1] + 1)):
+        return f"{weeks[0]}-{weeks[-1]}" if len(weeks) > 1 else str(weeks[0])
+    return "_".join(str(w) for w in weeks)
+
+
+def main():
+    global REQUEST_DELAY, MAX_RETRIES
+
+    ap = argparse.ArgumentParser(description="Export Yahoo Fantasy Football weekly matchup + player performance")
+    which = ap.add_mutually_exclusive_group(required=True)
+    which.add_argument("--week", type=int, help="Single week to export (e.g. 1)")
+    which.add_argument("--weeks", type=parse_weeks, help="Weeks to export, e.g. 1-17 or 1,3,5-8")
+    which.add_argument("--season", action="store_true",
+                       help="Export every played week of the league's season (read from Yahoo)")
+    ap.add_argument("--league-key", type=str, default=LEAGUE_KEY, help="Yahoo league key (default from env/config)")
+    ap.add_argument("--matchups-out", type=str, default=None, help="Matchups CSV path")
+    ap.add_argument("--players-out", type=str, default=None, help="Players CSV path")
+    ap.add_argument("--per-week", action="store_true",
+                    help="With --weeks/--season, also write the usual per-week CSVs")
+    ap.add_argument("--delay", type=float, default=REQUEST_DELAY,
+                    help=f"Seconds to pause between Yahoo API calls (default {REQUEST_DELAY})")
+    ap.add_argument("--retries", type=int, default=MAX_RETRIES,
+                    help=f"Retries per API call on rate limits / server errors (default {MAX_RETRIES})")
+    ap.add_argument("--dump", action="store_true", help="Dump raw league scoreboard JSON")
+    args = ap.parse_args()
+
+    REQUEST_DELAY = max(0.0, args.delay)
+    MAX_RETRIES = max(0, args.retries)
+
+    # ----- Single week: same files and behaviour as before -----
+    if args.week is not None:
+        matchups_out = args.matchups_out or f"yahoo_week_{args.week}.csv"
+        players_out = args.players_out or f"yahoo_week_{args.week}_players.csv"
+
+        try:
+            matchup_rows, player_rows = export_week(args.league_key, args.week, dump=args.dump)
+        except ScoreboardParseError as e:
+            raise SystemExit(f"Error: {e}")
+
+        write_matchups_csv(matchup_rows, matchups_out)
+        print(f"Wrote {len(matchup_rows)} rows to {matchups_out}")
+        write_players_csv(player_rows, players_out)
+        print(f"Wrote {len(player_rows)} rows to {players_out}")
+        print("Export time:", datetime.now(timezone.utc).isoformat())
+        return
+
+    # ----- Multiple weeks: one combined CSV for matchups and one for players -----
+    if args.season:
+        weeks, season = season_weeks(args.league_key)
+        label = f"season_{season}" if season else f"season_{args.league_key.replace('.', '_')}"
+    else:
+        weeks = args.weeks
+        label = f"weeks_{_weeks_label(weeks)}"
+
+    matchups_out = args.matchups_out or f"yahoo_{label}.csv"
+    players_out = args.players_out or f"yahoo_{label}_players.csv"
+
+    all_matchups, all_players, failed = [], [], []
+    for i, week in enumerate(weeks, 1):
+        print(f"Week {week} ({i}/{len(weeks)})")
+        try:
+            matchup_rows, player_rows = export_week(args.league_key, week, dump=args.dump)
+        except Exception as e:
+            # Keep going so one bad week doesn't throw away the rest of the season.
+            print(f"  !! Week {week} failed: {e}")
+            failed.append(week)
+            continue
+
+        all_matchups.extend(matchup_rows)
+        all_players.extend(player_rows)
+
+        if args.per_week:
+            write_matchups_csv(matchup_rows, f"yahoo_week_{week}.csv")
+            write_players_csv(player_rows, f"yahoo_week_{week}_players.csv")
+
+    write_matchups_csv(all_matchups, matchups_out)
+    print(f"Wrote {len(all_matchups)} rows to {matchups_out}")
+    write_players_csv(all_players, players_out)
+    print(f"Wrote {len(all_players)} rows to {players_out}")
     print("Export time:", datetime.now(timezone.utc).isoformat())
+
+    if failed:
+        print(f"WARNING: these weeks failed and are missing from the CSVs: {failed}")
+        print(f"Re-run just those with: python main.py --weeks {','.join(map(str, failed))}")
+        sys.exit(1)
 
 
 if __name__ == "__main__":

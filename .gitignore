@@ -1,0 +1,16 @@
+# Secrets and credentials
+env.sh
+yahoo_token.json
+
+# Script output
+yahoo_week_*.csv
+raw_week_*.json
+raw_roster_stats_*.json
+debug_nfl_games.json
+my_nfl_leagues.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
