@@ -171,8 +171,18 @@ def yahoo_get(path: str, params=None):
 
         print("Request failed:", resp.status_code)
         print("Content-Type:", resp.headers.get("Content-Type"))
-        print("Body (first 500 chars):")
-        print(resp.text[:500])
+        print("Body (first 2000 chars):")
+        print(resp.text[:2000])
+        if resp.status_code in (401, 403):
+            print()
+            print("Yahoo refused this login. Usually one of these:")
+            print(f"  - The token in {TOKEN_FILE} is stale or came from another app or account.")
+            print(f"    Delete {TOKEN_FILE} and run again to log in fresh.")
+            print("  - Your Yahoo app (developer.yahoo.com/apps) doesn't have the")
+            print("    'Fantasy Sports' API permission turned on. Turn it on (Read), then")
+            print(f"    delete {TOKEN_FILE} and log in again.")
+            print("  - YAHOO_CLIENT_ID / YAHOO_CLIENT_SECRET aren't set in this terminal,")
+            print("    or belong to a different app than the token.")
         resp.raise_for_status()
 
 
