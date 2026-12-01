@@ -124,75 +124,123 @@ def get_league_scoreboard(league_key: str, week: int):
     return yahoo_get(path, params={"week": str(week)})
 
 
-# ---------- Matchup parsing (your working exact-path version) ----------
+# ---------- Scoreboard parsing ----------
 
-def scoreboard_to_rows(scoreboard_json, week: int):
-    rows = []
+class ScoreboardParseError(RuntimeError):
+    """Raised when Yahoo's scoreboard JSON is missing something we rely on."""
 
-    league_list = scoreboard_json["fantasy_content"]["league"]
-    scoreboard = league_list[1]["scoreboard"]
-    scoreboard_block = scoreboard["0"]
-    matchups = scoreboard_block["matchups"]
 
-    for matchup_index, matchup_entry in matchups.items():
-        if not matchup_index.isdigit():
-            continue
+def _team_field(team, field: str, matchup_number: int):
+    """Pull a field like "name" or "team_key" out of a team's metadata list."""
+    meta = team[0] if isinstance(team, list) and team else None
+    if isinstance(meta, list):
+        for item in meta:
+            if isinstance(item, dict) and field in item:
+                return item[field]
+    raise ScoreboardParseError(
+        f"Matchup {matchup_number}: a team has no '{field}' in its metadata. "
+        "Rerun with --dump and check raw_week_<N>.json."
+    )
 
-        matchup = matchup_entry["matchup"]
-        teams_container = matchup["0"]["teams"]
 
-        teams = []
-        for team_index, team_entry in teams_container.items():
-            if team_index.isdigit():
-                teams.append(team_entry["team"])
+def _team_points(team, team_name: str, matchup_number: int) -> float:
+    for part in team[1:] if isinstance(team, list) else []:
+        if isinstance(part, dict) and "team_points" in part:
+            try:
+                return float(part["team_points"]["total"])
+            except (KeyError, TypeError, ValueError):
+                break
+    raise ScoreboardParseError(
+        f"Matchup {matchup_number}: could not read team_points.total for '{team_name}'."
+    )
 
+
+def parse_scoreboard(scoreboard_json, week: int):
+    """
+    Parse the league scoreboard into one dict per matchup:
+      {week, matchup_index, team1, team1_key, team1_points,
+       team2, team2_key, team2_points, winner}
+    """
+    try:
+        league_list = scoreboard_json["fantasy_content"]["league"]
+        matchups = league_list[1]["scoreboard"]["0"]["matchups"]
+    except (KeyError, IndexError, TypeError) as e:
+        raise ScoreboardParseError(
+            f"Week {week}: scoreboard response doesn't have the expected "
+            f"fantasy_content.league[1].scoreboard.0.matchups path (missing {e}). "
+            "Check the league key and week, or rerun with --dump."
+        ) from e
+
+    out = []
+    for matchup_index in sorted((k for k in matchups if str(k).isdigit()), key=int):
+        matchup_number = int(matchup_index) + 1
+        try:
+            teams_container = matchups[matchup_index]["matchup"]["0"]["teams"]
+        except (KeyError, TypeError) as e:
+            raise ScoreboardParseError(
+                f"Week {week}, matchup {matchup_number}: no teams found (missing {e})."
+            ) from e
+
+        teams = [entry["team"] for k, entry in teams_container.items() if str(k).isdigit()]
         if len(teams) != 2:
+            print(f"Warning: week {week}, matchup {matchup_number} has {len(teams)} teams; skipping.")
             continue
 
-        t1, t2 = teams
+        parsed = []
+        for team in teams:
+            name = _team_field(team, "name", matchup_number)
+            parsed.append({
+                "name": name,
+                "key": _team_field(team, "team_key", matchup_number),
+                "points": _team_points(team, name, matchup_number),
+            })
+        t1, t2 = parsed
 
-        t1_meta = t1[0]
-        t1_score = t1[1]
-        team1_name = next(x["name"] for x in t1_meta if isinstance(x, dict) and "name" in x)
-        team1_points = float(t1_score["team_points"]["total"])
-
-        t2_meta = t2[0]
-        t2_score = t2[1]
-        team2_name = next(x["name"] for x in t2_meta if isinstance(x, dict) and "name" in x)
-        team2_points = float(t2_score["team_points"]["total"])
-
-        if team1_points > team2_points:
-            winner = team1_name
-        elif team2_points > team1_points:
-            winner = team2_name
+        if t1["points"] > t2["points"]:
+            winner = t1["name"]
+        elif t2["points"] > t1["points"]:
+            winner = t2["name"]
         else:
             winner = "TIE"
 
-        rows.append(
-            {
-                "week": week,
-                "matchup_index": int(matchup_index) + 1,
-                "team1": team1_name,
-                "team1_points": team1_points,
-                "team2": team2_name,
-                "team2_points": team2_points,
-                "winner": winner,
-            }
-        )
+        out.append({
+            "week": week,
+            "matchup_index": matchup_number,
+            "team1": t1["name"],
+            "team1_key": t1["key"],
+            "team1_points": t1["points"],
+            "team2": t2["name"],
+            "team2_key": t2["key"],
+            "team2_points": t2["points"],
+            "winner": winner,
+        })
 
-    return rows
+    return out
 
 
 def write_matchups_csv(rows, out_path: str):
     fieldnames = ["week", "matchup_index", "team1", "team1_points", "team2", "team2_points", "winner"]
     with open(out_path, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=fieldnames)
+        w = csv.DictWriter(f, fieldnames=fieldnames, extrasaction="ignore")
         w.writeheader()
         for r in rows:
             w.writerow(r)
 
 
-# ---------- NEW: Player export (roster + weekly player_points) ----------
+# ---------- Player export (roster + weekly player_points) ----------
+
+# Yahoo's lineup order. Slots not listed here (e.g. leagues with custom
+# positions) sort after starters but before the bench.
+LINEUP_SLOT_ORDER = ["QB", "WR", "RB", "TE", "W/R/T", "W/R", "W/T", "Q/W/R/T", "K", "DEF", "D"]
+_BENCH_SLOT_ORDER = ["BN", "IR", "IL", ""]
+
+
+def lineup_sort_key(slot: str):
+    if slot in LINEUP_SLOT_ORDER:
+        return LINEUP_SLOT_ORDER.index(slot)
+    if slot in _BENCH_SLOT_ORDER:
+        return 100 + _BENCH_SLOT_ORDER.index(slot)
+    return 50
 
 def _walk(node):
     if isinstance(node, dict):
@@ -216,58 +264,6 @@ def _coerce_float(x):
         return float(x)
     except Exception:
         return None
-
-
-def extract_team_key_from_team(team_obj):
-    # team_obj[0] is list of dicts that includes {"team_key": "..."}
-    meta = team_obj[0]
-    for item in meta:
-        if isinstance(item, dict) and "team_key" in item:
-            return item["team_key"]
-    return None
-
-
-def get_matchups_with_team_context(scoreboard_json, week: int):
-    """
-    Returns list of:
-      {matchup_index, team1_name, team1_key, team2_name, team2_key}
-    """
-    league_list = scoreboard_json["fantasy_content"]["league"]
-    scoreboard = league_list[1]["scoreboard"]
-    matchups = scoreboard["0"]["matchups"]
-
-    out = []
-    for matchup_index, matchup_entry in matchups.items():
-        if not matchup_index.isdigit():
-            continue
-
-        matchup = matchup_entry["matchup"]
-        teams_container = matchup["0"]["teams"]
-
-        teams = []
-        for team_index, team_entry in teams_container.items():
-            if team_index.isdigit():
-                teams.append(team_entry["team"])
-
-        if len(teams) != 2:
-            continue
-
-        t1, t2 = teams
-        t1_name = next(x["name"] for x in t1[0] if isinstance(x, dict) and "name" in x)
-        t2_name = next(x["name"] for x in t2[0] if isinstance(x, dict) and "name" in x)
-        t1_key = extract_team_key_from_team(t1)
-        t2_key = extract_team_key_from_team(t2)
-
-        out.append({
-            "week": week,
-            "matchup_index": int(matchup_index) + 1,
-            "team1_name": t1_name,
-            "team1_key": t1_key,
-            "team2_name": t2_name,
-            "team2_key": t2_key,
-        })
-
-    return out
 
 
 def get_team_roster_with_weekly_points(team_key: str, week: int):
@@ -316,7 +312,7 @@ def parse_team_players_from_roster_stats(roster_stats_json, week: int, team_name
         return []
 
     rows = []
-    for entry in _iter_numeric_dict(players_container):
+    for roster_order, entry in enumerate(_iter_numeric_dict(players_container)):
         if not isinstance(entry, dict):
             continue
         player = entry.get("player")
@@ -379,19 +375,10 @@ def parse_team_players_from_roster_stats(roster_stats_json, week: int, team_name
             "roster_slot": roster_slot,
             "is_starter": 1 if is_starter else 0,
             "points": points,
+            "roster_order": roster_order,
         })
 
     return rows
-
-def get_nfl_game_keys():
-    path = "/users;use_login=1/games;game_codes=nfl"
-    data = yahoo_get(path, params={})
-    return data
-
-def get_my_nfl_leagues():
-    # Shows leagues you're in; includes league_key + name + season/game_key
-    path = "/users;use_login=1/games;game_codes=nfl/leagues"
-    return yahoo_get(path, params={})
 
 def write_players_csv(rows, out_path: str):
     fieldnames = [
@@ -434,30 +421,23 @@ def main():
             json.dump(data, f, indent=2)
         print(f"Wrote raw_week_{args.week}.json")
 
+    try:
+        matchups = parse_scoreboard(data, args.week)
+    except ScoreboardParseError as e:
+        raise SystemExit(f"Error: {e}")
+
     # 1) Matchup summary CSV
-    matchup_rows = scoreboard_to_rows(data, args.week)
-    write_matchups_csv(matchup_rows, matchups_out)
-    print(f"Wrote {len(matchup_rows)} rows to {matchups_out}")
+    write_matchups_csv(matchups, matchups_out)
+    print(f"Wrote {len(matchups)} rows to {matchups_out}")
 
     # 2) Player performance CSV
-    matchups = get_matchups_with_team_context(data, args.week)
-
     all_player_rows = []
     for m in matchups:
         for team_name, team_key, opp_name in [
-            (m["team1_name"], m["team1_key"], m["team2_name"]),
-            (m["team2_name"], m["team2_key"], m["team1_name"]),
+            (m["team1"], m["team1_key"], m["team2"]),
+            (m["team2"], m["team2_key"], m["team1"]),
         ]:
             roster_stats_json = get_team_roster_with_weekly_points(team_key, args.week)
-
-            # Optional: dump one team roster+stats to inspect
-            # (uncomment if you need it)
-            # fname = f"raw_roster_stats_{team_key.replace('.', '_')}_week_{args.week}.json"
-            # if not os.path.exists(fname):
-            #     with open(fname, "w", encoding="utf-8") as f:
-            #         json.dump(roster_stats_json, f, indent=2)
-            #     print("Wrote", fname)
-
             team_player_rows = parse_team_players_from_roster_stats(
                 roster_stats_json, args.week, team_name=team_name, team_key=team_key
             )
@@ -470,22 +450,17 @@ def main():
 
             print(f"  Team '{team_name}' ({team_key}): {len(team_player_rows)} players")
 
-    # Sort: group by team, starters first, then roster slot, then name
-    all_player_rows.sort(key=lambda r: (r["team_name"], -r["is_starter"], r["roster_slot"], r["player_name"]))
+    # Sort: group by team, players in lineup order (QB, WR, RB, TE, FLEX, K, DEF,
+    # then bench), keeping Yahoo's order within a slot.
+    all_player_rows.sort(key=lambda r: (
+        r["team_name"], lineup_sort_key(r["roster_slot"]), r["roster_order"]
+    ))
 
     write_players_csv(all_player_rows, players_out)
     print(f"Wrote {len(all_player_rows)} rows to {players_out}")
 
     print("Export time:", datetime.now(timezone.utc).isoformat())
 
-    #data = get_nfl_game_keys()
-    #with open("debug_nfl_games.json", "w") as f:
-    #    json.dump(data, f, indent=2)
-
-    #data = get_my_nfl_leagues()
-    #with open("my_nfl_leagues.json", "w", encoding="utf-8") as f:
-    #    json.dump(data, f, indent=2)
-    #print("Wrote my_nfl_leagues.json")
 
 if __name__ == "__main__":
     main()
