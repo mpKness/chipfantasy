@@ -466,6 +466,56 @@ def get_league_meta(league_key: str) -> dict:
     return league[0] if isinstance(league, list) else league
 
 
+# ---------- League lookup (--list-leagues) ----------
+
+def list_my_nfl_leagues():
+    """
+    Ask Yahoo for every NFL season the logged-in user has played and the
+    leagues in each, so you don't have to guess the season's game number.
+    Returns (games, leagues): games are {season, game_key}, leagues are
+    {season, name, league_key, league_id}.
+    """
+    data = yahoo_get("/users;use_login=1/games;game_codes=nfl/leagues", params={})
+
+    games, leagues = {}, {}
+    for node in _walk(data):
+        if "game_key" in node and "season" in node:
+            games[str(node["game_key"])] = {
+                "season": str(node["season"]),
+                "game_key": str(node["game_key"]),
+            }
+        if "league_key" in node and "name" in node:
+            leagues[node["league_key"]] = {
+                "season": str(node.get("season", "")),
+                "name": node["name"],
+                "league_key": node["league_key"],
+                "league_id": str(node.get("league_id", "")),
+            }
+
+    by_season = lambda r: (r["season"], r.get("name", ""))
+    return sorted(games.values(), key=by_season), sorted(leagues.values(), key=by_season)
+
+
+def print_my_nfl_leagues():
+    games, leagues = list_my_nfl_leagues()
+
+    print("NFL seasons on your Yahoo account (season -> game number):")
+    for g in games:
+        print(f"  {g['season']}  {g['game_key']}")
+    print()
+
+    if not leagues:
+        print("No NFL leagues found for this Yahoo login.")
+        print("Make sure you authorized with the Yahoo account that is in the league.")
+        return
+
+    print(f"{'Season':<8}{'League key':<20}{'League ID':<12}Name")
+    for lg in leagues:
+        print(f"{lg['season']:<8}{lg['league_key']:<20}{lg['league_id']:<12}{lg['name']}")
+    print()
+    print("Use the league key with --league-key, or set YAHOO_LEAGUE_KEY to it.")
+
+
 def parse_weeks(spec: str):
     """Turn '1-17', '1,3,5-8' or '4' into a sorted list of unique week numbers."""
     weeks = set()
@@ -548,11 +598,13 @@ def main():
     global REQUEST_DELAY, MAX_RETRIES
 
     ap = argparse.ArgumentParser(description="Export Yahoo Fantasy Football weekly matchup + player performance")
-    which = ap.add_mutually_exclusive_group(required=True)
+    which = ap.add_mutually_exclusive_group()
     which.add_argument("--week", type=int, help="Single week to export (e.g. 1)")
     which.add_argument("--weeks", type=parse_weeks, help="Weeks to export, e.g. 1-17 or 1,3,5-8")
     which.add_argument("--season", action="store_true",
                        help="Export every played week of the league's season (read from Yahoo)")
+    which.add_argument("--list-leagues", action="store_true",
+                       help="List your NFL leagues for every season with their full league keys, then exit")
     ap.add_argument("--league-key", type=str, default=LEAGUE_KEY, help="Yahoo league key (default from env/config)")
     ap.add_argument("--matchups-out", type=str, default=None, help="Matchups CSV path")
     ap.add_argument("--players-out", type=str, default=None, help="Players CSV path")
@@ -567,6 +619,13 @@ def main():
 
     REQUEST_DELAY = max(0.0, args.delay)
     MAX_RETRIES = max(0, args.retries)
+
+    if args.list_leagues:
+        print_my_nfl_leagues()
+        return
+
+    if args.week is None and args.weeks is None and not args.season:
+        ap.error("one of --week, --weeks, --season or --list-leagues is required")
 
     # ----- Single week: same files and behaviour as before -----
     if args.week is not None:
