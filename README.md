@@ -58,6 +58,14 @@ Options:
 
 Set `YAHOO_LEAGUE_KEY` in env.sh to change which league the data is pulled from, then rerun `source env.sh`. If it isn't set, the script defaults to the 2025 league.
 
+Yahoo gives a league a new ID every season, and the key also starts with that season's game number, so the key changes every year. To look up the right one, run:
+
+```
+python main.py --list-leagues
+```
+
+It prints each NFL season on your Yahoo account with its game number, then every league you're in with its full key (for example `461.l.418123`). Copy the key for the season you want into `YAHOO_LEAGUE_KEY` or pass it with `--league-key`.
+
 Both of these are for the Bottle Drop league:
 
 - `461.l.418123` is fantasy football 2025
