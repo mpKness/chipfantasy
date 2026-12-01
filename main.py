@@ -26,7 +26,7 @@ TOKEN_FILE = os.getenv("YAHOO_TOKEN_FILE", "yahoo_token.json")
 # Use the numeric league key from your JSON
 # 461.l.418123 is fantasy football 2025
 # 449.l.979792 is fantasy football 2024
-LEAGUE_KEY = os.getenv("YAHOO_LEAGUE_KEY", "449.l.418123")
+LEAGUE_KEY = os.getenv("YAHOO_LEAGUE_KEY", "461.l.418123")
 # ===========================================================
 
 AUTH_BASE_URL = "https://api.login.yahoo.com/oauth2/request_auth"
