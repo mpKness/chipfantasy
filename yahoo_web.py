@@ -1,0 +1,351 @@
+"""
+Web fallback for main.py: reads Yahoo's own league pages (as you, logged in)
+instead of the Fantasy API, and returns rows in the same shape main.py writes.
+
+Login: paste the Cookie header from your browser into yahoo_cookie.txt.
+See README.md, "Web mode", for the exact steps.
+"""
+
+import os
+import random
+import re
+import time
+
+import requests
+
+try:
+    from bs4 import BeautifulSoup
+except ImportError:  # pragma: no cover - friendly message instead of a traceback
+    BeautifulSoup = None
+
+BASE = "https://football.fantasysports.yahoo.com/f1"
+USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
+
+REQUEST_DELAY = 1.5
+MAX_RETRIES = 3
+
+
+class WebLoginError(RuntimeError):
+    """Yahoo sent us to the sign-in page: the cookie is missing or expired."""
+
+
+class WebParseError(RuntimeError):
+    """A page didn't look the way the parser expects."""
+
+
+# ---------- Session ----------
+
+def load_cookie(path: str) -> str:
+    if not os.path.exists(path):
+        raise WebLoginError(
+            f"No cookie file at {path}. Copy the Cookie header from your browser "
+            "into that file (see README, 'Web mode')."
+        )
+    with open(path, "r", encoding="utf-8") as f:
+        raw = f.read().strip()
+    # Accept either the bare value or a pasted "cookie: ..." / "Cookie: ..." line.
+    raw = re.sub(r"^\s*cookie\s*:\s*", "", raw, flags=re.I)
+    raw = " ".join(raw.split())
+    if "=" not in raw:
+        raise WebLoginError(f"{path} doesn't look like a Cookie header (no name=value pairs).")
+    return raw
+
+
+class YahooWeb:
+    def __init__(self, league_id: str, cookie_file: str, save_html_dir: str = None,
+                 delay: float = REQUEST_DELAY, retries: int = MAX_RETRIES):
+        if BeautifulSoup is None:
+            raise SystemExit("Web mode needs BeautifulSoup: pip install -r requirements.txt")
+        self.league_id = str(league_id)
+        self.save_html_dir = save_html_dir
+        self.delay = delay
+        self.retries = retries
+        self._last = 0.0
+        self.s = requests.Session()
+        self.s.headers.update({
+            "User-Agent": USER_AGENT,
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-US,en;q=0.9",
+            "Cookie": load_cookie(cookie_file),
+        })
+
+    def _pace(self):
+        wait = self.delay - (time.monotonic() - self._last)
+        if wait > 0:
+            time.sleep(wait + random.uniform(0, 0.5))
+        self._last = time.monotonic()
+
+    def get_html(self, path: str, params=None, save_as: str = None) -> str:
+        url = f"{BASE}/{self.league_id}{path}"
+        for attempt in range(self.retries + 1):
+            self._pace()
+            try:
+                resp = self.s.get(url, params=params, timeout=30, allow_redirects=True)
+            except (requests.ConnectionError, requests.Timeout) as e:
+                if attempt == self.retries:
+                    raise
+                print(f"  Network error ({e.__class__.__name__}), retrying...")
+                time.sleep(2 * (2 ** attempt))
+                continue
+
+            if "login.yahoo.com" in resp.url or "Sign in to Yahoo" in resp.text[:20000]:
+                raise WebLoginError(
+                    "Yahoo sent the request to its sign-in page, so the cookie is missing or "
+                    "expired. Copy a fresh Cookie header into your cookie file and try again."
+                )
+            if resp.status_code in (429, 500, 502, 503, 504, 999) and attempt < self.retries:
+                wait = 5 * (2 ** attempt)
+                print(f"  HTTP {resp.status_code} from Yahoo, retrying in {wait}s")
+                time.sleep(wait)
+                continue
+            resp.raise_for_status()
+
+            if self.save_html_dir and save_as:
+                os.makedirs(self.save_html_dir, exist_ok=True)
+                with open(os.path.join(self.save_html_dir, save_as), "w", encoding="utf-8") as f:
+                    f.write(resp.text)
+            return resp.text
+        raise RuntimeError(f"Gave up on {url}")
+
+
+# ---------- Parsing ----------
+#
+# Layout checked against the real Bottle Drop pages on 2026-12-01:
+#   scoreboard  /f1/<league>?matchup_week=<w>&module=matchups
+#               -> links like /f1/<league>/matchup?week=1&mid1=8&mid2=1
+#   matchup     /f1/<league>/matchup?week=<w>&mid1=<a>&mid2=<b>
+#               -> #matchup-header (team names, team links, totals)
+#               -> #statTable1 (starters) and #statTable2 (bench, inside a
+#                  hidden #bench-table div but present in the HTML)
+# Each roster row is mirrored around the position column:
+#   stats | player | proj | pts | (hidden pos) | POS | (hidden pos) | pts | proj | player | stats
+
+MATCHUP_LINK_RE = re.compile(r"/matchup\?week=(\d+)&(?:amp;)?mid1=(\d+)&(?:amp;)?mid2=(\d+)")
+WEEK_LINK_RE = re.compile(r"matchup_week=(\d+)")
+
+
+def _soup(html: str):
+    return BeautifulSoup(html, "html.parser")
+
+
+def _text(el) -> str:
+    return " ".join(el.get_text(" ", strip=True).split()) if el is not None else ""
+
+
+def _num(s):
+    s = (s or "").strip().replace(",", "")
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def find_game_key(html: str, league_id: str):
+    """Yahoo's season game number (e.g. 470 for 2026) appears as '470.l.<league>' in the page."""
+    m = re.search(r"(\d{3,4})\.l\.%s\b" % re.escape(str(league_id)), html)
+    return m.group(1) if m else None
+
+
+def parse_scoreboard_links(html: str, week: int = None):
+    """Return [(week, team_id_1, team_id_2), ...] in the order Yahoo lists the matchups."""
+    seen, out = set(), []
+    for m in MATCHUP_LINK_RE.finditer(html):
+        w, a, b = int(m.group(1)), m.group(2), m.group(3)
+        if week is not None and w != week:
+            continue
+        key = (w, frozenset((a, b)))
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append((w, a, b))
+    return out
+
+
+def parse_season_weeks(html: str):
+    """Week numbers in the league page's week picker, e.g. [1..17]."""
+    weeks = sorted({int(w) for w in WEEK_LINK_RE.findall(html)})
+    return weeks
+
+
+def _parse_player_cell(td):
+    a = td.select_one("a.name[data-ys-playerid]") if td is not None else None
+    if a is None:
+        return None
+    name = a.get("title") or _text(a)
+    team_pos = ""
+    holder = a.find_parent(class_="ysf-player-name") or td
+    span = holder.select_one("span.D-b span.Fz-xxs") or holder.select_one("span.Fz-xxs")
+    if span is not None:
+        team_pos = _text(span)
+    nfl_team, _, pos = team_pos.partition(" - ")
+    return {
+        "player_id": a["data-ys-playerid"],
+        "player_name": name,
+        "nfl_team": nfl_team.strip(),
+        "primary_pos": pos.strip(),
+    }
+
+
+def _parse_header(soup, league_id: str):
+    header = soup.select_one("#matchup-header")
+    if header is None:
+        raise WebParseError("No #matchup-header on the matchup page.")
+    team_re = re.compile(r"/f1/%s/(\d+)/?$" % re.escape(str(league_id)))
+    teams = []
+    for a in header.select("a.F-link[href]"):
+        m = team_re.search(a["href"])
+        name = _text(a)
+        if m and name and m.group(1) not in [t["id"] for t in teams]:
+            teams.append({"id": m.group(1), "name": name})
+    if len(teams) != 2:
+        raise WebParseError(f"Expected 2 teams in the matchup header, found {len(teams)}.")
+    scores = [_num(_text(td)) for td in header.select("td.Fz-xxl")]
+    if len(scores) >= 2:
+        teams[0]["points"], teams[1]["points"] = scores[0], scores[1]
+    return teams
+
+
+def _slot_index(tds):
+    for i, td in enumerate(tds):
+        classes = td.get("class") or []
+        if "Bdrstart" in classes and "Hidden" not in classes:
+            return i
+    return 5 if len(tds) >= 11 else None
+
+
+def _parse_roster_tables(soup):
+    """Return ([(side, roster_order, slot, player_dict, points), ...], [total1, total2])."""
+    rows = []
+    order = [0, 0]
+    totals = [None, None]
+    for table_id in ("statTable1", "statTable2"):
+        table = soup.find("table", id=table_id)
+        if table is None:
+            continue
+        body = table.find("tbody") or table
+        for tr in body.find_all("tr", recursive=False):
+            tds = tr.find_all("td", recursive=False)
+            i = _slot_index(tds)
+            if i is None or i < 4 or i + 4 >= len(tds):
+                continue
+            slot = _text(tds[i])
+            if slot.upper() == "TOTAL":
+                if table_id == "statTable1":
+                    totals = [_num(_text(tds[i - 2])), _num(_text(tds[i + 2]))]
+                continue
+            for side, p_td, pts_td in ((0, tds[i - 4], tds[i - 2]), (1, tds[i + 4], tds[i + 2])):
+                player = _parse_player_cell(p_td)
+                if player is None:  # empty slot on this side
+                    continue
+                rows.append((side, order[side], slot, player, _num(_text(pts_td))))
+                order[side] += 1
+    return rows, totals
+
+
+def parse_matchup_page(html: str, league_id: str, week: int, game_key: str,
+                       matchup_index: int):
+    """
+    Returns (matchup_row, player_rows) in the same shape main.py's API path builds.
+    """
+    soup = _soup(html)
+    teams = _parse_header(soup, league_id)
+    for t in teams:
+        t["key"] = f"{game_key}.l.{league_id}.t.{t['id']}" if game_key else f"t.{t['id']}"
+
+    roster, totals = _parse_roster_tables(soup)
+    player_rows = []
+    for side, roster_order, slot, p, points in roster:
+        team, opp = teams[side], teams[1 - side]
+        player_rows.append({
+            "week": week,
+            "matchup_index": matchup_index,
+            "team_name": team["name"],
+            "team_key": team["key"],
+            "opponent_name": opp["name"],
+            "player_name": p["player_name"],
+            "player_key": f"{game_key}.p.{p['player_id']}" if game_key else p["player_id"],
+            "nfl_team": p["nfl_team"],
+            "primary_pos": p["primary_pos"],
+            "roster_slot": slot,
+            "is_starter": 0 if slot in ("BN", "IR", "IL", "") else 1,
+            "points": points,
+            "roster_order": roster_order,
+        })
+
+    # Prefer the header score; fall back to the starters table TOTAL row.
+    for t, total in zip(teams, totals):
+        if t.get("points") is None:
+            t["points"] = total
+        if t["points"] is None:
+            raise WebParseError(f"Week {week}: no score found for '{t['name']}'.")
+
+    t1, t2 = teams
+    if t1["points"] > t2["points"]:
+        winner = t1["name"]
+    elif t2["points"] > t1["points"]:
+        winner = t2["name"]
+    else:
+        winner = "TIE"
+
+    matchup = {
+        "week": week,
+        "matchup_index": matchup_index,
+        "team1": t1["name"],
+        "team1_key": t1["key"],
+        "team1_points": t1["points"],
+        "team2": t2["name"],
+        "team2_key": t2["key"],
+        "team2_points": t2["points"],
+        "winner": winner,
+    }
+    return matchup, player_rows
+
+
+# ---------- High-level: what main.py calls ----------
+
+class WebSource:
+    def __init__(self, yw: YahooWeb, game_key: str = None):
+        self.yw = yw
+        self.game_key = game_key
+
+    def _note_game_key(self, html):
+        if not self.game_key:
+            self.game_key = find_game_key(html, self.yw.league_id)
+
+    def season_weeks(self):
+        """Weeks 1..current (or the last week once the season is over)."""
+        html = self.yw.get_html("", save_as="league_home.html")
+        self._note_game_key(html)
+        all_weeks = parse_season_weeks(html) or list(range(1, 18))
+        current = [w for w, _, _ in parse_scoreboard_links(html)]
+        end = current[0] if current else all_weeks[-1]
+        weeks = [w for w in all_weeks if w <= end]
+        print(f"Web: league {self.yw.league_id}, weeks {weeks[0]}-{weeks[-1]} "
+              f"(game key {self.game_key or '?'})")
+        return weeks
+
+    def export_week(self, week: int, dump: bool = False):
+        html = self.yw.get_html("", params={"matchup_week": week, "module": "matchups"},
+                                save_as=f"scoreboard_week_{week}.html")
+        self._note_game_key(html)
+        links = parse_scoreboard_links(html, week)
+        if not links:
+            raise WebParseError(
+                f"Week {week}: no matchup links on the scoreboard page (week not played yet, "
+                "or Yahoo changed the page). Rerun with --save-html and send the files."
+            )
+
+        matchups, players = [], []
+        for idx, (_, a, b) in enumerate(links, 1):
+            html = self.yw.get_html("/matchup", params={"week": week, "mid1": a, "mid2": b},
+                                    save_as=f"matchup_week_{week}_{a}_vs_{b}.html")
+            self._note_game_key(html)
+            m, rows = parse_matchup_page(html, self.yw.league_id, week, self.game_key, idx)
+            matchups.append(m)
+            players.extend(rows)
+            print(f"  {m['team1']} {m['team1_points']} vs {m['team2']} {m['team2_points']}"
+                  f" ({len(rows)} players)")
+        return matchups, players

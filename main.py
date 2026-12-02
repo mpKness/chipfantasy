@@ -27,6 +27,11 @@ TOKEN_FILE = os.getenv("YAHOO_TOKEN_FILE", "yahoo_token.json")
 # 461.l.418123 is fantasy football 2025
 # 449.l.979792 is fantasy football 2024
 LEAGUE_KEY = os.getenv("YAHOO_LEAGUE_KEY", "461.l.418123")
+
+# Web mode (--source web) reads Yahoo's league pages instead of the API.
+# The league ID is the number in the league's URL: .../f1/199661
+LEAGUE_ID = os.getenv("YAHOO_LEAGUE_ID", "199661")  # Bottle Drop, 2026
+COOKIE_FILE = os.getenv("YAHOO_COOKIE_FILE", "yahoo_cookie.txt")
 # ===========================================================
 
 AUTH_BASE_URL = "https://api.login.yahoo.com/oauth2/request_auth"
@@ -589,13 +594,16 @@ def export_week(league_key: str, week: int, dump: bool = False):
 
             print(f"  Team '{team_name}' ({team_key}): {len(team_player_rows)} players")
 
-    # Sort: group by team, players in lineup order (QB, WR, RB, TE, FLEX, K, DEF,
-    # then bench), keeping Yahoo's order within a slot.
+    sort_player_rows(player_rows)
+    return matchups, player_rows
+
+
+def sort_player_rows(player_rows):
+    """Group by team, players in lineup order (QB, WR, RB, TE, FLEX, K, DEF,
+    then bench), keeping Yahoo's order within a slot."""
     player_rows.sort(key=lambda r: (
         r["team_name"], lineup_sort_key(r["roster_slot"]), r["roster_order"]
     ))
-
-    return matchups, player_rows
 
 
 def _weeks_label(weeks):
@@ -625,17 +633,65 @@ def main():
     ap.add_argument("--retries", type=int, default=MAX_RETRIES,
                     help=f"Retries per API call on rate limits / server errors (default {MAX_RETRIES})")
     ap.add_argument("--dump", action="store_true", help="Dump raw league scoreboard JSON")
+
+    web = ap.add_argument_group("web mode (read Yahoo's league pages instead of the API)")
+    web.add_argument("--source", choices=["api", "web"], default=os.getenv("YAHOO_SOURCE", "api"),
+                     help="Where to read data from (default: api, or YAHOO_SOURCE)")
+    web.add_argument("--league-id", type=str, default=LEAGUE_ID,
+                     help=f"League ID from the league URL (default {LEAGUE_ID}, or YAHOO_LEAGUE_ID)")
+    web.add_argument("--cookie-file", type=str, default=COOKIE_FILE,
+                     help=f"File holding your browser's Yahoo Cookie header (default {COOKIE_FILE})")
+    web.add_argument("--game-key", type=str, default=None,
+                     help="Season game number for team/player keys (read from the page if not given)")
+    web.add_argument("--save-html", nargs="?", const="web_pages", default=None, metavar="DIR",
+                     help="Save every page fetched into DIR (default web_pages) for debugging")
     args = ap.parse_args()
 
     REQUEST_DELAY = max(0.0, args.delay)
     MAX_RETRIES = max(0, args.retries)
 
     if args.list_leagues:
+        if args.source == "web":
+            ap.error("--list-leagues needs the API; drop --source web")
         print_my_nfl_leagues()
         return
 
     if args.week is None and args.weeks is None and not args.season:
         ap.error("one of --week, --weeks, --season or --list-leagues is required")
+
+    if args.source == "web":
+        from yahoo_web import WebLoginError, WebParseError, WebSource, YahooWeb
+        try:
+            source = WebSource(
+                YahooWeb(args.league_id, args.cookie_file,
+                         save_html_dir=args.save_html or ("web_pages" if args.dump else None),
+                         delay=max(1.0, REQUEST_DELAY), retries=MAX_RETRIES),
+                game_key=args.game_key,
+            )
+        except WebLoginError as e:
+            raise SystemExit(f"Error: {e}")
+
+        def fetch_week(week):
+            matchups, players = source.export_week(week)
+            sort_player_rows(players)
+            return matchups, players
+
+        def get_season():
+            weeks = source.season_weeks()
+            season = args.league_id
+            return weeks, season
+
+        fatal_errors = (ScoreboardParseError, WebLoginError, WebParseError)
+        stop_errors = (WebLoginError,)
+    else:
+        def fetch_week(week):
+            return export_week(args.league_key, week, dump=args.dump)
+
+        def get_season():
+            return season_weeks(args.league_key)
+
+        fatal_errors = (ScoreboardParseError,)
+        stop_errors = ()
 
     # ----- Single week: same files and behaviour as before -----
     if args.week is not None:
@@ -643,8 +699,8 @@ def main():
         players_out = args.players_out or f"yahoo_week_{args.week}_players.csv"
 
         try:
-            matchup_rows, player_rows = export_week(args.league_key, args.week, dump=args.dump)
-        except ScoreboardParseError as e:
+            matchup_rows, player_rows = fetch_week(args.week)
+        except fatal_errors as e:
             raise SystemExit(f"Error: {e}")
 
         write_matchups_csv(matchup_rows, matchups_out)
@@ -656,7 +712,10 @@ def main():
 
     # ----- Multiple weeks: one combined CSV for matchups and one for players -----
     if args.season:
-        weeks, season = season_weeks(args.league_key)
+        try:
+            weeks, season = get_season()
+        except fatal_errors as e:
+            raise SystemExit(f"Error: {e}")
         label = f"season_{season}" if season else f"season_{args.league_key.replace('.', '_')}"
     else:
         weeks = args.weeks
@@ -669,7 +728,10 @@ def main():
     for i, week in enumerate(weeks, 1):
         print(f"Week {week} ({i}/{len(weeks)})")
         try:
-            matchup_rows, player_rows = export_week(args.league_key, week, dump=args.dump)
+            matchup_rows, player_rows = fetch_week(week)
+        except stop_errors as e:
+            # An expired cookie fails every week the same way, so stop now.
+            raise SystemExit(f"Error: {e}")
         except Exception as e:
             # Keep going so one bad week doesn't throw away the rest of the season.
             print(f"  !! Week {week} failed: {e}")
@@ -691,7 +753,8 @@ def main():
 
     if failed:
         print(f"WARNING: these weeks failed and are missing from the CSVs: {failed}")
-        print(f"Re-run just those with: python main.py --weeks {','.join(map(str, failed))}")
+        extra = " --source web" if args.source == "web" else ""
+        print(f"Re-run just those with: python main.py --weeks {','.join(map(str, failed))}{extra}")
         sys.exit(1)
 
 
