@@ -1,0 +1,87 @@
+"""Parser tests against trimmed copies of the real Yahoo league pages.
+
+Run from the repo folder:  python -m unittest discover tests
+"""
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+import yahoo_web as yw  # noqa: E402
+
+HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures")
+
+
+def fixture(name):
+    with open(os.path.join(HERE, name), encoding="utf-8") as f:
+        return f.read()
+
+
+class ScoreboardTests(unittest.TestCase):
+    def setUp(self):
+        self.html = fixture("scoreboard_week_1.html")
+
+    def test_links_in_order_without_duplicates(self):
+        self.assertEqual(yw.parse_scoreboard_links(self.html, 1), [
+            (1, "8", "1"), (1, "2", "10"), (1, "3", "9"),
+            (1, "4", "7"), (1, "5", "6"), (1, "11", "12"),
+        ])
+
+    def test_wrong_week_filtered_out(self):
+        self.assertEqual(yw.parse_scoreboard_links(self.html, 2), [])
+
+    def test_game_key_and_weeks(self):
+        self.assertEqual(yw.find_game_key(self.html, "199661"), "470")
+        self.assertEqual(yw.parse_season_weeks(self.html), [1, 2, 17])
+
+
+class MatchupTests(unittest.TestCase):
+    def setUp(self):
+        self.m, self.rows = yw.parse_matchup_page(
+            fixture("matchup_week_1_8_vs_1.html"), "199661", 1, "470", 1)
+
+    def test_matchup_row(self):
+        self.assertEqual(self.m, {
+            "week": 1, "matchup_index": 1,
+            "team1": "Brown Marks", "team1_key": "470.l.199661.t.8", "team1_points": 103.5,
+            "team2": "Everyone is Dead", "team2_key": "470.l.199661.t.1", "team2_points": 97.16,
+            "winner": "Brown Marks",
+        })
+
+    def test_players(self):
+        mine = [r for r in self.rows if r["team_name"] == "Brown Marks"]
+        theirs = [r for r in self.rows if r["team_name"] == "Everyone is Dead"]
+        self.assertEqual([r["player_name"] for r in mine],
+                         ["Trevor Lawrence", "Ravens", "MarShawn Lloyd", "Jacory Croskey-Merritt"])
+        # Right side has an empty DEF slot in this fixture, so it's skipped.
+        self.assertEqual([r["player_name"] for r in theirs],
+                         ["Lamar Jackson", "Alec Pierce", "Jordan Addison"])
+
+        lamar = theirs[0]
+        self.assertEqual(lamar["player_key"], "470.p.31002")
+        self.assertEqual(lamar["nfl_team"], "Bal")
+        self.assertEqual(lamar["primary_pos"], "QB")  # not the "IR" status tag
+        self.assertEqual(lamar["roster_slot"], "QB")
+        self.assertEqual(lamar["is_starter"], 1)
+        self.assertEqual(lamar["points"], 24.96)
+        self.assertEqual(lamar["opponent_name"], "Brown Marks")
+
+        ravens = mine[1]
+        self.assertEqual((ravens["player_key"], ravens["primary_pos"], ravens["points"]),
+                         ("470.p.100033", "DEF", 7.0))
+
+        addison = theirs[2]
+        self.assertEqual((addison["roster_slot"], addison["is_starter"], addison["points"]),
+                         ("BN", 0, 0.0))
+
+    def test_header_missing_falls_back_to_total_row(self):
+        html = fixture("matchup_week_1_8_vs_1.html").replace(
+            '<td class="Fz-xxl Ta-end">103.50</td>', "").replace(
+            '<td class="Fz-xxl Ta-start">97.16</td>', "")
+        m, _ = yw.parse_matchup_page(html, "199661", 1, "470", 1)
+        self.assertEqual((m["team1_points"], m["team2_points"]), (103.5, 97.16))
+
+
+if __name__ == "__main__":
+    unittest.main()

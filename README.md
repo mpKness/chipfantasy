@@ -54,6 +54,37 @@ Options:
 - `--delay 1.0` seconds to pause between Yahoo API calls (default 1.0)
 - `--retries 5` retries per call when Yahoo rate limits or errors (429/5xx/999), with exponential backoff
 
+### Web mode (while the API is blocked)
+
+Yahoo is refusing API calls until the app is approved under its new access program. Until then, `--source web` reads the same data from the Bottle Drop league pages on the Yahoo website, signed in as you, and writes the same CSV files. Every command above works with it (except `--list-leagues`):
+
+```
+python main.py --week 1 --source web
+python main.py --weeks 1-13 --source web
+python main.py --season --source web
+```
+
+It logs in with your browser's cookie, never your password. One-time setup (repeat whenever it says the cookie expired):
+
+1. `pip install -r requirements.txt` (adds BeautifulSoup).
+2. In Chrome or Edge, open https://football.fantasysports.yahoo.com/f1/199661 while signed in.
+3. Press F12, click the **Network** tab, then press F5 to reload.
+4. Click the first row in the list (named `199661`). Under **Headers**, scroll to **Request Headers** and find `Cookie:`. Right-click its value and copy it (it's long, starting with something like `A1=` or `B=`).
+5. In the repo folder, create a file named `yahoo_cookie.txt` and paste the value into it as one line. Save.
+
+`yahoo_cookie.txt` acts as your Yahoo login, so it's gitignored. Don't share it.
+
+Web-mode options:
+
+- `--league-id 199661` the number in the league URL (default 199661, or set `YAHOO_LEAGUE_ID`)
+- `--cookie-file path` if the cookie lives somewhere other than `yahoo_cookie.txt`
+- `--save-html` also saves each page it reads into `web_pages/` (send these if the parser breaks)
+- Set `YAHOO_SOURCE=web` to make web mode the default, so you can leave off `--source web`
+
+`--season` in web mode writes `yahoo_season_199661.csv`, using the league ID instead of the year. Team and player keys come out in the same format as the API (`470.l.199661.t.8`, `470.p.33389`). Once Yahoo approves the app, drop `--source web` to go back to the API.
+
+To check the parser without hitting Yahoo: `python -m unittest discover tests`
+
 ### League keys
 
 Set `YAHOO_LEAGUE_KEY` in env.sh to change which league the data is pulled from, then rerun `source env.sh`. If it isn't set, the script defaults to the 2025 league.
