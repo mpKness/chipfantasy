@@ -95,6 +95,31 @@ Web-mode options:
 
 To check the parser without hitting Yahoo: `python -m unittest discover tests`
 
+### Draft grades
+
+Rates how well each manager drafted, using the same cookie as web mode:
+
+```
+python draft.py
+python draft.py --include-keepers
+```
+
+It reads the league's Draft Results page and every player's season fantasy points from the Players page (about 25 page loads, under a minute), prints a table of grades and writes:
+
+- `yahoo_draft_2026_picks.csv`: one row per pick with round, team, player, season points, value, expected value, surplus and a verdict (steal, good, fair, reach, bust).
+- `yahoo_draft_2026_grades.csv`: one row per team with its rank, letter grade, draft score, steals and busts, and its best and worst pick.
+
+How a pick is scored:
+
+1. **Season points**: what the player has scored this season, whoever has him now. That rates the pick, not later trades, drops or lineup calls.
+2. **Value**: points above replacement level at his position, never below zero (a bust can be cut for a waiver pickup). Replacement level is the best player who wouldn't start for anyone if all 12 teams filled QB, 2 RB, 2 WR, TE, W/R/T, K and DEF from the season's top scorers. This is what makes a 250-point QB in a 1-QB league worth less than a 250-point RB.
+3. **Expected value**: what picks in that slot actually returned in this draft, as a smooth curve that only goes down from pick 1 to the last pick.
+4. **Surplus** = value minus expected value. A team's **draft score** is the sum of its picks' surplus, and the letter grade comes from how far that score is above or below the league average.
+
+Keepers are flagged and listed (with their own `keeper_surplus` column) but left out of the draft score, because they weren't picked on draft day. Add `--include-keepers` to count them.
+
+Things it doesn't account for: points lost to injury count against the pick (the player didn't produce for you), and it uses season totals, so run it again after the season for final grades. Options: `--year 2026`, `--league-id`, `--cookie-file`, `--save-html`, `--picks-out`, `--grades-out`.
+
 ### League keys
 
 Set `YAHOO_LEAGUE_KEY` in env.sh to change which league the data is pulled from, then rerun `source env.sh`. If it isn't set, the script defaults to the 2025 league.
