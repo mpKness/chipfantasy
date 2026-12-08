@@ -143,6 +143,34 @@ Keepers are flagged and listed (with their own `keeper_surplus` column) but left
 
 Things it doesn't account for: points lost to injury count against the pick (the player didn't produce for you), and it uses season totals, so run it again after the season for final grades. Options: `--year 2026`, `--league-id`, `--cookie-file`, `--save-html`, `--picks-out`, `--grades-out`.
 
+### Transaction value
+
+Rates every waiver/free-agent pickup, drop and trade by what it actually brought each team, using the same cookie as web mode:
+
+```
+python main.py --season --source web     # if you haven't today: weekly rosters and points
+python transactions.py
+```
+
+It reads the league's Transactions page (about 11 page loads) and the weekly rosters in `yahoo_season_199661_players.csv`. If that file isn't there it reads the season's matchup pages itself first. It prints a team table and the best pickups, and writes:
+
+- `yahoo_transactions_2026.csv`: one row per player per team affected by a move (an add/drop is two rows, a trade is a row for each side), with the week, how many weeks he stayed, starts, started and bench points, value, and `value_for_team`.
+- `yahoo_transactions_2026_teams.csv`: one row per team with its total, the pickup / drop / trade split, number of moves, points its pickups scored in the lineup, and its best and worst move.
+
+How a move is scored:
+
+1. **Stint**: the weeks the player sat on his new team's roster, from the week of the move (a move on Tuesday counts from that week's games) until he left. This comes from the weekly rosters, so it's exact even if he was dropped and picked up again later.
+2. **Only started weeks count.** Bench points didn't help anyone.
+3. **Value** = started points minus replacement level for his position in each start. Replacement level is the weekly average of the first players at each position who wouldn't start for any of the 12 teams (same lineup idea as draft grades; it prints the numbers, around 17 for QB, 10 for RB/WR, 7 for TE and DEF, 8 for K this season). A pickup you start who scores below that counts negative: a free agent was available who'd have done better.
+4. **Per team**:
+   - pickup: + value of the player you added, for you
+   - drop: − the value the player you dropped gave the next team that started him. A dud you dropped counts 0, never a credit.
+   - trade: + value of what you got (for you) − value of what you sent (for them). Trades are zero-sum.
+
+   `total_value` is the sum, so a team that churned the wire and kept dropping players who then helped a rival can finish below a team that barely moved.
+
+It only scores weeks that have been played: a game that hasn't gone final yet doesn't count. Options: `--year 2026`, `--players-csv`, `--league-id`, `--cookie-file`, `--save-html`, `--moves-out`, `--teams-out`.
+
 ### League keys
 
 Set `YAHOO_LEAGUE_KEY` in env.sh to change which league the data is pulled from, then rerun `source env.sh`. If it isn't set, the script defaults to the 2025 league.
