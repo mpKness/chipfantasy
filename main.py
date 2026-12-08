@@ -12,6 +12,8 @@ from urllib.parse import parse_qs, urlparse
 import requests
 from requests_oauthlib import OAuth2Session
 
+import injuries
+
 # ========= CONFIG (PLEASE MOVE SECRETS TO ENV VARS) =========
 # RECOMMENDED:
 # export YAHOO_CLIENT_ID="..."
@@ -492,9 +494,13 @@ def write_players_csv(rows, out_path: str):
         "projected_points",
         "points_vs_projected",
         "beat_projection",
+        "game_status",
+        "status_now",
+        "missed_game",
+        "absence_reason",
     ]
     with open(out_path, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=fieldnames)
+        w = csv.DictWriter(f, fieldnames=fieldnames, extrasaction="ignore")
         w.writeheader()
         for r in rows:
             w.writerow(_with_projection_diff(r, fieldnames))
@@ -666,6 +672,10 @@ def main():
     ap.add_argument("--league-key", type=str, default=LEAGUE_KEY, help="Yahoo league key (default from env/config)")
     ap.add_argument("--matchups-out", type=str, default=None, help="Matchups CSV path")
     ap.add_argument("--players-out", type=str, default=None, help="Players CSV path")
+    ap.add_argument("--injuries-out", type=str, default=None,
+                    help="With --weeks/--season, injury summary CSV path")
+    ap.add_argument("--nfl-season", type=int, default=None,
+                    help="NFL season year for the injury reports (default: the current season)")
     ap.add_argument("--per-week", action="store_true",
                     help="With --weeks/--season, also write the usual per-week CSVs")
     ap.add_argument("--delay", type=float, default=REQUEST_DELAY,
@@ -787,8 +797,14 @@ def main():
 
     write_matchups_csv(all_matchups, matchups_out)
     print(f"Wrote {len(all_matchups)} rows to {matchups_out}")
+    # Also fills missed_game / absence_reason on each player row.
+    injury_teams = injuries.summarize(all_players, injuries.load_nfl_status(args.nfl_season))
     write_players_csv(all_players, players_out)
     print(f"Wrote {len(all_players)} rows to {players_out}")
+    injuries_out = args.injuries_out or f"yahoo_{label}_injuries.csv"
+    injuries.write_injuries_csv(injury_teams, injuries_out)
+    injuries.print_table(injury_teams)
+    print(f"Wrote {len(injury_teams)} rows to {injuries_out}")
     print("Export time:", datetime.now(timezone.utc).isoformat())
 
     if failed:

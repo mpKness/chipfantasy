@@ -67,6 +67,26 @@ Options:
 - `--delay 1.0` seconds to pause between Yahoo API calls (default 1.0)
 - `--retries 5` retries per call when Yahoo rate limits or errors (429/5xx/999), with exponential backoff
 
+#### Points lost to injury
+
+Any multi-week run (`--weeks` or `--season`) also writes `yahoo_<label>_injuries.csv`, one row per team ranked by how much it lost to injuries, and prints the ranking. To redo it from a players CSV you already have, without scraping again:
+
+`python injuries.py yahoo_season_199661_players.csv`
+
+How it works: Yahoo's pages only show each player's injury tag as of today (Lamar shows "IR" even on week 1, when he played), so past tags can't be trusted. Instead, for every rostered player who didn't play in a week his NFL team played, the script checks the NFL's own weekly roster status and injury report for that week (free [nflverse](https://github.com/nflverse/nflverse-data) files, downloaded into `nfl_data/`). It counts as an injury if he was on IR/PUP or listed Out, Doubtful, or Questionable and then sat. A backup who just didn't get in, or a suspension, doesn't count.
+
+Each injured week is valued at that player's average in the weeks he did play. Team columns:
+
+- `regulars_points_lost`: injured weeks of players the team started in at least half the weeks he played for them, times their average. This is the ranking.
+- `regulars_weeks_missed`: how many of those weeks
+- `all_points_lost` / `all_weeks_missed`: the same, counting bench players too
+- `dead_lineup_spots`: times an injured player was left in the starting lineup
+- `ir_slot_weeks`: player-weeks spent in the team's IR slot
+- `injured_now`: players currently tagged IR / O / D / NA, from the latest week
+- `biggest_losses`: the three injuries that cost the most
+
+The players CSV gets `game_status` ("Bye", "Final W 24-19 @ Mia"), `status_now` (today's Yahoo tag), `missed_game` (1 = out injured) and `absence_reason` ("reserve list: IR", "injury report: Out (Knee)", "not on injury report", ...). If the NFL files can't be downloaded, the script estimates instead (out with 0 projection after having played earlier in the season, or in an IR slot) and marks those reasons "estimated".
+
 ### Web mode (while the API is blocked)
 
 Yahoo is refusing API calls until the app is approved under its new access program. Until then, `--source web` reads the same data from the Bottle Drop league pages on the Yahoo website, signed in as you, and writes the same CSV files. Every command above works with it (except `--list-leagues`):

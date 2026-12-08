@@ -11,6 +11,7 @@ raw_roster_stats_*.json
 debug_nfl_games.json
 my_nfl_leagues.json
 web_pages/
+nfl_data/
 
 # Python
 __pycache__/

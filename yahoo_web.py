@@ -181,11 +181,18 @@ def _parse_player_cell(td):
     if span is not None:
         team_pos = _text(span)
     nfl_team, _, pos = team_pos.partition(" - ")
+    # Injury tag (IR, O, Q, D, NA...). Yahoo shows the player's status as of
+    # today on every week's page, not the status he had that week.
+    status_el = td.select_one(".ysf-player-status")
+    # "Bye", "Final W 24-19 @ Mia", or kickoff time; blank on older layouts.
+    game_el = td.select_one(".ysf-game-status")
     return {
         "player_id": a["data-ys-playerid"],
         "player_name": name,
         "nfl_team": nfl_team.strip(),
         "primary_pos": pos.strip(),
+        "status_now": _text(status_el),
+        "game_status": _text(game_el),
     }
 
 
@@ -286,6 +293,8 @@ def parse_matchup_page(html: str, league_id: str, week: int, game_key: str,
             "was_starter": 0 if slot in ("BN", "IR", "IL", "") else 1,
             "points": points,
             "projected_points": projected,
+            "game_status": p["game_status"],
+            "status_now": p["status_now"],
             "roster_order": roster_order,
         })
 
