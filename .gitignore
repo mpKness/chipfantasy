@@ -4,7 +4,8 @@ yahoo_token.json
 yahoo_cookie.txt
 
 # Script output
-yahoo_week_*.csv
+# yahoo_week_*, yahoo_weeks_*, yahoo_season_* (matchups, players, starters)
+yahoo_*.csv
 raw_week_*.json
 raw_roster_stats_*.json
 debug_nfl_games.json
