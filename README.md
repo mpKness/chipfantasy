@@ -43,22 +43,25 @@ Export the whole season. Reads the league's start/end week from Yahoo and stops 
 
 `python main.py --season`
 
-#### Starters: actual vs projected points
+#### Actual vs projected points
 
-Every run also writes a starters CSV (`yahoo_week_17_starters.csv`, `yahoo_weeks_1-17_starters.csv`, `yahoo_season_<...>_starters.csv`) with one row per starter per week:
+The players CSV has one row per rostered player per week, starters and bench together. Filter on `was_starter` (1 = in the starting lineup, 0 = bench/IR) to get just the starters. Each row has:
 
-`week, matchup_index, team_name, opponent_name, roster_slot, player_name, nfl_team, primary_pos, projected_points, points, points_vs_projected, beat_projection`
+- `points`: what the player actually scored
+- `projected_points`: what Yahoo projected for him that week
+- `points_vs_projected`: actual minus projected (positive means he beat his projection)
+- `beat_projection`: 1 or 0
 
-`points_vs_projected` is actual minus projected (positive means the player beat his projection), and `beat_projection` is 1 or 0. Bench and IR players are left out. The players CSV also gets `projected_points` and `points_vs_projected` columns, and the matchups CSV gets `team1_projected` / `team2_projected` at the end.
+The matchups CSV also has `team1_projected` / `team2_projected` at the end.
 
-In web mode the numbers come from the Proj and Fan Pts columns on each matchup page, and the team projection is the "Orig Proj" line under the score. In API mode the team projection comes from the scoreboard; the per-player projection is filled in only if Yahoo includes it in the roster stats response, otherwise that column is blank and the run prints how many are missing.
+In web mode the numbers come from the Proj and Fan Pts columns on each matchup page, and the team projection is the "Orig Proj" line under the score. In API mode the team projection comes from the scoreboard; the per-player projection is filled in only if Yahoo includes it in the roster stats response, otherwise that column is blank and the run prints how many starters are missing it.
 
 If a week still fails after retries, the run keeps going, writes what it got, and prints the `--weeks` command to re-run just the missing weeks.
 
 Options:
 
 - `--league-key 449.l.979792` pulls a different league without editing env.sh
-- `--matchups-out` / `--players-out` / `--starters-out` set the CSV file names
+- `--matchups-out` / `--players-out` set the CSV file names
 - `--dump` also saves the raw scoreboard JSON
 - `--per-week` also writes the normal per-week CSVs during a `--weeks`/`--season` run
 - `--delay 1.0` seconds to pause between Yahoo API calls (default 1.0)

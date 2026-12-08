@@ -65,7 +65,7 @@ class MatchupTests(unittest.TestCase):
         self.assertEqual(lamar["nfl_team"], "Bal")
         self.assertEqual(lamar["primary_pos"], "QB")  # not the "IR" status tag
         self.assertEqual(lamar["roster_slot"], "QB")
-        self.assertEqual(lamar["is_starter"], 1)
+        self.assertEqual(lamar["was_starter"], 1)
         self.assertEqual(lamar["points"], 24.96)
         self.assertEqual(lamar["opponent_name"], "Brown Marks")
         self.assertEqual(lamar["projected_points"], 18.71)
@@ -77,7 +77,7 @@ class MatchupTests(unittest.TestCase):
                          ("470.p.100033", "DEF", 7.0, 6.36))
 
         addison = theirs[2]
-        self.assertEqual((addison["roster_slot"], addison["is_starter"], addison["points"]),
+        self.assertEqual((addison["roster_slot"], addison["was_starter"], addison["points"]),
                          ("BN", 0, 0.0))
 
     def test_header_missing_falls_back_to_total_row(self):
