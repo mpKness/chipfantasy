@@ -205,6 +205,14 @@ def _parse_header(soup, league_id: str):
     scores = [_num(_text(td)) for td in header.select("td.Fz-xxl")]
     if len(scores) >= 2:
         teams[0]["points"], teams[1]["points"] = scores[0], scores[1]
+    # The row under the score reads "<proj> | Orig Proj | <proj>".
+    for th in header.find_all("th"):
+        if "proj" in _text(th).lower():
+            tds = th.parent.find_all("td", recursive=False)
+            if len(tds) >= 2:
+                teams[0]["projected"] = _num(_text(tds[0]))
+                teams[1]["projected"] = _num(_text(tds[-1]))
+            break
     return teams
 
 
@@ -217,10 +225,12 @@ def _slot_index(tds):
 
 
 def _parse_roster_tables(soup):
-    """Return ([(side, roster_order, slot, player_dict, points), ...], [total1, total2])."""
+    """Return ([(side, roster_order, slot, player_dict, points, projected), ...],
+    [total1, total2], [projected_total1, projected_total2]) for the starters table."""
     rows = []
     order = [0, 0]
     totals = [None, None]
+    proj_totals = [None, None]
     for table_id in ("statTable1", "statTable2"):
         table = soup.find("table", id=table_id)
         if table is None:
@@ -235,14 +245,17 @@ def _parse_roster_tables(soup):
             if slot.upper() == "TOTAL":
                 if table_id == "statTable1":
                     totals = [_num(_text(tds[i - 2])), _num(_text(tds[i + 2]))]
+                    proj_totals = [_num(_text(tds[i - 3])), _num(_text(tds[i + 3]))]
                 continue
-            for side, p_td, pts_td in ((0, tds[i - 4], tds[i - 2]), (1, tds[i + 4], tds[i + 2])):
+            for side, p_td, proj_td, pts_td in ((0, tds[i - 4], tds[i - 3], tds[i - 2]),
+                                                (1, tds[i + 4], tds[i + 3], tds[i + 2])):
                 player = _parse_player_cell(p_td)
                 if player is None:  # empty slot on this side
                     continue
-                rows.append((side, order[side], slot, player, _num(_text(pts_td))))
+                rows.append((side, order[side], slot, player,
+                             _num(_text(pts_td)), _num(_text(proj_td))))
                 order[side] += 1
-    return rows, totals
+    return rows, totals, proj_totals
 
 
 def parse_matchup_page(html: str, league_id: str, week: int, game_key: str,
@@ -255,9 +268,9 @@ def parse_matchup_page(html: str, league_id: str, week: int, game_key: str,
     for t in teams:
         t["key"] = f"{game_key}.l.{league_id}.t.{t['id']}" if game_key else f"t.{t['id']}"
 
-    roster, totals = _parse_roster_tables(soup)
+    roster, totals, proj_totals = _parse_roster_tables(soup)
     player_rows = []
-    for side, roster_order, slot, p, points in roster:
+    for side, roster_order, slot, p, points, projected in roster:
         team, opp = teams[side], teams[1 - side]
         player_rows.append({
             "week": week,
@@ -272,11 +285,14 @@ def parse_matchup_page(html: str, league_id: str, week: int, game_key: str,
             "roster_slot": slot,
             "is_starter": 0 if slot in ("BN", "IR", "IL", "") else 1,
             "points": points,
+            "projected_points": projected,
             "roster_order": roster_order,
         })
 
     # Prefer the header score; fall back to the starters table TOTAL row.
-    for t, total in zip(teams, totals):
+    for t, total, proj_total in zip(teams, totals, proj_totals):
+        if t.get("projected") is None:
+            t["projected"] = proj_total
         if t.get("points") is None:
             t["points"] = total
         if t["points"] is None:
@@ -296,9 +312,11 @@ def parse_matchup_page(html: str, league_id: str, week: int, game_key: str,
         "team1": t1["name"],
         "team1_key": t1["key"],
         "team1_points": t1["points"],
+        "team1_projected": t1.get("projected"),
         "team2": t2["name"],
         "team2_key": t2["key"],
         "team2_points": t2["points"],
+        "team2_projected": t2.get("projected"),
         "winner": winner,
     }
     return matchup, player_rows

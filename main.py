@@ -227,6 +227,17 @@ def _team_points(team, team_name: str, matchup_number: int) -> float:
     )
 
 
+def _team_projected(team):
+    """team_projected_points.total, or None if Yahoo didn't send it."""
+    for part in team[1:] if isinstance(team, list) else []:
+        if isinstance(part, dict) and "team_projected_points" in part:
+            try:
+                return float(part["team_projected_points"]["total"])
+            except (KeyError, TypeError, ValueError):
+                return None
+    return None
+
+
 def parse_scoreboard(scoreboard_json, week: int):
     """
     Parse the league scoreboard into one dict per matchup:
@@ -265,6 +276,7 @@ def parse_scoreboard(scoreboard_json, week: int):
                 "name": name,
                 "key": _team_field(team, "team_key", matchup_number),
                 "points": _team_points(team, name, matchup_number),
+                "projected": _team_projected(team),
             })
         t1, t2 = parsed
 
@@ -281,9 +293,11 @@ def parse_scoreboard(scoreboard_json, week: int):
             "team1": t1["name"],
             "team1_key": t1["key"],
             "team1_points": t1["points"],
+            "team1_projected": t1["projected"],
             "team2": t2["name"],
             "team2_key": t2["key"],
             "team2_points": t2["points"],
+            "team2_projected": t2["projected"],
             "winner": winner,
         })
 
@@ -291,7 +305,8 @@ def parse_scoreboard(scoreboard_json, week: int):
 
 
 def write_matchups_csv(rows, out_path: str):
-    fieldnames = ["week", "matchup_index", "team1", "team1_points", "team2", "team2_points", "winner"]
+    fieldnames = ["week", "matchup_index", "team1", "team1_points", "team2", "team2_points", "winner",
+                  "team1_projected", "team2_projected"]
     with open(out_path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fieldnames, extrasaction="ignore")
         w.writeheader()
@@ -431,6 +446,13 @@ def parse_team_players_from_roster_stats(roster_stats_json, week: int, team_name
                 points = _coerce_float(n["player_points"].get("total"))
                 break
 
+        # Weekly projection, when Yahoo includes it (player_projected_points).
+        projected = None
+        for n in _walk(player):
+            if isinstance(n, dict) and isinstance(n.get("player_projected_points"), dict):
+                projected = _coerce_float(n["player_projected_points"].get("total"))
+                break
+
         if not player_key:
             continue
 
@@ -447,6 +469,7 @@ def parse_team_players_from_roster_stats(roster_stats_json, week: int, team_name
             "roster_slot": roster_slot,
             "is_starter": 1 if is_starter else 0,
             "points": points,
+            "projected_points": projected,
             "roster_order": roster_order,
         })
 
@@ -466,12 +489,55 @@ def write_players_csv(rows, out_path: str):
         "roster_slot",
         "is_starter",
         "points",
+        "projected_points",
+        "points_vs_projected",
     ]
     with open(out_path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fieldnames)
         w.writeheader()
         for r in rows:
-            w.writerow({k: r.get(k) for k in fieldnames})
+            w.writerow(_with_projection_diff(r, fieldnames))
+
+
+def _with_projection_diff(r, fieldnames):
+    out = {k: r.get(k) for k in fieldnames}
+    pts, proj = r.get("points"), r.get("projected_points")
+    known = pts is not None and proj is not None
+    if "points_vs_projected" in out:
+        out["points_vs_projected"] = round(pts - proj, 2) if known else None
+    if "beat_projection" in out:
+        out["beat_projection"] = (1 if pts > proj else 0) if known else None
+    return out
+
+
+STARTER_FIELDS = [
+    "week",
+    "matchup_index",
+    "team_name",
+    "opponent_name",
+    "roster_slot",
+    "player_name",
+    "nfl_team",
+    "primary_pos",
+    "projected_points",
+    "points",
+    "points_vs_projected",
+    "beat_projection",
+]
+
+
+def write_starters_csv(rows, out_path: str):
+    """Starters only: each one's actual points next to what Yahoo projected."""
+    starters = [r for r in rows if r.get("is_starter")]
+    with open(out_path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=STARTER_FIELDS)
+        w.writeheader()
+        for r in starters:
+            w.writerow(_with_projection_diff(r, STARTER_FIELDS))
+    missing = sum(1 for r in starters if r.get("projected_points") is None)
+    if missing:
+        print(f"Note: {missing} of {len(starters)} starters have no projected points in {out_path}")
+    return len(starters)
 
 
 def get_league_meta(league_key: str) -> dict:
@@ -626,6 +692,8 @@ def main():
     ap.add_argument("--league-key", type=str, default=LEAGUE_KEY, help="Yahoo league key (default from env/config)")
     ap.add_argument("--matchups-out", type=str, default=None, help="Matchups CSV path")
     ap.add_argument("--players-out", type=str, default=None, help="Players CSV path")
+    ap.add_argument("--starters-out", type=str, default=None,
+                    help="Starters CSV path (actual vs projected points for each starter)")
     ap.add_argument("--per-week", action="store_true",
                     help="With --weeks/--season, also write the usual per-week CSVs")
     ap.add_argument("--delay", type=float, default=REQUEST_DELAY,
@@ -697,6 +765,7 @@ def main():
     if args.week is not None:
         matchups_out = args.matchups_out or f"yahoo_week_{args.week}.csv"
         players_out = args.players_out or f"yahoo_week_{args.week}_players.csv"
+        starters_out = args.starters_out or f"yahoo_week_{args.week}_starters.csv"
 
         try:
             matchup_rows, player_rows = fetch_week(args.week)
@@ -707,6 +776,8 @@ def main():
         print(f"Wrote {len(matchup_rows)} rows to {matchups_out}")
         write_players_csv(player_rows, players_out)
         print(f"Wrote {len(player_rows)} rows to {players_out}")
+        n = write_starters_csv(player_rows, starters_out)
+        print(f"Wrote {n} rows to {starters_out}")
         print("Export time:", datetime.now(timezone.utc).isoformat())
         return
 
@@ -723,6 +794,7 @@ def main():
 
     matchups_out = args.matchups_out or f"yahoo_{label}.csv"
     players_out = args.players_out or f"yahoo_{label}_players.csv"
+    starters_out = args.starters_out or f"yahoo_{label}_starters.csv"
 
     all_matchups, all_players, failed = [], [], []
     for i, week in enumerate(weeks, 1):
@@ -744,11 +816,14 @@ def main():
         if args.per_week:
             write_matchups_csv(matchup_rows, f"yahoo_week_{week}.csv")
             write_players_csv(player_rows, f"yahoo_week_{week}_players.csv")
+            write_starters_csv(player_rows, f"yahoo_week_{week}_starters.csv")
 
     write_matchups_csv(all_matchups, matchups_out)
     print(f"Wrote {len(all_matchups)} rows to {matchups_out}")
     write_players_csv(all_players, players_out)
     print(f"Wrote {len(all_players)} rows to {players_out}")
+    n = write_starters_csv(all_players, starters_out)
+    print(f"Wrote {n} rows to {starters_out}")
     print("Export time:", datetime.now(timezone.utc).isoformat())
 
     if failed:

@@ -45,7 +45,9 @@ class MatchupTests(unittest.TestCase):
         self.assertEqual(self.m, {
             "week": 1, "matchup_index": 1,
             "team1": "Brown Marks", "team1_key": "470.l.199661.t.8", "team1_points": 103.5,
+            "team1_projected": 93.24,
             "team2": "Everyone is Dead", "team2_key": "470.l.199661.t.1", "team2_points": 97.16,
+            "team2_projected": 111.15,
             "winner": "Brown Marks",
         })
 
@@ -66,10 +68,13 @@ class MatchupTests(unittest.TestCase):
         self.assertEqual(lamar["is_starter"], 1)
         self.assertEqual(lamar["points"], 24.96)
         self.assertEqual(lamar["opponent_name"], "Brown Marks")
+        self.assertEqual(lamar["projected_points"], 18.71)
+        self.assertEqual(mine[0]["projected_points"], 17.42)  # Trevor Lawrence, left side
 
         ravens = mine[1]
-        self.assertEqual((ravens["player_key"], ravens["primary_pos"], ravens["points"]),
-                         ("470.p.100033", "DEF", 7.0))
+        self.assertEqual((ravens["player_key"], ravens["primary_pos"], ravens["points"],
+                          ravens["projected_points"]),
+                         ("470.p.100033", "DEF", 7.0, 6.36))
 
         addison = theirs[2]
         self.assertEqual((addison["roster_slot"], addison["is_starter"], addison["points"]),
@@ -81,6 +86,12 @@ class MatchupTests(unittest.TestCase):
             '<td class="Fz-xxl Ta-start">97.16</td>', "")
         m, _ = yw.parse_matchup_page(html, "199661", 1, "470", 1)
         self.assertEqual((m["team1_points"], m["team2_points"]), (103.5, 97.16))
+
+    def test_header_projection_missing_falls_back_to_total_row(self):
+        html = fixture("matchup_week_1_8_vs_1.html").replace(
+            '<th class="Fz-xxs">Orig Proj</th>', '<th class="Fz-xxs"></th>')
+        m, _ = yw.parse_matchup_page(html, "199661", 1, "470", 1)
+        self.assertEqual((m["team1_projected"], m["team2_projected"]), (93.24, 111.15))
 
 
 if __name__ == "__main__":
