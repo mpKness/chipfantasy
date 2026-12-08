@@ -145,6 +145,27 @@ class NflStatus:
         return None, ""
 
 
+    def injury_status(self, yahoo_id, name, pos, team, week):
+        """(was_injured, label) for any player-week, played or not.
+
+        was_injured is True if he was on the reserve list (IR/PUP/NFI) or on
+        that week's injury report as Out, Doubtful or Questionable, False if
+        neither, None if there is no NFL data for him that week. The label is
+        e.g. "IR" or "Questionable (Hamstring)"."""
+        if week not in self.weeks or pos == "DEF":
+            return None, ""
+        gsis = self.gsis_for(yahoo_id, name, pos, team)
+        if gsis is None:
+            return None, ""
+        status, abbr = self.status.get((gsis, week), ("", ""))
+        report, injury = self.report.get((gsis, week), ("", ""))
+        if status == "RES":
+            return True, {"R04": "PUP", "R05": "NFI", "R48": "IR, designated to return"}.get(abbr, "IR")
+        if report and "not injury related" not in injury.lower():
+            return True, f"{report} ({injury})" if injury else report
+        return False, ""
+
+
 def _rank(status):
     return {"RES": 3, "EXE": 3, "INA": 2, "ACT": 1}.get(status, 0)
 

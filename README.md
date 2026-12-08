@@ -85,7 +85,7 @@ Each injured week is valued at that player's average in the weeks he did play. T
 - `injured_now`: players currently tagged IR / O / D / NA, from the latest week
 - `biggest_losses`: the three injuries that cost the most
 
-The players CSV gets `game_status` ("Bye", "Final W 24-19 @ Mia"), `status_now` (today's Yahoo tag), `missed_game` (1 = out injured) and `absence_reason` ("reserve list: IR", "injury report: Out (Knee)", "not on injury report", ...). If the NFL files can't be downloaded, the script estimates instead (out with 0 projection after having played earlier in the season, or in an IR slot) and marks those reasons "estimated".
+The players CSV (season, multi-week and single-week runs) gets `game_status` ("Bye", "Final W 24-19 @ Mia"), `status_now` (today's Yahoo tag), `was_injured` (1 = on IR or that week's NFL injury report, even if he played; blank for defenses and weeks the NFL data doesn't cover yet), `injury_status` ("IR", "Questionable (Hamstring)"), `missed_game` (1 = out injured) and `absence_reason` ("reserve list: IR", "injury report: Out (Knee)", "not on injury report", ...). If the NFL files can't be downloaded, the script estimates instead (out with 0 projection after having played earlier in the season, or in an IR slot) and marks those reasons "estimated".
 
 ### Web mode (while the API is blocked)
 

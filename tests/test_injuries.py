@@ -136,6 +136,20 @@ class NflStatusTests(unittest.TestCase):
         self.assertEqual(a("470.p.31856", "Josh Jacobs", "RB", "GB", 3), (False, "exempt/suspended"))
         self.assertEqual(a("470.p.31002", "Lamar Jackson", "QB", "Bal", 4), (None, ""))  # no data
 
+    def test_injury_status_for_any_week(self):
+        s = self.nfl.injury_status
+        self.assertEqual(s("470.p.31002", "Lamar Jackson", "QB", "Bal", 3), (True, "IR"))
+        self.assertEqual(s("470.p.1", "Jeremiyah Love", "RB", "LAR", 3), (True, "Out (Ankle)"))
+        self.assertEqual(s("470.p.41930", "Shedeur Sanders", "QB", "Cle", 3), (False, ""))
+        self.assertEqual(s("470.p.41930", "Shedeur Sanders", "QB", "Cle", 9), (None, ""))
+
+    def test_was_injured_even_when_he_played(self):
+        r = row(3, "A", "470.p.1", "LAR", "RB", 14.0, 12.0)
+        r.update(player_name="Jeremiyah Love", primary_pos="RB")
+        injuries.mark_missed_games([r], self.nfl)
+        self.assertEqual((r["was_injured"], r["injury_status"], r["missed_game"]),
+                         (1, "Out (Ankle)", 0))
+
     def test_backup_who_sat_is_not_an_injury(self):
         rows = [row(2, "A", "470.p.41930", "Cle", "QB", 22.0, 13.0),
                 row(3, "A", "470.p.41930", "Cle", "BN", 0.0, 0.0)]

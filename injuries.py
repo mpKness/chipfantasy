@@ -95,8 +95,13 @@ def _no_game_weeks(rows):
 
 
 def mark_missed_games(rows, nfl=None):
-    """Add missed_game (1 = out injured, else 0) and absence_reason to each
-    player row, in place. nfl is an nfl_status.NflStatus, or None to estimate."""
+    """Add to each player row, in place:
+      missed_game     1 = out injured that week, else 0
+      absence_reason  why he didn't play, when he didn't
+      was_injured     1 = on IR or the injury report that week (even if he
+                      played), 0 = not, blank = no NFL data for him that week
+      injury_status   e.g. "IR" or "Questionable (Hamstring)"
+    nfl is an nfl_status.NflStatus, or None to estimate."""
     no_game = _no_game_weeks(rows)
     first_played = {}
     for r in rows:
@@ -124,6 +129,16 @@ def mark_missed_games(rows, nfl=None):
             reason = "estimated: " + ("out" if hurt else "had not played yet")
         r["missed_game"] = 1 if hurt else 0
         r["absence_reason"] = reason
+    for r in rows:
+        injured, label = (None, "")
+        if nfl is not None:
+            injured, label = nfl.injury_status(r.get("player_key"), r.get("player_name"),
+                                               r.get("primary_pos"), r.get("nfl_team"), _i(r["week"]))
+        if r["missed_game"]:
+            injured = True
+            label = label or r["absence_reason"]
+        r["was_injured"] = "" if injured is None else (1 if injured else 0)
+        r["injury_status"] = label
     return rows
 
 

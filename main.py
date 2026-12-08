@@ -496,6 +496,8 @@ def write_players_csv(rows, out_path: str):
         "beat_projection",
         "game_status",
         "status_now",
+        "was_injured",
+        "injury_status",
         "missed_game",
         "absence_reason",
     ]
@@ -753,6 +755,7 @@ def main():
         except fatal_errors as e:
             raise SystemExit(f"Error: {e}")
 
+        injuries.mark_missed_games(player_rows, injuries.load_nfl_status(args.nfl_season))
         write_matchups_csv(matchup_rows, matchups_out)
         print(f"Wrote {len(matchup_rows)} rows to {matchups_out}")
         write_players_csv(player_rows, players_out)
