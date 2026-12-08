@@ -1,4 +1,4 @@
-"""Starters CSV (actual vs projected) and the API parser's projection fields.
+"""Players CSV projection columns (actual vs projected) and the API parser's projection fields.
 
 Run from the repo folder:  python -m unittest discover tests
 """
@@ -21,38 +21,32 @@ def read_csv(path):
         return list(csv.DictReader(f))
 
 
-class StartersCsvTests(unittest.TestCase):
-    def test_web_matchup_to_starters_csv(self):
+class PlayersCsvTests(unittest.TestCase):
+    def test_web_matchup_to_players_csv(self):
         with open(os.path.join(HERE, "matchup_week_1_8_vs_1.html"), encoding="utf-8") as f:
             _, rows = yw.parse_matchup_page(f.read(), "199661", 1, "470", 1)
         with tempfile.TemporaryDirectory() as d:
-            out = os.path.join(d, "starters.csv")
-            n = main.write_starters_csv(rows, out)
+            out = os.path.join(d, "players.csv")
+            main.write_players_csv(rows, out)
             got = read_csv(out)
-        self.assertEqual(n, 3)  # bench players left out
-        self.assertEqual(list(got[0].keys()), main.STARTER_FIELDS)
+        self.assertEqual(len(got), 7)  # starters and bench in one file
         by_name = {r["player_name"]: r for r in got}
-        self.assertEqual(set(by_name), {"Trevor Lawrence", "Ravens", "Lamar Jackson"})
         tl = by_name["Trevor Lawrence"]
-        self.assertEqual((tl["projected_points"], tl["points"], tl["points_vs_projected"],
-                          tl["beat_projection"]), ("17.42", "26.1", "8.68", "1"))
-        self.assertEqual(by_name["Lamar Jackson"]["opponent_name"], "Brown Marks")
+        self.assertEqual((tl["was_starter"], tl["projected_points"], tl["points"],
+                          tl["points_vs_projected"], tl["beat_projection"]),
+                         ("1", "17.42", "26.1", "8.68", "1"))
+        ml = by_name["MarShawn Lloyd"]
+        self.assertEqual((ml["was_starter"], ml["points_vs_projected"], ml["beat_projection"]),
+                         ("0", "-6.26", "0"))
+        self.assertEqual(sum(r["was_starter"] == "1" for r in got), 3)
 
     def test_missing_projection_leaves_blanks(self):
-        rows = [{"is_starter": 1, "player_name": "X", "points": 5.0, "projected_points": None}]
-        with tempfile.TemporaryDirectory() as d:
-            out = os.path.join(d, "s.csv")
-            main.write_starters_csv(rows, out)
-            got = read_csv(out)[0]
-        self.assertEqual((got["points_vs_projected"], got["beat_projection"]), ("", ""))
-
-    def test_players_csv_has_projection_columns(self):
-        rows = [{"is_starter": 0, "player_name": "Y", "points": 3.7, "projected_points": 9.96}]
+        rows = [{"was_starter": 1, "player_name": "X", "points": 5.0, "projected_points": None}]
         with tempfile.TemporaryDirectory() as d:
             out = os.path.join(d, "p.csv")
             main.write_players_csv(rows, out)
             got = read_csv(out)[0]
-        self.assertEqual((got["projected_points"], got["points_vs_projected"]), ("9.96", "-6.26"))
+        self.assertEqual((got["points_vs_projected"], got["beat_projection"]), ("", ""))
 
 
 class ApiProjectionTests(unittest.TestCase):
@@ -68,7 +62,7 @@ class ApiProjectionTests(unittest.TestCase):
             ]},
         }}}}]}}
         rows = main.parse_team_players_from_roster_stats(roster, 1, "Brown Marks", "470.l.199661.t.8")
-        self.assertEqual((rows[0]["points"], rows[0]["projected_points"], rows[0]["is_starter"]),
+        self.assertEqual((rows[0]["points"], rows[0]["projected_points"], rows[0]["was_starter"]),
                          (26.1, 17.42, 1))
 
     def test_team_projected_points_from_scoreboard(self):
