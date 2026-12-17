@@ -33,6 +33,7 @@ STEP_ORDER = ["build", "stage", "project", "upload"]
 MAX_LOG = 2000
 PROJECT_NAME = re.compile(r"^[a-z0-9][a-z0-9-]{0,56}[a-z0-9]$")
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
+LOG_PATH = re.compile(r'Logs were written to "([^"]+)"')
 DEPLOY_URL = re.compile(r"https://[a-z0-9]+\.([a-z0-9-]+)\.pages\.dev")
 
 HEADERS_FILE = """\
@@ -55,7 +56,27 @@ def explain(out, fallback):
     if "authentication" in low or "[code: 10000]" in low or "[code: 9109]" in low or "unauthorized" in low:
         return ("Cloudflare didn't accept the API token or account ID. Check them under Settings > "
                 "Publish (the token needs the Account · Cloudflare Pages · Edit permission).")
+    if "failed to upload files" in low:
+        return ("Cloudflare accepted the token, but the file upload kept dropping. That's usually the network "
+                "(a VPN, firewall or WSL's network settings cutting off larger uploads). The reason from "
+                "wrangler's log is at the end of the log below.")
     return fallback
+
+
+def failure_details(out, max_lines=40):
+    """wrangler hides why an upload failed ("Error: {}"); its debug log file has the real
+    error. Return the lines around each "failed:" entry in that file."""
+    m = LOG_PATH.search(out)
+    if not m or not os.path.exists(m.group(1)):
+        return []
+    with open(m.group(1), encoding="utf-8", errors="replace") as f:
+        lines = [ANSI.sub("", l.rstrip("\n")) for l in f]
+    keep = set()
+    for i, line in enumerate(lines):
+        if "failed:" in line or "cause" in line.lower():
+            keep.update(range(i, min(i + 12, len(lines))))
+    picked = [lines[i] for i in sorted(keep)]
+    return picked[-max_lines:]
 
 
 def missing_settings(settings):
@@ -265,6 +286,11 @@ class PublishJob:
                                    "--commit-message", "Publish from Chip Fantasy"],
                                   env=cf_env, secret=token)
             if code:
+                details = failure_details(out)
+                if details:
+                    self._add("--- From wrangler's log file ---")
+                    for line in details:
+                        self._add(line.replace(token, "***") if token else line)
                 raise PublishError(explain(out, "The upload failed. The log has Cloudflare's answer."))
             self._set_step(i, state="done", seconds=round(time.time() - t0))
         except PublishError as e:
