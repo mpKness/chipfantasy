@@ -63,6 +63,18 @@ class PublishTests(unittest.TestCase):
         self.assertIn("API token", publish.explain("Authentication error [code: 10000]", "x"))
         self.assertEqual(publish.explain("something else", "x"), "x")
 
+    def test_upload_failure_details_from_log_file(self):
+        log = os.path.join(self.tmp, "wrangler.log")
+        with open(log, "w") as f:
+            f.write("--- 2026 debug\nPOST /pages/assets/upload\nfailed: TypeError: fetch failed\n"
+                    "  [cause]: Error: read ECONNRESET\nretrying...\n")
+        out = f'✘ [ERROR] Failed to upload files. Please try again. Error: {{}})\nLogs were written to "{log}"'
+        details = publish.failure_details(out)
+        self.assertIn("failed: TypeError: fetch failed", details)
+        self.assertTrue(any("ECONNRESET" in l for l in details))
+        self.assertIn("network", publish.explain(out, "x"))
+        self.assertEqual(publish.failure_details("no log line"), [])
+
     def test_missing_settings(self):
         self.assertEqual(publish.missing_settings({"cf_project": "chip-fantasy"}),
                          ["Cloudflare account ID", "Cloudflare API token"])
