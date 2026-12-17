@@ -18,6 +18,9 @@ DEFAULTS = {
     "cf_account_id": os.getenv("CLOUDFLARE_ACCOUNT_ID", ""),
     "cf_api_token": os.getenv("CLOUDFLARE_API_TOKEN", ""),
     "cf_project": os.getenv("CLOUDFLARE_PAGES_PROJECT", "chip-fantasy"),
+    # How Publish uploads: "direct" (wrangler from this computer) or "github" (push the site to
+    # the repo's `site` branch; a GitHub Action uploads it to Cloudflare from GitHub's servers).
+    "cf_method": "direct",
     "cf_last_publish": None,
     "cf_url": "",       # the pages.dev address, filled in after the first publish
     "cf_domain": "",    # optional custom domain, e.g. fantasy.michaelkness.com
