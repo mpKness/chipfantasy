@@ -240,7 +240,11 @@ class PublishJob:
         token = settings["cf_api_token"]
         cf_env = dict(os.environ, CLOUDFLARE_API_TOKEN=token,
                       CLOUDFLARE_ACCOUNT_ID=settings["cf_account_id"],
-                      WRANGLER_SEND_METRICS="false", WRANGLER_HIDE_BANNER="true", CI="true", NO_COLOR="1", FORCE_COLOR="0")
+                      WRANGLER_SEND_METRICS="false", WRANGLER_HIDE_BANNER="true", CI="true", NO_COLOR="1", FORCE_COLOR="0",
+                      # WSL often has IPv6 addresses it can't route, and Node gives each address
+                      # only 250 ms before trying the next: prefer IPv4 and wait longer.
+                      NODE_OPTIONS=(os.environ.get("NODE_OPTIONS", "") + " --dns-result-order=ipv4first"
+                                    " --network-family-autoselection-attempt-timeout=2000").strip())
         i = 0
         try:
             npm = _npm()
