@@ -25,3 +25,4 @@ web/node_modules/
 web/dist/
 yahoo_cookie.txt.new
 web/*.tsbuildinfo
+web/dist-viewer/

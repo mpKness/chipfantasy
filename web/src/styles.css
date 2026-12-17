@@ -171,3 +171,13 @@ tr.selected { background: var(--neutral-bg) !important; }
   margin-top: 14px; max-height: 50vh; overflow: auto; font-size: 11.5px; line-height: 1.4;
   background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px; white-space: pre-wrap;
 }
+
+.header-actions { display: flex; gap: 10px; align-items: center; }
+footer { margin-top: 24px; text-align: center; line-height: 1.8; }
+input.wide { width: min(420px, 100%); }
+.form-grid { display: grid; grid-template-columns: max-content 1fr; gap: 8px 12px; align-items: center; margin-top: 10px; }
+.form-grid label { font-size: 13px; color: var(--text-secondary); }
+@media (max-width: 640px) {
+  header { flex-wrap: wrap; gap: 10px; }
+  .form-grid { grid-template-columns: 1fr; }
+}

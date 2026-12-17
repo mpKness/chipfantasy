@@ -35,6 +35,8 @@ def main():
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--rebuild", action="store_true", help="Rebuild the site (after pulling new code)")
     ap.add_argument("--no-browser", action="store_true", help="Don't open a browser tab")
+    ap.add_argument("--publish", action="store_true",
+                    help="Publish the latest data to Cloudflare Pages and exit (uses Settings > Publish)")
     ap.add_argument("--api-only", action="store_true",
                     help="Only run the API (for npm run dev in web/, which serves the site)")
     args = ap.parse_args()
@@ -44,6 +46,18 @@ def main():
         import fastapi  # noqa: F401
     except ImportError:
         raise SystemExit("Missing packages. Run: pip install -r requirements.txt")
+
+    if args.publish:
+        os.chdir(ROOT)
+        sys.path.insert(0, ROOT)
+        from server.publish import JOB
+        try:
+            JOB.start(wait=True, echo=True)
+        except (ValueError, RuntimeError) as e:
+            raise SystemExit(str(e))
+        snap = JOB.snapshot()
+        print(f"\n{snap['message']} {snap['url']}".rstrip())
+        raise SystemExit(0 if snap["state"] == "done" else 1)
 
     if not args.api_only:
         build_site(force=args.rebuild)

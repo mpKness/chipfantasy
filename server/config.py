@@ -6,11 +6,21 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(ROOT, "app_data")
 WEB_DIST = os.path.join(ROOT, "web", "dist")
+VIEWER_DIST = os.path.join(ROOT, "web", "dist-viewer")
+PUBLISH_DIR = os.path.join(DATA_DIR, "publish")
 SETTINGS_FILE = os.path.join(DATA_DIR, "settings.json")
 
 DEFAULTS = {
     "league_id": os.getenv("YAHOO_LEAGUE_ID", "199661"),
     "cookie_file": os.getenv("YAHOO_COOKIE_FILE", "yahoo_cookie.txt"),
+    # Cloudflare Pages, for Publish. The token stays in app_data/settings.json (gitignored)
+    # and is never sent back to the page or published.
+    "cf_account_id": os.getenv("CLOUDFLARE_ACCOUNT_ID", ""),
+    "cf_api_token": os.getenv("CLOUDFLARE_API_TOKEN", ""),
+    "cf_project": os.getenv("CLOUDFLARE_PAGES_PROJECT", "chip-fantasy"),
+    "cf_last_publish": None,
+    "cf_url": "",       # the pages.dev address, filled in after the first publish
+    "cf_domain": "",    # optional custom domain, e.g. fantasy.michaelkness.com
 }
 
 

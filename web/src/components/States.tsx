@@ -1,11 +1,14 @@
 import { ReactNode } from "react";
+import { VIEWER } from "../api";
 
 export function Empty({ error, children }: { error?: string | null; children?: ReactNode }) {
   return (
     <div className="empty">
       <p>{children ?? "No data yet."}</p>
       {error && !error.startsWith("No data yet") && <p className="muted">{error}</p>}
-      <p className="muted">Use the Refresh league data button at the top to pull it from Yahoo.</p>
+      <p className="muted">
+        {VIEWER ? "Check back after the next update." : "Use the Refresh league data button at the top to pull it from Yahoo."}
+      </p>
     </div>
   );
 }
