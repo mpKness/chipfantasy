@@ -24,3 +24,4 @@ app_data/
 web/node_modules/
 web/dist/
 yahoo_cookie.txt.new
+web/*.tsbuildinfo
