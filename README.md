@@ -171,6 +171,35 @@ How a move is scored:
 
 It only scores weeks that have been played: a game that hasn't gone final yet doesn't count. Options: `--year 2026`, `--players-csv`, `--league-id`, `--cookie-file`, `--save-html`, `--moves-out`, `--teams-out`.
 
+### Web app
+
+Everything above also runs as a website on your own computer, with a tab for each view: **Matchups** (weekly scores and standings), **Players** (actual vs projected for every player, with filters), **Draft grades**, **Injuries** and **Transactions**, plus **Settings** for your Yahoo cookie.
+
+One-time setup:
+
+1. `pip install -r requirements.txt` (adds FastAPI and Uvicorn).
+2. Install Node.js LTS from https://nodejs.org (only needed to build the site), then open a new PowerShell window.
+
+Start it:
+
+```
+python app.py
+```
+
+The first run builds the site (about a minute), then opens http://localhost:8000 in your browser. It only listens on this computer, not your network. Press Ctrl+C in the terminal to stop it.
+
+Using it:
+
+1. Open **Settings**, paste your Yahoo cookie (same steps as web mode above) and click **Save cookie**. It checks the cookie with Yahoo right away, and saves it to `yahoo_cookie.txt`, so the command-line scripts use it too.
+2. Click **Refresh league data**, pick what to pull and click **Start refresh**. It runs the same commands as above (`main.py --season --source web`, `draft.py`, `transactions.py`) and shows their output as they go. The season pull takes a few minutes. You can close the panel and keep browsing; the tabs update when it finishes.
+3. If the cookie has expired, the refresh stops and the app tells you to paste a new one.
+
+The data is saved in `app_data/` (gitignored), so the app opens instantly next time and only goes to Yahoo when you click Refresh. Each table has a **Download CSV** link.
+
+After pulling new code, run `python app.py --rebuild` once so the site picks up the changes. Other options: `--port 8001`, `--no-browser`.
+
+To work on the site itself: run `python app.py --api-only` in one terminal and `npm run dev` in `web/` in another, then open http://localhost:5173 (it reloads as you edit). The site is React + TypeScript (Vite) in `web/src/`, one file per tab in `web/src/tabs/`. The backend is FastAPI in `server/`.
+
 ### League keys
 
 Set `YAHOO_LEAGUE_KEY` in env.sh to change which league the data is pulled from, then rerun `source env.sh`. If it isn't set, the script defaults to the 2025 league.
