@@ -200,6 +200,22 @@ After pulling new code, run `python app.py --rebuild` once so the site picks up 
 
 To work on the site itself: run `python app.py --api-only` in one terminal and `npm run dev` in `web/` in another, then open http://localhost:5173 (it reloads as you edit). The site is React + TypeScript (Vite) in `web/src/`, one file per tab in `web/src/tabs/`. The backend is FastAPI in `server/`.
 
+### Publish to the web (Cloudflare Pages)
+
+The app can put a read-only copy of these tabs online for the league, for free, on Cloudflare Pages, e.g. at `fantasy.michaelkness.com`. Pulling data still happens on your computer: click **Refresh league data**, then **Publish to web**. Publish uploads the built site plus the latest CSVs (as JSON for the pages and the raw CSVs for downloading). The published site has no Refresh button or Settings tab, and every table keeps its **Download CSV** link, with links to the raw files at the bottom of each page. Your Yahoo cookie, `app_data/settings.json` and the Cloudflare token are never uploaded.
+
+One-time setup (the same steps are on the Settings tab):
+
+1. In the Cloudflare dashboard (the account that has michaelkness.com), copy your **account ID**: the 32-character code in the address bar after `dash.cloudflare.com/`.
+2. Create an API token at **My Profile → API Tokens → Create Token → Custom token** with one permission, **Account · Cloudflare Pages · Edit**.
+3. In the app's **Settings → Publish to the web**, paste both, keep the project name `chip-fantasy` (or pick another) and save.
+4. Click **Publish to web → Publish now**. The first run creates the Pages project and prints its address (`https://chip-fantasy.pages.dev` or similar).
+5. To use your domain: in Cloudflare, **Workers & Pages → chip-fantasy → Custom domains → Set up a domain**, enter `fantasy.michaelkness.com` and confirm. Because the domain's DNS is already on Cloudflare, it adds the DNS record for you. Enter the same domain in Settings so the app links to it.
+
+Publishing uses Cloudflare's `wrangler` tool, which `npm install` puts in `web/node_modules` (it needs Node.js 22.19 or newer). You can also publish without opening the site: `python app.py --publish`.
+
+To limit the site to the league instead of anyone with the link, turn on Cloudflare Access (Zero Trust, free for up to 50 people): **Zero Trust → Access → Applications → Add an application → Self-hosted**, domain `fantasy.michaelkness.com`, with a policy that allows your leaguemates' emails. They then sign in with a one-time code sent to their email.
+
 ### League keys
 
 Set `YAHOO_LEAGUE_KEY` in env.sh to change which league the data is pulled from, then rerun `source env.sh`. If it isn't set, the script defaults to the 2025 league.

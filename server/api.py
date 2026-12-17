@@ -9,6 +9,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from . import datasets
+from . import publish as publisher
 from .config import WEB_DIST, cookie_path, load_settings, save_settings
 from .refresh import JOB, STEP_ORDER, STEPS
 
@@ -30,6 +31,22 @@ def status():
         "datasets": datasets.summary(),
         "steps": [{"id": k, "label": STEPS[k]} for k in STEP_ORDER],
         "refresh": JOB.snapshot(since=10**9),
+        "publish": publish_info(s),
+    }
+
+
+def publish_info(s):
+    domain = (s.get("cf_domain") or "").strip()
+    return {
+        "account_id": s.get("cf_account_id") or "",
+        "token_set": bool(s.get("cf_api_token")),
+        "project": s.get("cf_project") or "",
+        "domain": domain,
+        "url": f"https://{domain}" if domain else (s.get("cf_url") or ""),
+        "pages_url": s.get("cf_url") or "",
+        "last": s.get("cf_last_publish"),
+        "missing": publisher.missing_settings(s),
+        "job": publisher.JOB.snapshot(since=10**9),
     }
 
 
@@ -51,6 +68,8 @@ class RefreshRequest(BaseModel):
 
 @app.post("/api/refresh")
 def start_refresh(req: RefreshRequest):
+    if publisher.JOB.snapshot()["state"] == "running":
+        raise HTTPException(409, "Wait for the publish to finish, then refresh.")
     try:
         JOB.start(req.steps)
     except ValueError as e:
@@ -69,6 +88,54 @@ def refresh_status(since: int = 0):
 def cancel_refresh():
     JOB.cancel()
     return JOB.snapshot(since=10**9)
+
+
+# ---------- Publish ----------
+
+@app.post("/api/publish")
+def start_publish():
+    if JOB.snapshot()["state"] == "running":
+        raise HTTPException(409, "Wait for the refresh to finish, then publish.")
+    try:
+        publisher.JOB.start()
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    except RuntimeError as e:
+        raise HTTPException(409, str(e))
+    return publisher.JOB.snapshot()
+
+
+@app.get("/api/publish")
+def publish_status(since: int = 0):
+    return publisher.JOB.snapshot(since=since)
+
+
+class CloudflareRequest(BaseModel):
+    account_id: str
+    project: str
+    domain: str = ""
+    api_token: str = ""   # blank keeps the saved one
+
+
+@app.post("/api/settings/cloudflare")
+def update_cloudflare(req: CloudflareRequest):
+    account = req.account_id.strip()
+    project = req.project.strip().lower()
+    domain = req.domain.strip().lower().removeprefix("https://").removeprefix("http://").strip("/")
+    if account and not (len(account) == 32 and all(c in "0123456789abcdef" for c in account.lower())):
+        raise HTTPException(400, "The account ID is the 32-character code on your Cloudflare dashboard's "
+                                 "Workers & Pages page (or in its URL).")
+    if not publisher.PROJECT_NAME.match(project):
+        raise HTTPException(400, "Use lowercase letters, numbers and dashes for the project name, like chip-fantasy.")
+    if domain and ("/" in domain or "." not in domain or " " in domain):
+        raise HTTPException(400, "Enter just the domain, like fantasy.michaelkness.com.")
+    updates = {"cf_account_id": account, "cf_project": project, "cf_domain": domain}
+    if req.api_token.strip():
+        updates["cf_api_token"] = req.api_token.strip()
+    if project != load_settings().get("cf_project"):
+        updates["cf_url"] = ""  # a different project has a different pages.dev address
+    save_settings(updates)
+    return status()
 
 
 # ---------- Settings ----------

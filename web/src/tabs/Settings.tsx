@@ -8,6 +8,14 @@ export default function Settings({ status, onChange }: { status: Status | null; 
   const [league, setLeague] = useState(status?.league_id ?? "");
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
+  const pub = status?.publish;
+  const [cf, setCf] = useState({
+    account_id: pub?.account_id ?? "",
+    project: pub?.project || "chip-fantasy",
+    domain: pub?.domain ?? "",
+    api_token: "",
+  });
+  const [cfMsg, setCfMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
   const run = async (fn: () => Promise<void>) => {
     setBusy(true);
@@ -40,6 +48,21 @@ export default function Settings({ status, onChange }: { status: Status | null; 
       onChange(await api.setLeague(league));
       setMsg({ ok: true, text: "League ID saved. Refresh to pull that league." });
     });
+
+  const saveCloudflare = async () => {
+    setBusy(true);
+    setCfMsg(null);
+    try {
+      onChange(await api.setCloudflare(cf));
+      setCf((c) => ({ ...c, api_token: "" }));
+      setCfMsg({ ok: true, text: "Saved. Use Publish to web at the top to upload." });
+    } catch (e) {
+      setCfMsg({ ok: false, text: (e as Error).message });
+    } finally {
+      setBusy(false);
+    }
+  };
+  const set = (k: keyof typeof cf) => (e: React.ChangeEvent<HTMLInputElement>) => setCf({ ...cf, [k]: e.target.value });
 
   return (
     <>
@@ -91,6 +114,75 @@ export default function Settings({ status, onChange }: { status: Status | null; 
           <button disabled={busy || league === status?.league_id} onClick={saveLeague}>
             Save
           </button>
+        </div>
+      </Section>
+      <Section title="Publish to the web (Cloudflare Pages)">
+        <p>
+          <b>Publish to web</b> uploads a read-only copy of these tabs and your latest data to Cloudflare Pages
+          (free). Pulling data still happens here. Your cookie and these settings are never uploaded.
+        </p>
+        <ol className="steps">
+          <li>
+            Sign in at{" "}
+            <a href="https://dash.cloudflare.com" target="_blank" rel="noreferrer">
+              dash.cloudflare.com
+            </a>{" "}
+            (the account that has michaelkness.com). Your <b>account ID</b> is the 32-character code in the address
+            bar after <code>dash.cloudflare.com/</code>, also under <b>Account ID</b> on the domain's Overview page.
+          </li>
+          <li>
+            Make an API token:{" "}
+            <a href="https://dash.cloudflare.com/profile/api-tokens" target="_blank" rel="noreferrer">
+              My Profile → API Tokens
+            </a>{" "}
+            → <b>Create Token</b> → <b>Custom token</b>. Add one permission: <b>Account · Cloudflare Pages · Edit</b>.
+            Create it and copy it (Cloudflare shows it only once).
+          </li>
+          <li>Fill in the boxes below, save, then click <b>Publish to web</b> at the top.</li>
+          <li>
+            After the first publish, put it on your domain: in Cloudflare open <b>Workers &amp; Pages</b> → your project →{" "}
+            <b>Custom domains</b> → <b>Set up a domain</b> and enter e.g. <code>fantasy.michaelkness.com</code>. Cloudflare
+            adds the DNS record. Then enter the same domain below so this app links to it.
+          </li>
+        </ol>
+        <div className="form-grid">
+          <label htmlFor="cf-account">Account ID</label>
+          <input id="cf-account" className="wide" value={cf.account_id} onChange={set("account_id")} spellCheck={false} />
+          <label htmlFor="cf-token">API token</label>
+          <input
+            id="cf-token"
+            className="wide"
+            type="password"
+            autoComplete="off"
+            placeholder={pub?.token_set ? "Saved (leave blank to keep it)" : "Paste the token"}
+            value={cf.api_token}
+            onChange={set("api_token")}
+          />
+          <label htmlFor="cf-project">Project name</label>
+          <input id="cf-project" className="wide" value={cf.project} onChange={set("project")} spellCheck={false} />
+          <label htmlFor="cf-domain">Custom domain</label>
+          <input
+            id="cf-domain"
+            className="wide"
+            placeholder="optional, e.g. fantasy.michaelkness.com"
+            value={cf.domain}
+            onChange={set("domain")}
+            spellCheck={false}
+          />
+        </div>
+        <div className="row">
+          <button className="primary" disabled={busy || !cf.account_id.trim() || !cf.project.trim()} onClick={saveCloudflare}>
+            Save
+          </button>
+          {pub?.pages_url && (
+            <span className="muted">
+              Cloudflare address:{" "}
+              <a href={pub.pages_url} target="_blank" rel="noreferrer">
+                {pub.pages_url.replace("https://", "")}
+              </a>
+            </span>
+          )}
+          {cfMsg && <span className={cfMsg.ok ? "pos" : "neg"}>{cfMsg.text}</span>}
         </div>
       </Section>
     </>

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { api, Status } from "./api";
+import { api, Status, VIEWER } from "./api";
+import PublishPanel from "./components/PublishPanel";
 import RefreshPanel from "./components/RefreshPanel";
 import { ago, DataVersion } from "./hooks";
 import Draft from "./tabs/Draft";
@@ -9,7 +10,7 @@ import Players from "./tabs/Players";
 import Settings from "./tabs/Settings";
 import Transactions from "./tabs/Transactions";
 
-const TABS = [
+const ALL_TABS = [
   { id: "matchups", label: "Matchups", step: "season" },
   { id: "players", label: "Players", step: "season" },
   { id: "draft", label: "Draft grades", step: "draft" },
@@ -17,7 +18,9 @@ const TABS = [
   { id: "transactions", label: "Transactions", step: "transactions" },
   { id: "settings", label: "Settings", step: null },
 ] as const;
-type TabId = (typeof TABS)[number]["id"];
+type TabId = (typeof ALL_TABS)[number]["id"];
+// The published copy is read-only: no Settings.
+const TABS = ALL_TABS.filter((t) => !VIEWER || t.id !== "settings");
 
 const initialTab = (): TabId => {
   const h = window.location.hash.slice(1);
@@ -29,6 +32,7 @@ export default function App() {
   const [status, setStatus] = useState<Status | null>(null);
   const [statusError, setStatusError] = useState<string | null>(null);
   const [panel, setPanel] = useState(false);
+  const [publishPanel, setPublishPanel] = useState(false);
   const [version, setVersion] = useState(0);
 
   const setTab = (t: TabId) => {
@@ -66,6 +70,7 @@ export default function App() {
     }, 3000);
     return () => clearInterval(t);
   }, [running, panel]);
+  const publishing = status?.publish?.job.state === "running";
   const lastUpdate = status
     ? Math.max(0, ...Object.values(status.datasets).map((d) => d.updated ?? 0))
     : 0;
@@ -84,12 +89,20 @@ export default function App() {
             <h1>Chip Fantasy</h1>
             <div className="muted small">
               Bottle Drop · league {status?.league_id ?? "…"} · data updated {ago(lastUpdate || null)}
+              {VIEWER && status?.published ? <> · published {ago(status.published)}</> : null}
             </div>
           </div>
         </div>
-        <button className="primary" onClick={() => setPanel(true)}>
-          {running ? "Refreshing…" : "Refresh league data"}
-        </button>
+        {!VIEWER && (
+          <div className="header-actions">
+            <button onClick={() => setPublishPanel(true)} disabled={!status}>
+              {publishing ? "Publishing…" : "Publish to web"}
+            </button>
+            <button className="primary" onClick={() => setPanel(true)}>
+              {running ? "Refreshing…" : "Refresh league data"}
+            </button>
+          </div>
+        )}
       </header>
       <nav>
         {TABS.map((t) => (
@@ -99,7 +112,13 @@ export default function App() {
         ))}
       </nav>
       <main>
-        {statusError && <div className="banner warn">Can't reach the app's server: {statusError}. Is python app.py running?</div>}
+        {statusError && (
+          <div className="banner warn">
+            {VIEWER
+              ? `Couldn't load the league data (${statusError}). Try reloading the page.`
+              : `Can't reach the app's server: ${statusError}. Is python app.py running?`}
+          </div>
+        )}
         {status?.refresh.state === "login" && tab !== "settings" && (
           <div className="banner warn">
             The last refresh stopped because Yahoo didn't accept your cookie.{" "}
@@ -117,7 +136,34 @@ export default function App() {
         {tab === "injuries" && <Injuries />}
         {tab === "transactions" && <Transactions />}
         {tab === "settings" && <Settings key={status?.league_id} status={status} onChange={setStatus} />}
+        {VIEWER && status && (
+          <footer className="muted small">
+            Raw data:{" "}
+            {Object.entries(status.datasets).map(([name, d], i) => (
+              <span key={name}>
+                {i > 0 && " · "}
+                <a href={`data/${d.file}`} download>
+                  {d.file}
+                </a>
+              </span>
+            ))}
+          </footer>
+        )}
       </main>
+      {publishPanel && status?.publish && (
+        <PublishPanel
+          status={status}
+          onClose={() => {
+            setPublishPanel(false);
+            loadStatus();
+          }}
+          onFinished={loadStatus}
+          goSettings={() => {
+            setPublishPanel(false);
+            setTab("settings");
+          }}
+        />
+      )}
       {panel && status && (
         <RefreshPanel
           status={status}
