@@ -21,7 +21,10 @@ export interface PublishSnapshot extends Omit<RefreshSnapshot, "state"> {
   url: string;
 }
 
+export type PublishMethod = "direct" | "github";
+
 export interface PublishInfo {
+  method: PublishMethod;
   account_id: string;
   token_set: boolean;
   project: string;
@@ -91,6 +94,6 @@ export const api = {
   setLeague: (league_id: string) => request<Status>("POST", "/api/settings", { league_id }),
   startPublish: () => request<PublishSnapshot>("POST", "/api/publish"),
   publish: (since: number) => request<PublishSnapshot>("GET", `/api/publish?since=${since}`),
-  setCloudflare: (body: { account_id: string; project: string; domain: string; api_token: string }) =>
+  setCloudflare: (body: { account_id: string; project: string; domain: string; api_token: string; method: PublishMethod }) =>
     request<Status>("POST", "/api/settings/cloudflare", body),
 };

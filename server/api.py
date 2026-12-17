@@ -38,6 +38,7 @@ def status():
 def publish_info(s):
     domain = (s.get("cf_domain") or "").strip()
     return {
+        "method": s.get("cf_method") or "direct",
         "account_id": s.get("cf_account_id") or "",
         "token_set": bool(s.get("cf_api_token")),
         "project": s.get("cf_project") or "",
@@ -115,6 +116,7 @@ class CloudflareRequest(BaseModel):
     project: str
     domain: str = ""
     api_token: str = ""   # blank keeps the saved one
+    method: str = "direct"
 
 
 @app.post("/api/settings/cloudflare")
@@ -129,7 +131,9 @@ def update_cloudflare(req: CloudflareRequest):
         raise HTTPException(400, "Use lowercase letters, numbers and dashes for the project name, like chip-fantasy.")
     if domain and ("/" in domain or "." not in domain or " " in domain):
         raise HTTPException(400, "Enter just the domain, like fantasy.michaelkness.com.")
-    updates = {"cf_account_id": account, "cf_project": project, "cf_domain": domain}
+    if req.method not in ("direct", "github"):
+        raise HTTPException(400, "Pick how to upload: direct or github.")
+    updates = {"cf_account_id": account, "cf_project": project, "cf_domain": domain, "cf_method": req.method}
     if req.api_token.strip():
         updates["cf_api_token"] = req.api_token.strip()
     if project != load_settings().get("cf_project"):

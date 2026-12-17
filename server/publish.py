@@ -30,6 +30,44 @@ STEPS = {
     "upload": "Upload to Cloudflare",
 }
 STEP_ORDER = ["build", "stage", "project", "upload"]
+GITHUB_STEPS = {
+    "build": STEPS["build"],
+    "stage": STEPS["stage"],
+    "push": "Push to GitHub (a GitHub Action uploads it to Cloudflare)",
+}
+GITHUB_STEP_ORDER = ["build", "stage", "push"]
+SITE_BRANCH = "site"
+GITHUB_DIR = os.path.join(DATA_DIR, "publish-github")
+
+# Lives on the site branch next to public/: GitHub runs it on each push to that branch.
+WORKFLOW = """\
+# Written by Chip Fantasy's Publish button (server/publish.py). Each publish replaces this
+# branch. It uploads public/ to Cloudflare Pages from GitHub's servers.
+# Needs repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
+name: Deploy to Cloudflare Pages
+on:
+  push:
+    branches: [site]
+  workflow_dispatch:
+concurrency:
+  group: cloudflare-pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{{{ secrets.CLOUDFLARE_API_TOKEN }}}}
+      CLOUDFLARE_ACCOUNT_ID: ${{{{ secrets.CLOUDFLARE_ACCOUNT_ID }}}}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Create the Pages project if it's missing
+        run: npx --yes wrangler@4 pages project create {project} --production-branch main || true
+      - name: Upload
+        run: npx --yes wrangler@4 pages deploy public --project-name {project} --branch main --commit-dirty=true
+"""
 MAX_LOG = 2000
 PROJECT_NAME = re.compile(r"^[a-z0-9][a-z0-9-]{0,56}[a-z0-9]$")
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
@@ -59,7 +97,8 @@ def explain(out, fallback):
     if "failed to upload files" in low:
         return ("Cloudflare accepted the token, but the file upload kept dropping. That's usually the network "
                 "(a VPN, firewall or WSL's network settings cutting off larger uploads). The reason from "
-                "wrangler's log is at the end of the log below.")
+                "wrangler's log is at the end of the log below. If it keeps happening, switch Settings > "
+                "Publish to \"Through GitHub\", which uploads from GitHub's servers instead.")
     return fallback
 
 
@@ -82,6 +121,9 @@ def failure_details(out, max_lines=40):
 def missing_settings(settings):
     """What still has to be filled in under Settings > Publish, as a list of labels."""
     out = []
+    if settings.get("cf_method") == "github":
+        # The Cloudflare token and account ID live in GitHub's secrets instead.
+        return [] if PROJECT_NAME.match(settings.get("cf_project") or "") else ["project name"]
     if not settings.get("cf_account_id"):
         out.append("Cloudflare account ID")
     if not settings.get("cf_api_token"):
@@ -126,6 +168,37 @@ def stage(dest=PUBLISH_DIR, viewer_dist=VIEWER_DIST, settings=None):
     with open(os.path.join(dest, "_headers"), "w", encoding="utf-8") as f:
         f.write(HEADERS_FILE)
     return included
+
+
+def stage_github(dest=GITHUB_DIR, site=PUBLISH_DIR, project="chip-fantasy"):
+    """The site branch's contents: public/ (the staged site) and the workflow that uploads it."""
+    if os.path.exists(dest):
+        shutil.rmtree(dest)
+    shutil.copytree(site, os.path.join(dest, "public"))
+    wf = os.path.join(dest, ".github", "workflows")
+    os.makedirs(wf)
+    with open(os.path.join(wf, "deploy.yml"), "w", encoding="utf-8") as f:
+        f.write(WORKFLOW.format(project=project))
+    with open(os.path.join(dest, "README.md"), "w", encoding="utf-8") as f:
+        f.write("# Published league site\n\nWritten by Chip Fantasy's Publish button; every publish "
+                "replaces this branch. The code is on main.\n")
+
+
+def github_actions_url(remote):
+    """https://github.com/owner/repo/actions from an https or ssh remote URL, if it's GitHub."""
+    m = re.search(r"github\.com[:/]([^/]+)/([^/]+?)(?:\.git)?/?$", remote or "")
+    return f"https://github.com/{m.group(1)}/{m.group(2)}/actions" if m else ""
+
+
+def explain_push(out):
+    low = out.lower()
+    if "workflow" in low and ("scope" in low or "refusing to allow" in low):
+        return ("GitHub refused the push because your login can't change workflow files. If you sign in "
+                "with the GitHub CLI, run: gh auth refresh -s workflow   then publish again.")
+    if "could not read username" in low or "authentication failed" in low or "permission denied" in low:
+        return ("GitHub didn't accept your login for the push. Check that git push works in this folder, "
+                "then publish again.")
+    return "Pushing to GitHub failed. The log has git's answer."
 
 
 def site_url(output, project):
@@ -177,6 +250,8 @@ class PublishJob:
 
     def start(self, wait=False, echo=False):
         settings = load_settings()
+        github = settings.get("cf_method") == "github"
+        steps, order = (GITHUB_STEPS, GITHUB_STEP_ORDER) if github else (STEPS, STEP_ORDER)
         missing = missing_settings(settings)
         if missing:
             raise ValueError("Fill in the " + ", ".join(missing) + " under Settings > Publish first.")
@@ -184,8 +259,8 @@ class PublishJob:
             if self.state == "running":
                 raise RuntimeError("Already publishing.")
             self.state = "running"
-            self.steps = [{"id": s, "label": STEPS[s], "state": "waiting", "seconds": None}
-                          for s in STEP_ORDER]
+            self.steps = [{"id": s, "label": steps[s], "state": "waiting", "seconds": None}
+                          for s in order]
             self.log = []
             self.started = time.time()
             self.finished = None
@@ -218,11 +293,11 @@ class PublishJob:
                 if s["state"] in ("waiting", "running"):
                     s["state"] = "skipped" if s["state"] == "waiting" else "failed"
 
-    def _cmd(self, cmd, env=None, secret=None):
-        """Run a command in web/, log its output, return (exit code, output)."""
+    def _cmd(self, cmd, env=None, secret=None, cwd=WEB):
+        """Run a command (in web/ unless told otherwise), log its output, return (exit code, output)."""
         shown = " ".join(os.path.basename(c) if i == 0 else c for i, c in enumerate(cmd))
         self._add(f"$ {shown}")
-        proc = subprocess.Popen(cmd, cwd=WEB, env=env, stdout=subprocess.PIPE,
+        proc = subprocess.Popen(cmd, cwd=cwd, env=env, stdout=subprocess.PIPE,
                                 stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
                                 text=True, encoding="utf-8", errors="replace", bufsize=1)
         out = []
@@ -252,7 +327,8 @@ class PublishJob:
             # 1. Build the viewer (also installs packages, wrangler included, if needed).
             t0 = time.time()
             self._set_step(i, state="running")
-            if not os.path.isdir(os.path.join(WEB, "node_modules")) or not _wrangler():
+            if not os.path.isdir(os.path.join(WEB, "node_modules")) or (
+                    not _wrangler() and settings.get("cf_method") != "github"):
                 code, _ = self._cmd([npm, "install"])
                 if code:
                     raise PublishError("npm install failed. The log has the error.")
@@ -267,6 +343,10 @@ class PublishJob:
             included = stage(settings=settings)
             self._add("Including: " + ", ".join(f"{datasets.DATASETS[n][0]}" for n in included))
             self._set_step(i, state="done", seconds=round(time.time() - t0))
+
+            if settings.get("cf_method") == "github":
+                i = 2
+                return self._push_github(settings, i)
 
             # 3. Create the Pages project the first time.
             i, t0 = 2, time.time()
@@ -310,6 +390,45 @@ class PublishJob:
         with self.lock:
             self.url = url
         self._finish("done", "Published.")
+
+    def _push_github(self, settings, i):
+        """Push the staged site to the repo's site branch; GitHub's Action uploads it."""
+        t0 = time.time()
+        self._set_step(i, state="running")
+        git = shutil.which("git")
+        if not git:
+            raise PublishError("Publishing through GitHub needs git.")
+        remote = subprocess.run([git, "-C", ROOT, "remote", "get-url", "--push", "origin"],
+                                capture_output=True, text=True).stdout.strip()
+        if not remote:
+            raise PublishError("This folder has no GitHub remote (origin) to push to.")
+
+        def ident(key, default):
+            v = subprocess.run([git, "-C", ROOT, "config", key], capture_output=True, text=True).stdout.strip()
+            return v or default
+
+        project = settings["cf_project"]
+        stage_github(project=project)
+        name, email = ident("user.name", "Chip Fantasy"), ident("user.email", "chipfantasy@localhost")
+        g = [git, "-c", f"user.name={name}", "-c", f"user.email={email}"]
+        for cmd in (g + ["init", "-q"], g + ["checkout", "-q", "-b", SITE_BRANCH], g + ["add", "-A"],
+                    g + ["commit", "-q", "-m", "Publish from Chip Fantasy"]):
+            code, out = self._cmd(cmd, cwd=GITHUB_DIR)
+            if code:
+                raise PublishError("Preparing the GitHub push failed. The log has git's answer.")
+        # The branch only ever holds the latest copy, so replace it rather than add history.
+        code, out = self._cmd(g + ["push", "--force", remote, f"HEAD:refs/heads/{SITE_BRANCH}"], cwd=GITHUB_DIR)
+        if code:
+            raise PublishError(explain_push(out))
+        self._set_step(i, state="done", seconds=round(time.time() - t0))
+
+        url = settings.get("cf_url") or f"https://{project}.pages.dev"
+        actions = github_actions_url(remote)
+        save_settings({"cf_last_publish": time.time(), "cf_url": url})
+        with self.lock:
+            self.url = url
+        self._finish("done", "Pushed to GitHub. Its Action uploads the site to Cloudflare in about a minute"
+                     + (f"; progress is at {actions}" if actions else "") + ".")
 
 
 JOB = PublishJob()

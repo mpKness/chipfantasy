@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { api, Status } from "../api";
+import { api, PublishMethod, Status } from "../api";
 import { Section } from "../components/States";
 import { ago } from "../hooks";
 
@@ -14,7 +14,9 @@ export default function Settings({ status, onChange }: { status: Status | null; 
     project: pub?.project || "chip-fantasy",
     domain: pub?.domain ?? "",
     api_token: "",
+    method: (pub?.method ?? "direct") as PublishMethod,
   });
+  const viaGithub = cf.method === "github";
   const [cfMsg, setCfMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
   const run = async (fn: () => Promise<void>) => {
@@ -138,6 +140,14 @@ export default function Settings({ status, onChange }: { status: Status | null; 
             → <b>Create Token</b> → <b>Custom token</b>. Add one permission: <b>Account · Cloudflare Pages · Edit</b>.
             Create it and copy it (Cloudflare shows it only once).
           </li>
+          <li>
+            Pick how to upload. <b>From this computer</b> sends the files straight to Cloudflare. <b>Through GitHub</b>{" "}
+            pushes them to this repo's <code>site</code> branch, and a GitHub Action uploads them from GitHub's servers.
+            Use that one if uploads from here keep failing. It needs the token and account ID saved as GitHub secrets:
+            in the repo on GitHub, <b>Settings → Secrets and variables → Actions → New repository secret</b>, add{" "}
+            <code>CLOUDFLARE_API_TOKEN</code> and <code>CLOUDFLARE_ACCOUNT_ID</code>. Your <code>git push</code> login
+            is used for the push.
+          </li>
           <li>Fill in the boxes below, save, then click <b>Publish to web</b> at the top.</li>
           <li>
             After the first publish, put it on your domain: in Cloudflare open <b>Workers &amp; Pages</b> → your project →{" "}
@@ -146,6 +156,18 @@ export default function Settings({ status, onChange }: { status: Status | null; 
           </li>
         </ol>
         <div className="form-grid">
+          <span className="label">Upload</span>
+          <div className="row tight">
+            <label className="check">
+              <input type="radio" checked={!viaGithub} onChange={() => setCf({ ...cf, method: "direct" })} /> From this
+              computer
+            </label>
+            <label className="check">
+              <input type="radio" checked={viaGithub} onChange={() => setCf({ ...cf, method: "github" })} /> Through GitHub
+            </label>
+          </div>
+          {!viaGithub && (
+            <>
           <label htmlFor="cf-account">Account ID</label>
           <input id="cf-account" className="wide" value={cf.account_id} onChange={set("account_id")} spellCheck={false} />
           <label htmlFor="cf-token">API token</label>
@@ -158,6 +180,8 @@ export default function Settings({ status, onChange }: { status: Status | null; 
             value={cf.api_token}
             onChange={set("api_token")}
           />
+            </>
+          )}
           <label htmlFor="cf-project">Project name</label>
           <input id="cf-project" className="wide" value={cf.project} onChange={set("project")} spellCheck={false} />
           <label htmlFor="cf-domain">Custom domain</label>
@@ -171,7 +195,7 @@ export default function Settings({ status, onChange }: { status: Status | null; 
           />
         </div>
         <div className="row">
-          <button className="primary" disabled={busy || !cf.account_id.trim() || !cf.project.trim()} onClick={saveCloudflare}>
+          <button className="primary" disabled={busy || (!viaGithub && !cf.account_id.trim()) || !cf.project.trim()} onClick={saveCloudflare}>
             Save
           </button>
           {pub?.pages_url && (

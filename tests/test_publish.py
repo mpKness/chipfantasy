@@ -75,6 +75,29 @@ class PublishTests(unittest.TestCase):
         self.assertIn("network", publish.explain(out, "x"))
         self.assertEqual(publish.failure_details("no log line"), [])
 
+    def test_stage_github_branch_layout(self):
+        site = os.path.join(self.tmp, "site")
+        os.makedirs(site)
+        with open(os.path.join(site, "index.html"), "w") as f:
+            f.write("x")
+        dest = os.path.join(self.tmp, "gh")
+        publish.stage_github(dest, site, "chip-fantasy")
+        self.assertTrue(os.path.exists(os.path.join(dest, "public", "index.html")))
+        with open(os.path.join(dest, ".github", "workflows", "deploy.yml")) as f:
+            wf = f.read()
+        self.assertIn("pages deploy public --project-name chip-fantasy", wf)
+        self.assertIn("CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}", wf)
+        self.assertIn("branches: [site]", wf)
+
+    def test_github_actions_url(self):
+        url = "https://github.com/mpKness/chipfantasy/actions"
+        self.assertEqual(publish.github_actions_url("https://github.com/mpKness/chipfantasy.git"), url)
+        self.assertEqual(publish.github_actions_url("git@github.com:mpKness/chipfantasy.git"), url)
+        self.assertEqual(publish.github_actions_url("/tmp/bare.git"), "")
+
+    def test_github_method_needs_no_local_token(self):
+        self.assertEqual(publish.missing_settings({"cf_method": "github", "cf_project": "chip-fantasy"}), [])
+
     def test_missing_settings(self):
         self.assertEqual(publish.missing_settings({"cf_project": "chip-fantasy"}),
                          ["Cloudflare account ID", "Cloudflare API token"])
