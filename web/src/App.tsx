@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { api, Status } from "./api";
+import ExportPanel from "./components/ExportPanel";
 import RefreshPanel from "./components/RefreshPanel";
 import { ago, DataVersion } from "./hooks";
 import Draft from "./tabs/Draft";
@@ -29,6 +30,7 @@ export default function App() {
   const [status, setStatus] = useState<Status | null>(null);
   const [statusError, setStatusError] = useState<string | null>(null);
   const [panel, setPanel] = useState(false);
+  const [exporting, setExporting] = useState(false);
   const [version, setVersion] = useState(0);
 
   const setTab = (t: TabId) => {
@@ -87,9 +89,12 @@ export default function App() {
             </div>
           </div>
         </div>
-        <button className="primary" onClick={() => setPanel(true)}>
-          {running ? "Refreshing…" : "Refresh league data"}
-        </button>
+        <div className="header-actions">
+          <button onClick={() => setExporting(true)}>Export to Drive</button>
+          <button className="primary" onClick={() => setPanel(true)}>
+            {running ? "Refreshing…" : "Refresh league data"}
+          </button>
+        </div>
       </header>
       <nav>
         {TABS.map((t) => (
@@ -131,6 +136,15 @@ export default function App() {
           }}
           goSettings={() => {
             setPanel(false);
+            setTab("settings");
+          }}
+        />
+      )}
+      {exporting && (
+        <ExportPanel
+          onClose={() => setExporting(false)}
+          goSettings={() => {
+            setExporting(false);
             setTab("settings");
           }}
         />

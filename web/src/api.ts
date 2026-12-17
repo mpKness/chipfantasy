@@ -50,3 +50,62 @@ export const api = {
   testCookie: () => request<{ ok: boolean; message: string }>("POST", "/api/cookie/test"),
   setLeague: (league_id: string) => request<Status>("POST", "/api/settings", { league_id }),
 };
+
+// ---------- Google Drive export ----------
+
+export interface DriveFile {
+  id: string;
+  label: string;
+  step: string;
+  exists: boolean;
+  updated: number | null;
+}
+
+export interface DriveStatus {
+  configured: boolean;
+  client_id: string;
+  has_api_key: boolean;
+  signed_in: boolean;
+  email: string;
+  folder_id: string;
+  folder_name: string;
+  format: "csv" | "sheets";
+  files: DriveFile[];
+}
+
+export interface DriveFolder {
+  id: string;
+  name: string | null;
+  link: string | null;
+}
+
+export interface DriveResult {
+  dataset: string;
+  name: string;
+  action: "created" | "updated" | "skipped" | "failed";
+  link?: string | null;
+  message?: string;
+}
+
+export interface PickerConfig {
+  access_token: string;
+  api_key: string;
+  app_id: string;
+  folder_id: string;
+}
+
+export const drive = {
+  status: () => request<DriveStatus>("GET", "/api/drive"),
+  saveClient: (client_json: string, api_key?: string) =>
+    request<DriveStatus>("POST", "/api/drive/client", { client_json, api_key }),
+  saveSettings: (s: { folder?: string; folder_name?: string; format?: string }) =>
+    request<DriveStatus>("POST", "/api/drive/settings", s),
+  logout: () => request<DriveStatus>("POST", "/api/drive/logout"),
+  folder: () => request<DriveFolder>("GET", "/api/drive/folder"),
+  createFolder: () => request<DriveStatus>("POST", "/api/drive/folder/create"),
+  picker: () => request<PickerConfig>("GET", "/api/drive/picker"),
+  exportFiles: (datasets: string[], format: string) =>
+    request<{ folder: DriveFolder; results: DriveResult[] }>("POST", "/api/drive/export", { datasets, format }),
+};
+
+export const folderUrl = (id: string) => `https://drive.google.com/drive/folders/${id}`;

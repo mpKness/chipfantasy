@@ -2,13 +2,14 @@
 
 import os
 import time
+from urllib.parse import quote
 
-from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import datasets
+from . import datasets, gdrive
 from .config import WEB_DIST, cookie_path, load_settings, save_settings
 from .refresh import JOB, STEP_ORDER, STEPS
 
@@ -120,6 +121,116 @@ def test_cookie():
     except Exception as e:  # network trouble, Yahoo down, ...
         return {"ok": False, "message": f"Couldn't reach Yahoo: {e}"}
     return {"ok": True, "message": "Yahoo accepted the cookie.", "checked": time.time()}
+
+
+# ---------- Google Drive export ----------
+
+def _drive_call(fn, *args):
+    try:
+        return fn(*args)
+    except gdrive.NotSignedIn as e:
+        raise HTTPException(401, str(e))
+    except gdrive.FolderNotAccessible as e:
+        raise HTTPException(409, str(e))
+    except gdrive.DriveError as e:
+        raise HTTPException(400, str(e))
+
+
+class DriveClientRequest(BaseModel):
+    client_json: str = ""
+    api_key: str | None = None
+
+
+class DriveSettingsRequest(BaseModel):
+    folder: str | None = None
+    folder_name: str | None = None
+    format: str | None = None
+
+
+class DriveExportRequest(BaseModel):
+    datasets: list[str]
+    format: str
+
+
+@app.get("/api/drive")
+def drive_status():
+    return gdrive.status()
+
+
+@app.post("/api/drive/client")
+def drive_client(req: DriveClientRequest):
+    _drive_call(gdrive.save_client, req.client_json, req.api_key)
+    return gdrive.status()
+
+
+@app.post("/api/drive/settings")
+def drive_settings(req: DriveSettingsRequest):
+    updates = {}
+    if req.folder is not None:
+        fid = _drive_call(gdrive.folder_id_from, req.folder)
+        updates["drive_folder_id"] = fid
+        updates["drive_folder_name"] = (req.folder_name or "").strip()
+    if req.format is not None:
+        if req.format not in gdrive.FORMATS:
+            raise HTTPException(400, "Format is csv or sheets.")
+        updates["drive_format"] = req.format
+    save_settings(updates)
+    return gdrive.status()
+
+
+@app.get("/api/drive/login", include_in_schema=False)
+def drive_login(request: Request):
+    # Google sends you back to this same server; desktop-app clients accept any localhost port.
+    redirect = str(request.url_for("drive_callback"))
+    try:
+        return RedirectResponse(gdrive.login_url(redirect))
+    except gdrive.DriveError as e:
+        return RedirectResponse("/?drive_error=" + quote(str(e)) + "#settings")
+
+
+@app.get("/api/drive/callback", include_in_schema=False)
+def drive_callback(state: str = "", code: str = "", error: str = ""):
+    if error:
+        msg = "Sign-in was cancelled." if error == "access_denied" else f"Google said: {error}"
+        return RedirectResponse("/?drive_error=" + quote(msg) + "#settings")
+    try:
+        gdrive.finish_login(code, state)
+    except gdrive.DriveError as e:
+        return RedirectResponse("/?drive_error=" + quote(str(e)) + "#settings")
+    return RedirectResponse("/?drive=connected#settings")
+
+
+@app.post("/api/drive/logout")
+def drive_logout():
+    gdrive.logout()
+    return gdrive.status()
+
+
+@app.get("/api/drive/folder")
+def drive_folder():
+    f = _drive_call(gdrive.get_folder, load_settings()["drive_folder_id"])
+    if f.get("name") and f["name"] != load_settings().get("drive_folder_name"):
+        save_settings({"drive_folder_name": f["name"]})
+    return {"id": f["id"], "name": f.get("name"), "link": f.get("webViewLink")}
+
+
+@app.post("/api/drive/folder/create")
+def drive_create_folder():
+    f = _drive_call(gdrive.create_folder)
+    save_settings({"drive_folder_id": f["id"], "drive_folder_name": f.get("name", "")})
+    return gdrive.status()
+
+
+@app.get("/api/drive/picker")
+def drive_picker():
+    return _drive_call(gdrive.picker_config)
+
+
+@app.post("/api/drive/export")
+def drive_export(req: DriveExportRequest):
+    out = _drive_call(gdrive.export, req.datasets, req.format)
+    save_settings({"drive_format": req.format})
+    return out
 
 
 # ---------- The React site ----------

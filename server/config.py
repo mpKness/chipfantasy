@@ -11,6 +11,10 @@ SETTINGS_FILE = os.path.join(DATA_DIR, "settings.json")
 DEFAULTS = {
     "league_id": os.getenv("YAHOO_LEAGUE_ID", "199661"),
     "cookie_file": os.getenv("YAHOO_COOKIE_FILE", "yahoo_cookie.txt"),
+    # Google Drive export (see server/gdrive.py)
+    "drive_folder_id": "18ot9jZOqfGRqFSAq1jMOYvFar1_TSIat",
+    "drive_folder_name": "",
+    "drive_format": "csv",
 }
 
 

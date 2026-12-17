@@ -173,7 +173,7 @@ It only scores weeks that have been played: a game that hasn't gone final yet do
 
 ### Web app
 
-Everything above also runs as a website on your own computer, with a tab for each view: **Matchups** (weekly scores and standings), **Players** (actual vs projected for every player, with filters), **Draft grades**, **Injuries** and **Transactions**, plus **Settings** for your Yahoo cookie.
+Everything above also runs as a website on your own computer, with a tab for each view: **Matchups** (weekly scores and standings), **Players** (actual vs projected for every player, with filters), **Draft grades**, **Injuries** and **Transactions**, plus **Settings** for your Yahoo cookie and Google Drive export.
 
 One-time setup:
 
@@ -199,6 +199,34 @@ The data is saved in `app_data/` (gitignored), so the app opens instantly next t
 After pulling new code, run `python app.py --rebuild` once so the site picks up the changes. Other options: `--port 8001`, `--no-browser`.
 
 To work on the site itself: run `python app.py --api-only` in one terminal and `npm run dev` in `web/` in another, then open http://localhost:5173 (it reloads as you edit). The site is React + TypeScript (Vite) in `web/src/`, one file per tab in `web/src/tabs/`. The backend is FastAPI in `server/`.
+
+#### Export to Google Drive
+
+The **Export to Drive** button (top right) uploads any of the app's CSVs to a Google Drive folder, as CSV files or as Google Sheets. Exporting again replaces the files in place (same file, same link), so links you've shared with the league keep working. CSVs and Sheets are kept separately, so exporting `players` both ways gives you `players.csv` and a `players` sheet.
+
+The app signs in to Google as you with the `drive.file` permission, which only lets it see and change files it created plus the folder you pick for it, not the rest of your Drive. Your sign-in is saved in `app_data/google_token.json` (gitignored); **Disconnect** in Settings deletes it.
+
+One-time setup (about 5 minutes, free). Google needs an "OAuth client" for the app, which you make in your own Google Cloud project:
+
+1. Go to https://console.cloud.google.com/projectcreate, name the project `Chip Fantasy` and click **Create**. Make sure it's selected in the project picker at the top.
+2. Enable two APIs (open each link, click **Enable**):
+   - Google Drive API: https://console.cloud.google.com/apis/library/drive.googleapis.com
+   - Google Picker API: https://console.cloud.google.com/apis/library/picker.googleapis.com
+3. Open https://console.cloud.google.com/auth/overview and click **Get started**. App name `Chip Fantasy`, support email = your Gmail, audience **External**, contact email = your Gmail, agree and **Create**.
+4. Go to **Audience** in the left menu and click **Publish app**, then confirm. (Left in "Testing", Google expires your sign-in every 7 days. Publishing doesn't make anything public; it only means you won't need to re-verify. `drive.file` doesn't need Google's review.)
+5. Go to **Clients** → **Create client**. Application type **Desktop app**, name `Chip Fantasy`, **Create**. In the dialog click **Download JSON**.
+6. Go to https://console.cloud.google.com/apis/credentials → **Create credentials** → **API key**. Edit the key: under API restrictions pick **Restrict key** and tick only **Google Picker API**, then **Save**. Copy the key (starts with `AIza`).
+7. In the app, open **Settings** → **Google Drive**. Open the downloaded JSON file in a text editor, paste all of it into the box, paste the API key, and click **Save**.
+8. Click **Sign in with Google**. Google shows "Google hasn't verified this app" because it's your own project: click **Advanced** → **Go to Chip Fantasy (unsafe)**, then **Continue**. You land back in Settings, signed in.
+9. Click **Choose folder…** and pick the league folder. Google only lets a `drive.file` app write into a folder you picked this way; you only do it once. (Without an API key you can instead click **Create a new "Chip Fantasy exports" folder** and share or move that folder yourself.)
+
+Then click **Export to Drive**, tick the files, pick CSV or Google Sheets, and click **Export**. Each result links to the file in Drive.
+
+Notes:
+
+- The default folder is the league folder from `https://drive.google.com/drive/folders/18ot9jZOqfGRqFSAq1jMOYvFar1_TSIat`. Choose folder changes it.
+- If the folder is someone else's, they need to give you **Editor** access for uploads to work.
+- WSL: open the app in your Windows browser at `http://localhost:8000` as usual; Google sends you back to the same address after sign-in.
 
 ### League keys
 

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { api, Status } from "../api";
 import { Section } from "../components/States";
 import { ago } from "../hooks";
+import DriveSettings from "./DriveSettings";
 
 export default function Settings({ status, onChange }: { status: Status | null; onChange: (s: Status) => void }) {
   const [cookie, setCookie] = useState("");
@@ -93,6 +94,7 @@ export default function Settings({ status, onChange }: { status: Status | null; 
           </button>
         </div>
       </Section>
+      <DriveSettings />
     </>
   );
 }
