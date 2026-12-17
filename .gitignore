@@ -18,3 +18,9 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+
+# Web app
+app_data/
+web/node_modules/
+web/dist/
+yahoo_cookie.txt.new
