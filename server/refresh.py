@@ -18,7 +18,7 @@ STEPS = {
     "season": "Weekly matchups, players and injuries",
     "draft": "Draft grades",
     "transactions": "Pickups, drops and trades",
-    "insights": "Luck and lineups (from the files above, no Yahoo)",
+    "insights": "Luck, lineups, trades and season recaps (from the files above, no Yahoo)",
 }
 STEP_ORDER = ["season", "draft", "transactions"]
 # Runs after any refresh; not offered as its own checkbox.
@@ -51,7 +51,15 @@ def step_command(step, settings):
                      "--luck-out", data_path("luck.csv"),
                      "--lineups-out", data_path("lineups.csv"),
                      "--schedules-out", data_path("schedules.csv"),
-                     "--positions-out", data_path("positions.csv")]
+                     "--positions-out", data_path("positions.csv"),
+                     "--draft-picks-csv", data_path("draft_picks.csv"),
+                     "--transactions-csv", data_path("transactions.csv"),
+                     "--sources-out", data_path("sources.csv"),
+                     "--trades-out", data_path("trades.csv"),
+                     "--draft-grades-csv", data_path("draft_grades.csv"),
+                     "--transaction-teams-csv", data_path("transaction_teams.csv"),
+                     "--injuries-csv", data_path("injuries.csv"),
+                     "--recap-out", data_path("recap.csv")]
     raise ValueError(step)
 
 

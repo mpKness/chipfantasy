@@ -88,6 +88,8 @@ Each injured week is valued at that player's average in the weeks he did play. T
 - `ir_slot_weeks`: player-weeks spent in the team's IR slot
 - `injured_now`: players currently tagged IR / O / D / NA, from the latest week
 - `biggest_losses`: the three injuries that cost the most
+- `regulars_net_points_lost`: the same injured weeks, each valued at the player's average minus the replacement level at his position (the weekly average of the best players nobody would start, same as Transaction value). That's roughly what you lost after a waiver-level fill-in, instead of as if the spot scored zero.
+- `wins_lost_to_injury` / `games_lost_to_injury`: losses where that week's net loss was bigger than the margin, e.g. `Wk 3 vs Trash Cans (L 88.1-94.0, 12.3 net lost)`
 
 The players CSV (season, multi-week and single-week runs) gets `game_status` ("Bye", "Final W 24-19 @ Mia"), `status_now` (today's Yahoo tag), `was_injured` (1 = on IR or that week's NFL injury report, even if he played; blank for defenses and weeks the NFL data doesn't cover yet), `injury_status` ("IR", "Questionable (Hamstring)"), `missed_game` (1 = out injured) and `absence_reason` ("reserve list: IR", "injury report: Out (Knee)", "not on injury report", ...). If the NFL files can't be downloaded, the script estimates instead (out with 0 projection after having played earlier in the season, or in an IR slot) and marks those reasons "estimated".
 
@@ -145,6 +147,8 @@ How a pick is scored:
 
 Keepers are flagged and listed (with their own `keeper_surplus` column) but left out of the draft score, because they weren't picked on draft day. Add `--include-keepers` to count them.
 
+In the web app, the Draft grades tab also shows **hits by round** (average surplus, and the share of steal/good picks and busts in each round, keepers left out) and **where each team's points came from** (see [Luck and lineups](#luck-and-lineups)).
+
 Things it doesn't account for: points lost to injury count against the pick (the player didn't produce for you), and it uses season totals, so run it again after the season for final grades. Options: `--year 2026`, `--league-id`, `--cookie-file`, `--save-html`, `--picks-out`, `--grades-out`.
 
 ### Transaction value
@@ -160,6 +164,8 @@ It reads the league's Transactions page (about 11 page loads) and the weekly ros
 
 - `yahoo_transactions_2026.csv`: one row per player per team affected by a move (an add/drop is two rows, a trade is a row for each side), with the week, how many weeks he stayed, starts, started and bench points, value, and `value_for_team`.
 - `yahoo_transactions_2026_teams.csv`: one row per team with its total, the pickup / drop / trade split, number of moves, points its pickups scored in the lineup, and its best and worst move.
+
+In the web app, the Transactions tab also lists every **trade side by side** (what each team got, its value for them, and who won; even if the gap is under 1 point) and the **drops that came back to bite** (dropped players who then scored above replacement for the next team that started them).
 
 How a move is scored:
 
@@ -184,7 +190,7 @@ python main.py --season --source web     # if you haven't today
 python insights.py
 ```
 
-The web app runs it automatically at the end of every refresh. Only weeks that are over count (every game final or on a bye). It prints a team table and writes:
+The web app runs it automatically at the end of every refresh. Only regular-season weeks that are over count (every game final or on a bye). Playoff weeks are left out: games marked `is_playoffs`, or, in older CSVs, any week with fewer games than a normal week. It prints a team table and writes:
 
 - `yahoo_season_199661_luck.csv`: one row per team.
 - `yahoo_season_199661_lineups.csv`: one row per team per week.
@@ -201,11 +207,18 @@ How it's worked out:
 6. **Worst manager award**: `worst_manager_rank` 1 is the team with the most wins left on the bench (then lowest efficiency).
 7. **Worst call** each week: the benched player who most outscored a starter he could have replaced (same position, or eligible for that flex slot).
 
-It goes by each player's primary position, so a player Yahoo lets you play at two positions only counts at the first one. Options: `--league-id`, `--matchups-csv`, `--players-csv`, `--luck-out`, `--lineups-out`, `--schedules-out`, `--positions-out`.
+If the draft picks CSV (`draft.py`) or the transactions CSV (`transactions.py`) is there too, it also writes:
+
+- `yahoo_season_199661_sources.csv`: each team's started points split by how it got the player: **draft**, **keeper**, **pickup** or **trade**, going by the team's latest add or trade for him on or before that week (else the draft). Also how many of its drafted players are still on the roster, and its top drafted player, pickup and trade by started points.
+- `yahoo_season_199661_trades.csv` (needs the transactions CSV): one row per trade, the two sides with what each got and its value for them (from `transactions.py`), the winner and the margin. A trade within 1 point is "Even".
+
+It always writes `yahoo_season_199661_recap.csv` too, one row per team pulling everything together for the **Recaps** tab: final standing, then a league rank (1st = best) for each part of the season: the draft (`draft_score` from `draft.py`), moves (`total_value` from `transactions.py`), lineup calls (`lineup_efficiency`), injuries (net points lost, fewest = 1st) and luck. Ties share a rank. `strength` / `weakness` are its best and worst of those, and `summary` says it in a sentence ("Finished 3rd of 12 at 9-4, would have been 11-2 with the best lineup every week. Best at luck (3rd), worst at the draft (9th)."). It also has the team's MVP (most started points), best and worst week, best move and worst start/sit call. A part whose CSV isn't there (draft grades, transaction teams, injuries) is left blank.
+
+It goes by each player's primary position, so a player Yahoo lets you play at two positions only counts at the first one. Options: `--league-id`, `--matchups-csv`, `--players-csv`, `--draft-picks-csv` (default `yahoo_draft_<year>_picks.csv`), `--transactions-csv` (default `yahoo_transactions_<year>.csv`), `--year`, `--luck-out`, `--lineups-out`, `--schedules-out`, `--positions-out`, `--sources-out`, `--trades-out`, `--draft-grades-csv`, `--transaction-teams-csv`, `--injuries-csv`, `--recap-out`.
 
 ### Web app
 
-Everything above also runs as a website on your own computer, with a tab for each view: **Matchups** (weekly scores, standings, luck and schedule swap), **Players** (actual vs projected for every player, points left on the bench, worst start/sit calls and points by position), **Draft grades**, **Injuries** and **Transactions**, plus **Settings** for your Yahoo cookie.
+Everything above also runs as a website on your own computer, with a tab for each view: **Matchups** (weekly scores, standings, luck and schedule swap), **Recaps** (a card per team summing up its season, and its week-by-week results), **Players** (actual vs projected for every player, points left on the bench, worst start/sit calls and points by position), **Draft grades**, **Injuries** and **Transactions**, plus **Settings** for your Yahoo cookie.
 
 One-time setup:
 

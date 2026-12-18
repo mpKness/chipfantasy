@@ -1,10 +1,70 @@
 import { useMemo, useState } from "react";
 import DataTable, { col } from "../components/DataTable";
+import StackBars from "../components/StackBars";
 import TeamBars from "../components/TeamBars";
+import { Row } from "../api";
 import { Badge, Empty, Loading, Section, Select } from "../components/States";
 import { fmt, num, signed, str, uniq, useDataset } from "../hooks";
 
 const VERDICT: Record<string, string> = { steal: "good", good: "good-soft", fair: "neutral", reach: "bad-soft", bust: "bad" };
+
+function byRound(picks: Row[]): Row[] {
+  const by: Record<number, Row[]> = {};
+  for (const p of picks) if (num(p.is_keeper) !== 1) (by[num(p.round)] ??= []).push(p);
+  return Object.entries(by).map(([round, ps]) => {
+    const best = ps.reduce((a, b) => (num(b.surplus) > num(a.surplus) ? b : a));
+    const pct = (f: (p: Row) => boolean) => Math.round((100 * ps.filter(f).length) / ps.length);
+    return {
+      round: Number(round),
+      picks: ps.length,
+      avg_points: +(ps.reduce((s, p) => s + num(p.season_points), 0) / ps.length).toFixed(1),
+      avg_surplus: +(ps.reduce((s, p) => s + num(p.surplus), 0) / ps.length).toFixed(1),
+      hit_pct: pct((p) => p.verdict === "steal" || p.verdict === "good"),
+      bust_pct: pct((p) => p.verdict === "bust"),
+      best_pick: `${str(best.player_name)} (${str(best.fantasy_team)}, ${signed(best.surplus, 0)})`,
+    };
+  });
+}
+
+const SOURCES = [
+  { key: "draft_points", label: "Draft", color: "var(--series-1)" },
+  { key: "keeper_points", label: "Keepers", color: "var(--series-2)" },
+  { key: "pickup_points", label: "Pickups", color: "var(--series-3)" },
+  { key: "trade_points", label: "Trades", color: "var(--series-4)" },
+];
+
+function Sources() {
+  const { rows } = useDataset("sources");
+  if (!rows?.length) return null;
+  return (
+    <Section
+      title="Where each team's points came from"
+      note="Started points by how the team got the player: drafted, kept, picked up or traded for (the latest move before that week)."
+    >
+      <StackBars data={rows.map((r) => ({ ...r, team: str(r.team_name) }) as Record<string, number | string>)} series={SOURCES} />
+      <DataTable
+        rows={rows}
+        search={false}
+        csvName="points_by_source"
+        initialSort={[{ id: "draft_share", desc: true }]}
+        columns={[
+          col("team_name", "Team"),
+          col("started_points", "Started pts", { numeric: true, cell: (v) => fmt(v) }),
+          col("draft_share", "Draft %", { numeric: true, cell: (v) => fmt(v, 0) }),
+          col("pickup_share", "Pickup %", { numeric: true, cell: (v) => fmt(v, 0) }),
+          col("trade_share", "Trade %", { numeric: true, cell: (v) => fmt(v, 0) }),
+          col("drafted_still_rostered", "Drafted still on team", {
+            numeric: true,
+            cell: (v, r) => `${num(v)} of ${num(r.drafted_players)}`,
+          }),
+          col("top_draft", "Top drafted"),
+          col("top_pickup", "Top pickup"),
+          col("top_trade", "Top trade"),
+        ]}
+      />
+    </Section>
+  );
+}
 
 export default function Draft() {
   const grades = useDataset("draft_grades");
@@ -17,6 +77,7 @@ export default function Draft() {
     [picks.rows, team, verdict],
   );
 
+  const rounds = useMemo(() => byRound(picks.rows ?? []), [picks.rows]);
   if (grades.loading || picks.loading) return <Loading />;
   if (!grades.rows?.length) return <Empty error={grades.error} />;
 
@@ -50,6 +111,27 @@ export default function Draft() {
           ]}
         />
       </Section>
+      {rounds.length > 0 && (
+        <Section title="Hits by round" note="How each round of this draft paid off. Hit: a steal or good pick. Keepers left out.">
+          <DataTable
+            rows={rounds}
+            search={false}
+            pageSize={30}
+            csvName="draft_rounds"
+            initialSort={[{ id: "round", desc: false }]}
+            columns={[
+              col("round", "Round", { numeric: true }),
+              col("picks", "Picks", { numeric: true }),
+              col("avg_points", "Avg season pts", { numeric: true, cell: (v) => fmt(v) }),
+              col("avg_surplus", "Avg surplus", { numeric: true, cell: (v) => <span className={num(v) >= 0 ? "pos" : "neg"}>{signed(v)}</span> }),
+              col("hit_pct", "Hit %", { numeric: true }),
+              col("bust_pct", "Bust %", { numeric: true }),
+              col("best_pick", "Best pick"),
+            ]}
+          />
+        </Section>
+      )}
+      <Sources />
       {picks.rows && (
         <Section title={team ? `${team}'s picks` : "Every pick"}>
           <DataTable

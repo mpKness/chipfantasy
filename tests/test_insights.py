@@ -56,6 +56,17 @@ class InsightTests(unittest.TestCase):
         self.team = {t["team_name"]: t for t in self.teams}
         self.week = {(r["week"], r["team_name"]): r for r in self.lineups}
 
+    def test_skips_playoff_and_unfinished_games(self):
+        m = self.matchups + [
+            game(4, "A", 50, "B", 40),                                    # 1 game: playoff week (C, D off)
+            dict(game(5, "A", 50, "B", 40), is_playoffs="1"),
+            dict(game(5, "C", 50, "D", 40), is_playoffs="1"),
+            dict(game(6, "A", 10, "B", 5), status="in_progress"),
+            dict(game(6, "C", 10, "D", 5), status="in_progress"),
+        ]
+        weeks = {4, 5, 6, 1, 2}
+        self.assertEqual(sorted({g[0] for g in insights.load_games(m, weeks)}), [1, 2])
+
     def test_template_and_finished_weeks(self):
         self.assertEqual(self.template, TEMPLATE)
         self.assertEqual(sorted({r["week"] for r in self.lineups}), [1, 2])
@@ -83,6 +94,23 @@ class InsightTests(unittest.TestCase):
         # Both teams at their best in wk2: A 45 vs B 35 (B's bench was empty).
         self.assertEqual(self.week[(2, "A")]["both_best_result"], "W")
         self.assertEqual(a["worst_manager_rank"], 1)
+
+    def test_recap(self):
+        grades = [{"team": "A", "grade": "B+", "draft_score": "10"}, {"team": "B", "grade": "A", "draft_score": "50"}]
+        moves = [{"team": "A", "total_value": "40", "best_move": "added X"}, {"team": "B", "total_value": "-5"}]
+        weeks = {r["week"] for r in self.lineups}
+        recap = {r["team_name"]: r for r in insights.recap_rows(
+            self.teams, self.lineups, self.players, weeks, grades=grades, moves_teams=moves)}
+        a = recap["A"]
+        self.assertEqual((a["standing"], a["draft_rank"], a["moves_rank"], a["best_move"]), (2, 2, 1, "added X"))
+        self.assertTrue(a["mvp"].startswith("A QB") or a["mvp"].startswith("A RB"))
+        self.assertIn("would have been 2-0 with the best lineup", a["summary"])
+        self.assertEqual(a["best_week"], "Wk 1: 40 vs D (W)")
+        self.assertEqual(recap["B"]["standing"], 1)
+
+    def test_rank_ties_share(self):
+        rows = [{"team_name": "A", "x": 0}, {"team_name": "B", "x": 0}, {"team_name": "C", "x": 5}]
+        self.assertEqual(insights._rank(rows, "x", reverse=False), {"A": 1, "B": 1, "C": 3})
 
     def test_all_play_and_luck(self):
         a = self.team["A"]
@@ -115,6 +143,43 @@ class InsightTests(unittest.TestCase):
         self.assertEqual(qb["D"]["points_per_week"], 9.5)
         self.assertEqual((qb["B"]["rank"], qb["D"]["rank"]), (1, 2))
         self.assertAlmostEqual(sum(r["vs_league"] for r in qb.values()), 0, places=1)
+
+
+
+class SourceAndTradeTests(unittest.TestCase):
+    def r(self, week, team, pid, pts, slot="RB"):
+        return {"week": str(week), "team_name": team, "player_key": f"470.p.{pid}", "player_name": f"P{pid}",
+                "primary_pos": "RB", "roster_slot": slot, "was_starter": "0" if slot == "BN" else "1",
+                "points": str(pts)}
+
+    def test_sources(self):
+        players = [self.r(1, "A", 1, 10), self.r(1, "A", 2, 5), self.r(2, "A", 1, 10),
+                   self.r(2, "A", 3, 7), self.r(2, "A", 4, 3), self.r(2, "A", 2, 1, slot="BN")]
+        picks = [{"fantasy_team": "A", "player_id": "1", "is_keeper": "0", "player_name": "P1"},
+                 {"fantasy_team": "A", "player_id": "2", "is_keeper": "1", "player_name": "P2"},
+                 {"fantasy_team": "A", "player_id": "9", "is_keeper": "0", "player_name": "P9"}]
+        moves = [{"team": "A", "type": "add", "week": "2", "player_id": "3"},
+                 {"team": "A", "type": "trade_in", "week": "2", "player_id": "4"}]
+        (a,) = insights.source_rows(players, {1, 2}, picks, moves)
+        self.assertEqual((a["draft_points"], a["keeper_points"], a["pickup_points"], a["trade_points"]),
+                         (20.0, 5.0, 7.0, 3.0))
+        self.assertEqual((a["drafted_players"], a["drafted_still_rostered"]), (3, 2))
+        self.assertEqual(a["top_pickup"], "P3 (7.0)")
+
+    def test_trade_sides(self):
+        moves = [
+            {"txn_id": "7", "date": "2026-10-01 10:00", "week": "5", "team": "A", "type": "trade_in",
+             "player_name": "X", "value_for_team": "30"},
+            {"txn_id": "7", "date": "2026-10-01 10:00", "week": "5", "team": "B", "type": "trade_out",
+             "player_name": "X", "value_for_team": "-30"},
+            {"txn_id": "7", "date": "2026-10-01 10:00", "week": "5", "team": "B", "type": "trade_in",
+             "player_name": "Y", "value_for_team": "12"},
+            {"txn_id": "7", "date": "2026-10-01 10:00", "week": "5", "team": "B", "type": "trade_in",
+             "player_name": "Z", "value_for_team": "-2"},
+        ]
+        (t,) = insights.trade_rows(moves)
+        self.assertEqual((t["team_a"], t["team_a_got"], t["team_b"], t["team_b_got"]), ("A", "X", "B", "Y, Z"))
+        self.assertEqual((t["winner"], t["margin"]), ("A", 20.0))
 
 
 if __name__ == "__main__":

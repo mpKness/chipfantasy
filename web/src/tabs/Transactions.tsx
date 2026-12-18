@@ -14,6 +14,11 @@ const TYPE: Record<string, [string, string]> = {
 export default function Transactions() {
   const teams = useDataset("transaction_teams");
   const moves = useDataset("transactions");
+  const trades = useDataset("trades");
+  const bites = useMemo(
+    () => (moves.rows ?? []).filter((m) => m.type === "drop" && num(m.value_for_team) < 0),
+    [moves.rows],
+  );
   const [team, setTeam] = useState("");
   const [type, setType] = useState("");
   const teamNames = useMemo(() => uniq(moves.rows ?? [], "team"), [moves.rows]);
@@ -62,6 +67,50 @@ export default function Transactions() {
           ]}
         />
       </Section>
+      {trades.rows?.length ? (
+        <Section title="Trades" note="Each side's value: started points over replacement level for the team that got the players.">
+          <DataTable
+            rows={trades.rows}
+            search={false}
+            csvName="trades"
+            initialSort={[{ id: "date", desc: true }]}
+            columns={[
+              col("week", "Wk", { numeric: true }),
+              col("date", "Date"),
+              col("team_a", "Team", { cell: (v) => <strong>{str(v)}</strong> }),
+              col("team_a_got", "Got"),
+              col("team_a_value", "Value", { numeric: true, cell: (v) => <span className={num(v) >= 0 ? "pos" : "neg"}>{signed(v)}</span> }),
+              col("team_b", "Other side"),
+              col("team_b_got", "Got"),
+              col("team_b_value", "Value", { numeric: true, cell: (v) => <span className={num(v) >= 0 ? "pos" : "neg"}>{signed(v)}</span> }),
+              col("winner", "Won by", {
+                cell: (v, r) => (v === "Even" ? <Badge kind="neutral">Even</Badge> : <>{str(v)} <span className="muted">({signed(r.margin)})</span></>),
+              }),
+            ]}
+          />
+        </Section>
+      ) : null}
+      {bites.length > 0 && (
+        <Section title="Drops that came back to bite" note="Players a team let go who then helped the next team that started them.">
+          <DataTable
+            rows={bites}
+            search={false}
+            pageSize={15}
+            csvName="drops_that_bit"
+            initialSort={[{ id: "value_for_team", desc: false }]}
+            columns={[
+              col("week", "Wk", { numeric: true }),
+              col("player_name", "Player"),
+              col("position", "Pos"),
+              col("team", "Dropped by"),
+              col("other_team", "Picked up by"),
+              col("weeks_started", "Starts there", { numeric: true }),
+              col("started_points", "Pts there", { numeric: true, cell: (v) => fmt(v) }),
+              col("value_for_team", "Cost", { numeric: true, cell: (v) => <span className="neg">{signed(v)}</span> }),
+            ]}
+          />
+        </Section>
+      )}
       {moves.rows && (
         <Section title={team ? `${team}'s moves` : "Every move"}>
           <DataTable
