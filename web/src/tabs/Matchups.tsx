@@ -1,17 +1,25 @@
 import { useMemo, useState } from "react";
 import { Row } from "../api";
 import DataTable, { col } from "../components/DataTable";
-import { Empty, Loading, Section, Select } from "../components/States";
+import { Badge, Empty, Loading, Section, Select } from "../components/States";
 import { fmt, num, signed, str, useDataset } from "../hooks";
 
 interface Standing {
   team: string; w: number; l: number; t: number; pf: number; pa: number; proj: number; beatProj: number; games: number;
 }
 
+// Files from before the status column wrote unplayed weeks as 0-0 ties.
+const status = (m: Row): string =>
+  str(m.status) || (num(m.team1_points) === 0 && num(m.team2_points) === 0 ? "not_started" : "final");
+const isPlayoffs = (m: Row) => num(m.is_playoffs) === 1;
+// Same rule as records.counts_toward_record in the scripts.
+const counts = (m: Row) => status(m) === "final" && !isPlayoffs(m);
+const STATUS_LABEL: Record<string, string> = { not_started: "Not started", in_progress: "In progress" };
+
 function standings(rows: Row[]): Row[] {
   const by: Record<string, Standing> = {};
   const get = (t: string) => (by[t] ??= { team: t, w: 0, l: 0, t: 0, pf: 0, pa: 0, proj: 0, beatProj: 0, games: 0 });
-  for (const m of rows) {
+  for (const m of rows.filter(counts)) {
     const sides: [string, string][] = [["team1", "team2"], ["team2", "team1"]];
     for (const [me, opp] of sides) {
       const s = get(str(m[me]));
@@ -52,6 +60,14 @@ export default function Matchups() {
   if (!rows?.length) return <Empty error={error} />;
   const shownWeek = week || String(weeks[weeks.length - 1]);
   const games = rows.filter((r) => String(r.week) === shownWeek);
+  const leftWeeks = [...new Set(rows.filter((r) => !counts(r)).map((r) => num(r.week)))].sort((a, b) => a - b);
+  const why = [
+    rows.some(isPlayoffs) && "playoffs",
+    rows.some((r) => status(r) !== "final") && "not over yet",
+  ].filter(Boolean);
+  const standingsNote =
+    "Regular-season games that are over. Ties count as half a win." +
+    (leftWeeks.length ? ` Left out: week ${leftWeeks.join(", ")} (${why.join(", ")}).` : "");
 
   return (
     <>
@@ -62,8 +78,14 @@ export default function Matchups() {
         <div className="games">
           {games.map((g) => (
             <div className="game" key={str(g.matchup_index)}>
+              {(STATUS_LABEL[status(g)] || isPlayoffs(g)) && (
+                <div className="game-status">
+                  {STATUS_LABEL[status(g)] && <Badge kind="neutral">{STATUS_LABEL[status(g)]}</Badge>}{" "}
+                  {isPlayoffs(g) && <Badge kind="neutral">Playoffs</Badge>}
+                </div>
+              )}
               {(["team1", "team2"] as const).map((t) => {
-                const won = g.winner === g[t];
+                const won = status(g) === "final" && g.winner === g[t];
                 const pts = num(g[`${t}_points`]);
                 const proj = g[`${t}_projected`];
                 return (
@@ -80,7 +102,7 @@ export default function Matchups() {
           ))}
         </div>
       </Section>
-      <Section title="Standings" note="From the weeks pulled. Ties count as half a win.">
+      <Section title="Standings" note={standingsNote}>
         <DataTable
           rows={table}
           search={false}

@@ -16,6 +16,8 @@ The Yahoo Fantasy API returns 403 until Yahoo approves the app, so all real data
 | `yahoo_web.py` | Fetches and parses Yahoo league pages with the cookie (scoreboard, matchup pages, team keys). |
 | `injuries.py`, `nfl_status.py` | Points lost to injury. Historical injury status comes from nflverse files downloaded into `nfl_data/`, not Yahoo tags (Yahoo only shows today's tag). |
 | `draft.py` | Draft grades from the Draft Results page and season points. |
+| `records.py` | Shared rules for matchup status (final / in progress / not started), winners and playoff weeks. Only final, regular-season games count toward records. |
+| `validate.py` | Data check over the matchups and players CSVs (no Yahoo); runs after every refresh. |
 | `transactions.py` | Value of pickups, drops and trades, using the weekly rosters in the players CSV. |
 | `app.py` | Starts the web app (FastAPI on 127.0.0.1:8000), building `web/` first if needed. `--rebuild`, `--api-only`, `--publish`. |
 | `server/` | FastAPI backend. `refresh.py` runs the scripts above as subprocesses into `app_data/`; `datasets.py` maps dataset names to CSVs; `publish.py` builds and uploads the viewer; `config.py` paths and settings. |

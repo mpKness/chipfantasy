@@ -3,6 +3,7 @@ import { api, Status, VIEWER } from "./api";
 import PublishPanel from "./components/PublishPanel";
 import RefreshPanel from "./components/RefreshPanel";
 import { ago, DataVersion } from "./hooks";
+import DataCheck from "./tabs/DataCheck";
 import Draft from "./tabs/Draft";
 import Injuries from "./tabs/Injuries";
 import Matchups from "./tabs/Matchups";
@@ -16,6 +17,7 @@ const ALL_TABS = [
   { id: "draft", label: "Draft grades", step: "draft" },
   { id: "injuries", label: "Injuries", step: "season" },
   { id: "transactions", label: "Transactions", step: "transactions" },
+  { id: "checks", label: "Data check", step: "checks" },
   { id: "settings", label: "Settings", step: null },
 ] as const;
 type TabId = (typeof ALL_TABS)[number]["id"];
@@ -135,6 +137,7 @@ export default function App() {
         {tab === "draft" && <Draft />}
         {tab === "injuries" && <Injuries />}
         {tab === "transactions" && <Transactions />}
+        {tab === "checks" && <DataCheck />}
         {tab === "settings" && <Settings key={status?.league_id} status={status} onChange={setStatus} />}
         {VIEWER && status && (
           <footer className="muted small">

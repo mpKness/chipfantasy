@@ -77,6 +77,15 @@ class ApiProjectionTests(unittest.TestCase):
             }}}}}}}}]}}
         m = main.parse_scoreboard(sb, 1)[0]
         self.assertEqual((m["team1_projected"], m["team2_projected"]), (93.24, 111.15))
+        self.assertEqual((m["status"], m["winner"]), ("final", "Brown Marks"))
+
+        # Before kickoff Yahoo says preevent and both sides have 0: no winner, not a tie.
+        info = sb["fantasy_content"]["league"][1]["scoreboard"]["0"]["matchups"]["0"]["matchup"]
+        info.update({"status": "preevent", "is_playoffs": "1"})
+        for t in info["0"]["teams"].values():
+            t["team"][1]["team_points"]["total"] = "0.00"
+        m = main.parse_scoreboard(sb, 15)[0]
+        self.assertEqual((m["status"], m["winner"], m["is_playoffs"]), ("not_started", "", 1))
 
 
 if __name__ == "__main__":

@@ -47,6 +47,15 @@ Export the whole season. Reads the league's start/end week from Yahoo and stops 
 
 `python main.py --season`
 
+#### Unfinished and playoff games
+
+A week pulled before or during its games is written with no winner, so it never shows up as a 0-0 tie. The matchups CSV has two columns at the end for this:
+
+- `status`: `final`, `in_progress` (some starters still to play) or `not_started`. In web mode a matchup is final once every starter's game line reads "Final" (or he was on bye); with `--season`, weeks before the current week are always final. In API mode it's Yahoo's own matchup status.
+- `is_playoffs`: 1 for playoff weeks. API mode reads it from Yahoo. Web mode can't see it on the page, so on `--weeks`/`--season` runs the first week where some teams don't play (byes, eliminated teams) and every week after it count as playoffs; a single `--week` run leaves it blank.
+
+`winner` is blank until the game is final, and `TIE` only for a real tie. The standings in the web app only count final, regular-season games. Refresh after the games to fill the week in.
+
 #### Actual vs projected points
 
 The players CSV has one row per rostered player per week, starters and bench together. Filter on `was_starter` (1 = in the starting lineup, 0 = bench/IR) to get just the starters. Each row has:
@@ -175,9 +184,27 @@ How a move is scored:
 
 It only scores weeks that have been played: a game that hasn't gone final yet doesn't count. Options: `--year 2026`, `--players-csv`, `--league-id`, `--cookie-file`, `--save-html`, `--moves-out`, `--teams-out`.
 
+### Data check
+
+Looks for anything in the matchups and players CSVs that doesn't add up. It only reads the CSVs (no Yahoo), and the web app runs it after every refresh (the **Data check** tab).
+
+```
+python validate.py
+```
+
+By default it reads `yahoo_season_199661.csv` and `yahoo_season_199661_players.csv` (players are skipped if that file isn't there), prints what it found and writes `yahoo_data_checks.csv` with `severity` (error, warning or info), `check`, `week`, `team` and `detail`. It checks that:
+
+- every team plays exactly once in each regular-season week, and every team has the same number of counted games
+- unfinished weeks and playoff weeks are flagged and left out of records
+- winners match the scores; real ties and 0-point teams in final games are flagged to double-check on Yahoo
+- each team's score equals the sum of its starters' points, starters per team match the usual lineup size, and no starter in a final game is missing points
+- no player appears twice in one week, every player row has a matchup (and the reverse), and no team was renamed mid-season (records are kept by team name)
+
+Options: `--matchups-csv`, `--players-csv`, `--checks-out`, `--league-id`, and `--strict` to exit with code 1 when there are errors.
+
 ### Web app
 
-Everything above also runs as a website on your own computer, with a tab for each view: **Matchups** (weekly scores and standings), **Players** (actual vs projected for every player, with filters), **Draft grades**, **Injuries** and **Transactions**, plus **Settings** for your Yahoo cookie.
+Everything above also runs as a website on your own computer, with a tab for each view: **Matchups** (weekly scores and standings), **Players** (actual vs projected for every player, with filters), **Draft grades**, **Injuries**, **Transactions** and **Data check**, plus **Settings** for your Yahoo cookie.
 
 One-time setup:
 
@@ -195,7 +222,7 @@ The first run builds the site (about a minute), then opens http://localhost:8000
 Using it:
 
 1. Open **Settings**, paste your Yahoo cookie (same steps as web mode above) and click **Save cookie**. It checks the cookie with Yahoo right away, and saves it to `yahoo_cookie.txt`, so the command-line scripts use it too.
-2. Click **Refresh league data**, pick what to pull and click **Start refresh**. It runs the same commands as above (`main.py --season --source web`, `draft.py`, `transactions.py`) and shows their output as they go. The season pull takes a few minutes. You can close the panel and keep browsing; the tabs update when it finishes.
+2. Click **Refresh league data**, pick what to pull and click **Start refresh**. It runs the same commands as above (`main.py --season --source web`, `draft.py`, `transactions.py`, then `validate.py`) and shows their output as they go. The season pull takes a few minutes. You can close the panel and keep browsing; the tabs update when it finishes.
 3. If the cookie has expired, the refresh stops and the app tells you to paste a new one.
 
 The data is saved in `app_data/` (gitignored), so the app opens instantly next time and only goes to Yahoo when you click Refresh. Each table has a **Download CSV** link.

@@ -28,6 +28,14 @@ class StepCommandTests(unittest.TestCase):
         cmd = refresh.step_command("transactions", self.settings)
         self.assertTrue(cmd[cmd.index("--players-csv") + 1].endswith("players.csv"))
 
+    def test_data_check_reads_app_data(self):
+        cmd = refresh.step_command("checks", self.settings)
+        self.assertIn("validate.py", cmd)
+        self.assertTrue(cmd[cmd.index("--matchups-csv") + 1].endswith("matchups.csv"))
+        self.assertTrue(cmd[cmd.index("--checks-out") + 1].endswith("data_checks.csv"))
+        self.assertIn("checks", refresh.AUTO_STEPS)
+        self.assertNotIn("checks", refresh.STEP_ORDER)
+
     def test_start_needs_a_step(self):
         with self.assertRaises(ValueError):
             refresh.RefreshJob().start(["nope"])

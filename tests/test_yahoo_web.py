@@ -48,7 +48,7 @@ class MatchupTests(unittest.TestCase):
             "team1_projected": 93.24,
             "team2": "Everyone is Dead", "team2_key": "470.l.199661.t.1", "team2_points": 97.16,
             "team2_projected": 111.15,
-            "winner": "Brown Marks",
+            "winner": "Brown Marks", "status": "final",
         })
 
     def test_players(self):
