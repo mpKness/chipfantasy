@@ -48,6 +48,9 @@ INJURY_FIELDS = [
     "ir_slot_weeks",
     "injured_now",
     "biggest_losses",
+    "regulars_net_points_lost",
+    "wins_lost_to_injury",
+    "games_lost_to_injury",
 ]
 
 INJURED_NOW_TAGS = {"IR", "IR-R", "IR-NFI", "PUP", "PUP-R", "O", "D", "NA", "SUSP"}
@@ -168,6 +171,9 @@ def summarize(rows, nfl=None):
         avail[k] += 1
         started[k] += 1 if _starter(r) else 0
 
+    levels = replacement_levels(rows)
+    net_by_week = defaultdict(float)   # (team, week) -> regulars' net loss that week
+
     teams = defaultdict(lambda: {
         "regulars_points_lost": 0.0, "regulars_weeks_missed": 0,
         "all_points_lost": 0.0, "all_weeks_missed": 0,
@@ -194,10 +200,13 @@ def summarize(rows, nfl=None):
         if avail[k] and started[k] * 2 >= avail[k]:
             t["regulars_weeks_missed"] += 1
             t["regulars_points_lost"] += value
+            pos = (r.get("primary_pos") or "").split(",")[0].strip().upper()
+            net_by_week[(r["team_name"], week)] += max(0.0, value - levels.get(pos, 0.0))
             entry = t["_by_player"][r["player_name"]]
             entry[0] += 1
             entry[1] += value
 
+    swung = games_lost_to_injury(rows, net_by_week)
     last_week = max((_i(r["week"]) for r in rows), default=0)  # for injured_now
     out = []
     for name, t in teams.items():
@@ -218,10 +227,46 @@ def summarize(rows, nfl=None):
             "biggest_losses": "; ".join(
                 f"{p} ({n} wk{'s' if n != 1 else ''}, {v:.1f} pts)" for p, (n, v) in top
             ),
+            "regulars_net_points_lost": round(sum(v for (tm, _w), v in net_by_week.items() if tm == name), 1),
+            "wins_lost_to_injury": len(swung.get(name, [])),
+            "games_lost_to_injury": "; ".join(swung.get(name, [])),
         })
     out.sort(key=lambda t: (-t["regulars_points_lost"], -t["all_points_lost"], t["team_name"]))
     for i, t in enumerate(out, 1):
         t["rank"] = i
+    return out
+
+
+def replacement_levels(rows):
+    """Weekly replacement-level points per position (same as transactions.py),
+    or {} if they can't be worked out (then net loss = gross loss)."""
+    try:
+        from transactions import load_rosters, weekly_replacement_levels
+        rows = [r for r in rows if r.get("player_key")]
+        return weekly_replacement_levels(load_rosters(rows)[1]) if rows else {}
+    except Exception:  # odd/partial CSV: fall back to gross
+        return {}
+
+
+def games_lost_to_injury(rows, net_by_week):
+    """{team: ["Wk 3 vs X (L 88.1-94.0, -12.3 net)", ...]}: losses that the
+    regulars' net injury loss that week would have turned into wins."""
+    score = defaultdict(float)
+    opp = {}
+    for r in rows:
+        k = (r["team_name"], _i(r["week"]))
+        if r.get("opponent_name"):
+            opp[k] = r["opponent_name"]
+        if _starter(r):
+            score[k] += _f(r.get("points")) or 0.0
+    out = defaultdict(list)
+    for (team, week), net in sorted(net_by_week.items(), key=lambda kv: kv[0][1]):
+        o = opp.get((team, week))
+        if not o or (o, week) not in score:
+            continue
+        mine, theirs = score[(team, week)], score[(o, week)]
+        if mine < theirs < mine + net:
+            out[team].append(f"Wk {week} vs {o} (L {mine:.1f}-{theirs:.1f}, {net:.1f} net lost)")
     return out
 
 

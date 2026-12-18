@@ -117,5 +117,42 @@ class InsightTests(unittest.TestCase):
         self.assertAlmostEqual(sum(r["vs_league"] for r in qb.values()), 0, places=1)
 
 
+
+class SourceAndTradeTests(unittest.TestCase):
+    def r(self, week, team, pid, pts, slot="RB"):
+        return {"week": str(week), "team_name": team, "player_key": f"470.p.{pid}", "player_name": f"P{pid}",
+                "primary_pos": "RB", "roster_slot": slot, "was_starter": "0" if slot == "BN" else "1",
+                "points": str(pts)}
+
+    def test_sources(self):
+        players = [self.r(1, "A", 1, 10), self.r(1, "A", 2, 5), self.r(2, "A", 1, 10),
+                   self.r(2, "A", 3, 7), self.r(2, "A", 4, 3), self.r(2, "A", 2, 1, slot="BN")]
+        picks = [{"fantasy_team": "A", "player_id": "1", "is_keeper": "0", "player_name": "P1"},
+                 {"fantasy_team": "A", "player_id": "2", "is_keeper": "1", "player_name": "P2"},
+                 {"fantasy_team": "A", "player_id": "9", "is_keeper": "0", "player_name": "P9"}]
+        moves = [{"team": "A", "type": "add", "week": "2", "player_id": "3"},
+                 {"team": "A", "type": "trade_in", "week": "2", "player_id": "4"}]
+        (a,) = insights.source_rows(players, {1, 2}, picks, moves)
+        self.assertEqual((a["draft_points"], a["keeper_points"], a["pickup_points"], a["trade_points"]),
+                         (20.0, 5.0, 7.0, 3.0))
+        self.assertEqual((a["drafted_players"], a["drafted_still_rostered"]), (3, 2))
+        self.assertEqual(a["top_pickup"], "P3 (7.0)")
+
+    def test_trade_sides(self):
+        moves = [
+            {"txn_id": "7", "date": "2026-10-01 10:00", "week": "5", "team": "A", "type": "trade_in",
+             "player_name": "X", "value_for_team": "30"},
+            {"txn_id": "7", "date": "2026-10-01 10:00", "week": "5", "team": "B", "type": "trade_out",
+             "player_name": "X", "value_for_team": "-30"},
+            {"txn_id": "7", "date": "2026-10-01 10:00", "week": "5", "team": "B", "type": "trade_in",
+             "player_name": "Y", "value_for_team": "12"},
+            {"txn_id": "7", "date": "2026-10-01 10:00", "week": "5", "team": "B", "type": "trade_in",
+             "player_name": "Z", "value_for_team": "-2"},
+        ]
+        (t,) = insights.trade_rows(moves)
+        self.assertEqual((t["team_a"], t["team_a_got"], t["team_b"], t["team_b_got"]), ("A", "X", "B", "Y, Z"))
+        self.assertEqual((t["winner"], t["margin"]), ("A", 20.0))
+
+
 if __name__ == "__main__":
     unittest.main()

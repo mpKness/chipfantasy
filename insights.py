@@ -75,6 +75,11 @@ LINEUP_FIELDS = [
     "started_player", "started_points", "slot",
     "best_lineup_points", "best_lineup_result", "opponent_optimal", "both_best_result",
 ]
+SOURCE_FIELDS = ["team_name", "started_points", "draft_points", "keeper_points", "pickup_points",
+                 "trade_points", "other_points", "draft_share", "pickup_share", "trade_share",
+                 "drafted_players", "drafted_still_rostered", "top_draft", "top_pickup", "top_trade"]
+TRADE_FIELDS = ["txn_id", "date", "week", "team_a", "team_a_got", "team_a_value",
+                "team_b", "team_b_got", "team_b_value", "winner", "margin"]
 SCHEDULE_FIELDS = ["team_name", "schedule_of", "wins", "losses", "ties", "actual"]
 POSITION_FIELDS = ["team_name", "position", "starts", "points", "points_per_week",
                    "league_avg_per_week", "vs_league", "rank"]
@@ -448,6 +453,118 @@ def position_rows(players, weeks):
     return out
 
 
+# --------------------------------------------------------------------------
+# Where started points came from (needs draft picks / transactions CSVs)
+# --------------------------------------------------------------------------
+
+def _pid(x):
+    return str(x or "").rsplit(".p.", 1)[-1].strip()
+
+
+def source_rows(players, weeks, picks=None, moves=None):
+    """Started points per team split by how the team got the player: draft,
+    keeper, pickup (add) or trade, using the latest such move on or before
+    that week."""
+    drafted = {}
+    for p in picks or []:
+        drafted[(p["fantasy_team"], _pid(p.get("player_id")))] = (
+            "keeper" if str(p.get("is_keeper", "")).strip() in ("1", "True", "true") else "draft",
+            p.get("player_name", ""))
+    acq = defaultdict(list)
+    for m in moves or []:
+        kind = {"add": "pickup", "trade_in": "trade"}.get(m.get("type"))
+        if kind and _f(m.get("week")) is not None:
+            acq[(m["team"], _pid(m.get("player_id")))].append((_week(m["week"]), kind))
+    for v in acq.values():
+        v.sort()
+
+    pts = defaultdict(lambda: defaultdict(float))
+    by_player = defaultdict(lambda: defaultdict(float))  # (team, kind) -> player -> pts
+    latest_week = defaultdict(int)
+    roster_latest = defaultdict(set)
+    rows = [r for r in players if _week(r["week"]) in weeks]
+    for r in rows:
+        latest_week[r["team_name"]] = max(latest_week[r["team_name"]], _week(r["week"]))
+    for r in rows:
+        team, w, pid = r["team_name"], _week(r["week"]), _pid(r.get("player_key"))
+        if w == latest_week[team]:
+            roster_latest[team].add(pid)
+        if not _starter(r) or _slot(r) in IR_SLOTS:
+            continue
+        before = [k for wk, k in acq.get((team, pid), []) if wk <= w]
+        if before:
+            kind = before[-1]
+        elif (team, pid) in drafted:
+            kind = drafted[(team, pid)][0]
+        elif acq.get((team, pid)):
+            kind = acq[(team, pid)][0][1]  # move dated just after the week started
+        else:
+            kind = "other"
+        p = _f(r.get("points")) or 0.0
+        pts[team][kind] += p
+        by_player[(team, kind)][r.get("player_name", "")] += p
+
+    def top(team, kind):
+        d = by_player.get((team, kind))
+        if not d:
+            return ""
+        name, v = max(d.items(), key=lambda kv: kv[1])
+        return f"{name} ({v:.1f})"
+
+    out = []
+    for team in sorted(pts):
+        total = sum(pts[team].values())
+        mine = [pid for (t, pid) in drafted if t == team]
+
+        def share(*kinds):
+            return round(100 * sum(pts[team][k] for k in kinds) / total, 1) if total else None
+        out.append({
+            "team_name": team,
+            "started_points": round(total, 2),
+            **{f"{k}_points": round(pts[team][k], 2) for k in ("draft", "keeper", "pickup", "trade", "other")},
+            "draft_share": share("draft", "keeper"),
+            "pickup_share": share("pickup"),
+            "trade_share": share("trade"),
+            "drafted_players": len(mine),
+            "drafted_still_rostered": sum(pid in roster_latest[team] for pid in mine),
+            "top_draft": top(team, "draft") or top(team, "keeper"),
+            "top_pickup": top(team, "pickup"),
+            "top_trade": top(team, "trade"),
+        })
+    return out
+
+
+def trade_rows(moves):
+    """One row per trade: what each side got and its value (started points over
+    replacement level from transactions.py) for the team that got it."""
+    trades = defaultdict(lambda: defaultdict(list))
+    meta = {}
+    for m in moves or []:
+        if m.get("type") != "trade_in":
+            continue
+        trades[m["txn_id"]][m["team"]].append(m)
+        meta[m["txn_id"]] = (m.get("date", ""), m.get("week", ""))
+    out = []
+    for tid, sides in trades.items():
+        got = sorted(((team, sum(_f(x.get("value_for_team")) or 0.0 for x in ms),
+                       ", ".join(x["player_name"] for x in ms)) for team, ms in sides.items()),
+                     key=lambda s: -s[1])
+        a = got[0]
+        rest = got[1:] or [("", 0.0, "")]
+        b = (" & ".join(s[0] for s in rest), sum(s[1] for s in rest), "; ".join(s[2] for s in rest))
+        margin = a[1] - b[1]
+        date, week = meta[tid]
+        out.append({
+            "txn_id": tid, "date": date, "week": week,
+            "team_a": a[0], "team_a_got": a[2], "team_a_value": round(a[1], 1),
+            "team_b": b[0], "team_b_got": b[2], "team_b_value": round(b[1], 1),
+            "winner": a[0] if margin >= 1 else "Even",
+            "margin": round(margin, 1),
+        })
+    out.sort(key=lambda r: str(r["date"]), reverse=True)
+    return out
+
+
 def build(matchups, players):
     """Returns (teams, lineups, schedules, positions) row lists."""
     players = list(players)
@@ -492,16 +609,29 @@ def print_summary(teams, template):
               f"{t['lineup_efficiency'] or 0:>6.1f}  {t['losses_lineup_cost']:>11}")
 
 
+def default_year():
+    from datetime import date
+    d = date.today()
+    return d.year if d.month >= 8 else d.year - 1
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Luck and lineup insights from the season CSVs (no Yahoo calls)")
     ap.add_argument("--league-id", default=LEAGUE_ID_DEFAULT)
     ap.add_argument("--matchups-csv", default=None, help="Season matchups CSV (default yahoo_season_<league>.csv)")
     ap.add_argument("--players-csv", default=None,
                     help="Season players CSV (default yahoo_season_<league>_players.csv)")
+    ap.add_argument("--draft-picks-csv", default=None,
+                    help="draft.py picks CSV (default yahoo_draft_<year>_picks.csv if it exists)")
+    ap.add_argument("--transactions-csv", default=None,
+                    help="transactions.py moves CSV (default yahoo_transactions_<year>.csv if it exists)")
+    ap.add_argument("--year", type=int, default=None, help="Season year for the default file names")
     ap.add_argument("--luck-out", default=None)
     ap.add_argument("--lineups-out", default=None)
     ap.add_argument("--schedules-out", default=None)
     ap.add_argument("--positions-out", default=None)
+    ap.add_argument("--sources-out", default=None)
+    ap.add_argument("--trades-out", default=None)
     args = ap.parse_args(argv)
 
     base = f"yahoo_season_{args.league_id}"
@@ -511,7 +641,8 @@ def main(argv=None):
         if not os.path.exists(p):
             raise SystemExit(f"Error: {p} not found. Run python main.py --season --source web first.")
 
-    teams, lineups, schedules, positions, template = build(read_csv(matchups_csv), read_csv(players_csv))
+    players = read_csv(players_csv)
+    teams, lineups, schedules, positions, template = build(read_csv(matchups_csv), players)
     if not teams:
         raise SystemExit("Error: no finished weeks with scores in those CSVs yet.")
     outs = [
@@ -520,6 +651,19 @@ def main(argv=None):
         (schedules, SCHEDULE_FIELDS, args.schedules_out or f"{base}_schedules.csv"),
         (positions, POSITION_FIELDS, args.positions_out or f"{base}_positions.csv"),
     ]
+    year = args.year or default_year()
+    picks_csv = args.draft_picks_csv or f"yahoo_draft_{year}_picks.csv"
+    moves_csv = args.transactions_csv or f"yahoo_transactions_{year}.csv"
+    picks = read_csv(picks_csv) if os.path.exists(picks_csv) else None
+    moves = read_csv(moves_csv) if os.path.exists(moves_csv) else None
+    if picks is not None or moves is not None:
+        weeks = {r["week"] for r in lineups}
+        outs.append((source_rows(players, weeks, picks, moves), SOURCE_FIELDS,
+                     args.sources_out or f"{base}_sources.csv"))
+    else:
+        print(f"No {picks_csv} or {moves_csv}: skipping where-points-came-from.")
+    if moves is not None:
+        outs.append((trade_rows(moves), TRADE_FIELDS, args.trades_out or f"{base}_trades.csv"))
     print_summary(teams, template)
     print()
     for rows, fields, path in outs:
