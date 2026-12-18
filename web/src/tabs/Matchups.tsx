@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
 import { Row } from "../api";
 import DataTable, { col } from "../components/DataTable";
+import Heatmap from "../components/Heatmap";
+import TeamBars from "../components/TeamBars";
 import { Empty, Loading, Section, Select } from "../components/States";
 import { fmt, num, signed, str, useDataset } from "../hooks";
 
@@ -41,6 +43,88 @@ function standings(rows: Row[]): Row[] {
       vs_proj: +(s.pf - s.proj).toFixed(1),
       beat_proj: `${s.beatProj}/${s.games}`,
     }));
+}
+
+const record = (w: unknown, l: unknown, t: unknown) => `${num(w)}-${num(l)}${num(t) ? `-${num(t)}` : ""}`;
+
+function Luck() {
+  const luck = useDataset("luck");
+  const sched = useDataset("schedules");
+  const grid = useMemo(() => {
+    const by: Record<string, Row> = {};
+    for (const r of sched.rows ?? []) by[`${r.team_name}|${r.schedule_of}`] = r;
+    return by;
+  }, [sched.rows]);
+  if (!luck.rows?.length) return null;
+  const teams = luck.rows.map((r) => str(r.team_name)).sort((a, b) => a.localeCompare(b));
+  const actualWins = Object.fromEntries(luck.rows.map((r) => [str(r.team_name), num(r.wins) + num(r.ties) / 2]));
+  return (
+    <>
+      <Section
+        title="Luck"
+        note="Actual wins minus all-play expected wins: how often your score would have won if you'd played every team every week."
+      >
+        <TeamBars
+          mode="diverging"
+          valueLabel="Luck (wins)"
+          digits={2}
+          data={luck.rows.map((r) => ({
+            team: str(r.team_name),
+            value: num(r.luck),
+            detail: `${record(r.wins, r.losses, r.ties)} actual · ${record(r.all_play_wins, r.all_play_losses, r.all_play_ties)} all-play · ${fmt(r.expected_wins, 2)} expected wins`,
+          }))}
+        />
+        <DataTable
+          rows={luck.rows}
+          search={false}
+          csvName="luck"
+          initialSort={[{ id: "luck", desc: true }]}
+          columns={[
+            col("team_name", "Team"),
+            { ...col("wins", "Record", { cell: (_v, r) => record(r.wins, r.losses, r.ties) }) },
+            col("all_play_wins", "All-play", { cell: (_v, r) => record(r.all_play_wins, r.all_play_losses, r.all_play_ties) }),
+            col("all_play_pct", "All-play %", { numeric: true, cell: (v) => fmt(v) }),
+            col("expected_wins", "Expected W", { numeric: true, cell: (v) => fmt(v, 2) }),
+            col("luck", "Luck", { numeric: true, cell: (v) => <span className={num(v) >= 0 ? "pos" : "neg"}>{signed(v, 2)}</span> }),
+            col("schedule_luck", "Schedule luck", { numeric: true, cell: (v) => <span className={num(v) >= 0 ? "pos" : "neg"}>{signed(v, 2)}</span> }),
+            col("close_wins", "Close games", { numeric: true, cell: (_v, r) => `${num(r.close_wins)}-${num(r.close_losses)}` }),
+            col("high_score_weeks", "Top score", { numeric: true }),
+            col("low_score_weeks", "Low score", { numeric: true }),
+            col("avg_points", "Avg", { numeric: true, cell: (v) => fmt(v) }),
+            col("points_stdev", "Swing (±)", { numeric: true, cell: (v) => fmt(v) }),
+          ]}
+        />
+        <p className="muted small">
+          Close games: decided by under 10 points. Top / low score: weeks with the league's highest or lowest score.
+          Swing: standard deviation of weekly score (lower is steadier).
+        </p>
+      </Section>
+      {sched.rows?.length ? (
+        <Section
+          title="Schedule swap"
+          note="Each row's record if it had played the column team's schedule. Outlined: the real one. Blue: better than real, red: worse."
+        >
+          <Heatmap
+            rows={teams}
+            cols={teams}
+            rowLabel="Team ↓ with schedule of →"
+            colLabel={(c) => <span title={c}>{c.length > 10 ? c.slice(0, 9) + "…" : c}</span>}
+            cell={(r, c) => {
+              const x = grid[`${r}|${c}`];
+              if (!x) return undefined;
+              const w = num(x.wins) + num(x.ties) / 2;
+              return {
+                value: w - actualWins[r],
+                label: record(x.wins, x.losses, x.ties),
+                title: `${r} with ${c}'s schedule: ${record(x.wins, x.losses, x.ties)}`,
+                mark: r === c,
+              };
+            }}
+          />
+        </Section>
+      ) : null}
+    </>
+  );
 }
 
 export default function Matchups() {
@@ -98,6 +182,7 @@ export default function Matchups() {
           ]}
         />
       </Section>
+      <Luck />
     </>
   );
 }
