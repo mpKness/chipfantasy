@@ -1,0 +1,96 @@
+{
+ "league_id": "199661",
+ "published": 1797564284.3235261,
+ "datasets": {
+  "matchups": {
+   "step": "season",
+   "exists": true,
+   "updated": 1797563992.4388304,
+   "file": "matchups.csv"
+  },
+  "players": {
+   "step": "season",
+   "exists": true,
+   "updated": 1797563996.2508302,
+   "file": "players.csv"
+  },
+  "injuries": {
+   "step": "season",
+   "exists": true,
+   "updated": 1797563996.2589967,
+   "file": "injuries.csv"
+  },
+  "draft_picks": {
+   "step": "draft",
+   "exists": true,
+   "updated": 1797564072.2945752,
+   "file": "draft_picks.csv"
+  },
+  "draft_grades": {
+   "step": "draft",
+   "exists": true,
+   "updated": 1797564072.297578,
+   "file": "draft_grades.csv"
+  },
+  "transactions": {
+   "step": "transactions",
+   "exists": true,
+   "updated": 1797564108.9130728,
+   "file": "transactions.csv"
+  },
+  "transaction_teams": {
+   "step": "transactions",
+   "exists": true,
+   "updated": 1797564108.9160604,
+   "file": "transaction_teams.csv"
+  },
+  "luck": {
+   "step": "insights",
+   "exists": true,
+   "updated": 1797564109.1044059,
+   "file": "luck.csv"
+  },
+  "lineups": {
+   "step": "insights",
+   "exists": true,
+   "updated": 1797564109.1049917,
+   "file": "lineups.csv"
+  },
+  "schedules": {
+   "step": "insights",
+   "exists": true,
+   "updated": 1797564109.1064575,
+   "file": "schedules.csv"
+  },
+  "positions": {
+   "step": "insights",
+   "exists": true,
+   "updated": 1797564109.1072361,
+   "file": "positions.csv"
+  },
+  "sources": {
+   "step": "insights",
+   "exists": true,
+   "updated": 1797564109.1075692,
+   "file": "sources.csv"
+  },
+  "trades": {
+   "step": "insights",
+   "exists": true,
+   "updated": 1797564109.1078317,
+   "file": "trades.csv"
+  },
+  "recap": {
+   "step": "insights",
+   "exists": true,
+   "updated": 1797564109.1086235,
+   "file": "recap.csv"
+  },
+  "data_checks": {
+   "step": "checks",
+   "exists": true,
+   "updated": 1797564109.1849637,
+   "file": "data_checks.csv"
+  }
+ }
+}

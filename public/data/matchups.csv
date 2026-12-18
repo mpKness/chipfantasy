@@ -1,0 +1,85 @@
+week,matchup_index,team1,team1_points,team2,team2_points,winner,team1_projected,team2_projected,status,is_playoffs
+1,1,Brown Marks,103.5,Everyone is Dead,97.16,Brown Marks,93.24,111.15,final,0
+1,2,Burrows and Warrens,105.36,Trash Cans,57.26,Burrows and Warrens,105.7,110.67,final,0
+1,3,Injured Reserve,98.22,Henry’s Chuba & Skatty’s Fatty,147.76,Henry’s Chuba & Skatty’s Fatty,111.65,106.82,final,0
+1,4,Olave To See It,175.4,Maybe F is for Fox,127.16,Olave To See It,115.47,107.64,final,0
+1,5,Giving Zay his Flowers,117.5,You Lil Nix Can See Me,101.54,Giving Zay his Flowers,108.75,98.87,final,0
+1,6,Ken You Digg It?,135.12,Skoolisforfoolsloookaammeeee,108.96,Ken You Digg It?,107.0,105.5,final,0
+2,1,Brown Marks,104.06,Olave To See It,89.74,Brown Marks,106.49,116.84,final,0
+2,2,Everyone is Dead,94.0,Injured Reserve,99.9,Injured Reserve,111.16,110.92,final,0
+2,3,Burrows and Warrens,110.48,Henry’s Chuba & Skatty’s Fatty,119.32,Henry’s Chuba & Skatty’s Fatty,103.04,110.97,final,0
+2,4,Giving Zay his Flowers,109.86,Ken You Digg It?,90.62,Giving Zay his Flowers,102.04,108.74,final,0
+2,5,You Lil Nix Can See Me,68.12,Maybe F is for Fox,119.62,Maybe F is for Fox,96.92,105.89,final,0
+2,6,Trash Cans,64.68,Skoolisforfoolsloookaammeeee,123.68,Skoolisforfoolsloookaammeeee,95.61,109.09,final,0
+3,1,Brown Marks,105.58,You Lil Nix Can See Me,95.24,Brown Marks,107.73,101.86,final,0
+3,2,Everyone is Dead,99.54,Olave To See It,122.8,Olave To See It,96.64,114.36,final,0
+3,3,Burrows and Warrens,113.18,Injured Reserve,114.62,Injured Reserve,106.27,109.18,final,0
+3,4,Giving Zay his Flowers,96.44,Trash Cans,69.36,Giving Zay his Flowers,104.56,87.31,final,0
+3,5,Maybe F is for Fox,109.86,Ken You Digg It?,110.46,Ken You Digg It?,105.4,107.03,final,0
+3,6,Henry’s Chuba & Skatty’s Fatty,129.24,Skoolisforfoolsloookaammeeee,90.34,Henry’s Chuba & Skatty’s Fatty,98.52,112.18,final,0
+4,1,Brown Marks,113.22,Ken You Digg It?,126.42,Ken You Digg It?,112.19,107.19,final,0
+4,2,Everyone is Dead,112.3,Burrows and Warrens,125.12,Burrows and Warrens,105.19,113.45,final,0
+4,3,Injured Reserve,82.64,Skoolisforfoolsloookaammeeee,100.0,Skoolisforfoolsloookaammeeee,115.56,110.36,final,0
+4,4,Olave To See It,117.34,You Lil Nix Can See Me,79.36,Olave To See It,120.64,90.58,final,0
+4,5,Giving Zay his Flowers,135.9,Henry’s Chuba & Skatty’s Fatty,94.04,Giving Zay his Flowers,116.13,111.86,final,0
+4,6,Maybe F is for Fox,77.52,Trash Cans,111.16,Trash Cans,106.4,91.04,final,0
+5,1,Brown Marks,103.46,Trash Cans,111.14,Trash Cans,93.48,98.35,final,0
+5,2,Everyone is Dead,101.74,You Lil Nix Can See Me,125.82,You Lil Nix Can See Me,109.67,101.87,final,0
+5,3,Burrows and Warrens,124.58,Skoolisforfoolsloookaammeeee,61.46,Burrows and Warrens,127.0,112.66,final,0
+5,4,Injured Reserve,128.84,Giving Zay his Flowers,81.64,Injured Reserve,107.67,111.85,final,0
+5,5,Olave To See It,94.44,Ken You Digg It?,156.86,Ken You Digg It?,123.17,104.44,final,0
+5,6,Maybe F is for Fox,160.3,Henry’s Chuba & Skatty’s Fatty,167.06,Henry’s Chuba & Skatty’s Fatty,112.53,116.74,final,0
+6,1,Brown Marks,84.06,Henry’s Chuba & Skatty’s Fatty,117.0,Henry’s Chuba & Skatty’s Fatty,109.12,119.83,final,0
+6,2,Everyone is Dead,67.82,Skoolisforfoolsloookaammeeee,88.08,Skoolisforfoolsloookaammeeee,92.6,94.39,final,0
+6,3,Burrows and Warrens,85.42,Giving Zay his Flowers,105.64,Giving Zay his Flowers,114.65,89.2,final,0
+6,4,Injured Reserve,101.38,Maybe F is for Fox,116.2,Maybe F is for Fox,106.3,113.64,final,0
+6,5,Olave To See It,105.66,Trash Cans,94.82,Olave To See It,107.5,88.17,final,0
+6,6,You Lil Nix Can See Me,77.48,Ken You Digg It?,106.3,Ken You Digg It?,88.61,123.22,final,0
+7,1,Brown Marks,54.82,Injured Reserve,87.36,Injured Reserve,96.86,107.97,final,0
+7,2,Everyone is Dead,96.88,Ken You Digg It?,89.38,Everyone is Dead,101.8,116.21,final,0
+7,3,Burrows and Warrens,157.38,Maybe F is for Fox,114.56,Burrows and Warrens,114.87,107.79,final,0
+7,4,Olave To See It,86.12,Henry’s Chuba & Skatty’s Fatty,105.74,Henry’s Chuba & Skatty’s Fatty,122.2,122.37,final,0
+7,5,Giving Zay his Flowers,110.18,Skoolisforfoolsloookaammeeee,107.52,Giving Zay his Flowers,91.92,114.09,final,0
+7,6,You Lil Nix Can See Me,93.6,Trash Cans,107.02,Trash Cans,99.13,102.99,final,0
+8,1,Brown Marks,88.12,Burrows and Warrens,154.18,Burrows and Warrens,100.93,123.43,final,0
+8,2,Everyone is Dead,55.88,Giving Zay his Flowers,83.9,Giving Zay his Flowers,81.58,108.57,final,0
+8,3,Injured Reserve,96.92,Olave To See It,109.46,Olave To See It,105.32,107.6,final,0
+8,4,You Lil Nix Can See Me,91.28,Henry’s Chuba & Skatty’s Fatty,113.04,Henry’s Chuba & Skatty’s Fatty,86.09,115.71,final,0
+8,5,Maybe F is for Fox,133.76,Skoolisforfoolsloookaammeeee,113.34,Maybe F is for Fox,119.88,109.01,final,0
+8,6,Trash Cans,62.34,Ken You Digg It?,84.08,Ken You Digg It?,89.16,119.41,final,0
+9,1,Brown Marks,105.28,Skoolisforfoolsloookaammeeee,88.32,Brown Marks,99.81,109.34,final,0
+9,2,Everyone is Dead,126.96,Trash Cans,107.3,Everyone is Dead,107.56,105.77,final,0
+9,3,Burrows and Warrens,111.34,Olave To See It,78.44,Burrows and Warrens,95.97,118.9,final,0
+9,4,Injured Reserve,150.8,You Lil Nix Can See Me,84.12,Injured Reserve,117.15,103.56,final,0
+9,5,Giving Zay his Flowers,85.9,Maybe F is for Fox,104.96,Maybe F is for Fox,105.28,94.15,final,0
+9,6,Henry’s Chuba & Skatty’s Fatty,90.84,Ken You Digg It?,138.16,Ken You Digg It?,117.58,116.08,final,0
+10,1,Brown Marks,112.06,Giving Zay his Flowers,104.62,Brown Marks,102.9,105.8,final,0
+10,2,Everyone is Dead,57.72,Maybe F is for Fox,149.04,Maybe F is for Fox,96.16,110.98,final,0
+10,3,Burrows and Warrens,120.06,You Lil Nix Can See Me,97.06,Burrows and Warrens,112.7,100.41,final,0
+10,4,Injured Reserve,131.06,Ken You Digg It?,132.56,Ken You Digg It?,118.45,106.41,final,0
+10,5,Olave To See It,110.12,Skoolisforfoolsloookaammeeee,122.92,Skoolisforfoolsloookaammeeee,115.19,107.3,final,0
+10,6,Henry’s Chuba & Skatty’s Fatty,119.92,Trash Cans,83.92,Henry’s Chuba & Skatty’s Fatty,127.16,86.16,final,0
+11,1,Brown Marks,100.4,Maybe F is for Fox,87.56,Brown Marks,103.9,116.92,final,0
+11,2,Everyone is Dead,76.34,Henry’s Chuba & Skatty’s Fatty,129.34,Henry’s Chuba & Skatty’s Fatty,78.61,114.04,final,0
+11,3,Burrows and Warrens,117.5,Ken You Digg It?,126.36,Ken You Digg It?,124.66,122.06,final,0
+11,4,Injured Reserve,108.12,Trash Cans,67.36,Injured Reserve,111.55,89.51,final,0
+11,5,Olave To See It,94.58,Giving Zay his Flowers,115.5,Giving Zay his Flowers,114.17,105.89,final,0
+11,6,You Lil Nix Can See Me,102.1,Skoolisforfoolsloookaammeeee,105.26,Skoolisforfoolsloookaammeeee,96.13,115.05,final,0
+12,1,Brown Marks,106.96,Everyone is Dead,126.94,Everyone is Dead,98.46,91.37,final,0
+12,2,Burrows and Warrens,103.84,Trash Cans,104.72,Trash Cans,121.42,98.24,final,0
+12,3,Injured Reserve,98.92,Henry’s Chuba & Skatty’s Fatty,139.7,Henry’s Chuba & Skatty’s Fatty,101.18,120.74,final,0
+12,4,Olave To See It,158.8,Maybe F is for Fox,106.44,Olave To See It,99.39,116.22,final,0
+12,5,Giving Zay his Flowers,111.64,You Lil Nix Can See Me,89.0,Giving Zay his Flowers,93.38,106.19,final,0
+12,6,Ken You Digg It?,98.0,Skoolisforfoolsloookaammeeee,81.46,Ken You Digg It?,122.82,104.77,final,0
+13,1,Brown Marks,110.52,Olave To See It,77.06,Brown Marks,104.29,115.76,final,0
+13,2,Everyone is Dead,84.12,Injured Reserve,139.26,Injured Reserve,95.24,110.91,final,0
+13,3,Burrows and Warrens,113.34,Henry’s Chuba & Skatty’s Fatty,90.26,Burrows and Warrens,115.77,114.86,final,0
+13,4,Giving Zay his Flowers,49.78,Ken You Digg It?,87.0,Ken You Digg It?,78.76,114.97,final,0
+13,5,You Lil Nix Can See Me,88.24,Maybe F is for Fox,130.78,Maybe F is for Fox,92.94,122.76,final,0
+13,6,Trash Cans,109.22,Skoolisforfoolsloookaammeeee,96.26,Trash Cans,94.86,96.56,final,0
+14,1,Brown Marks,114.06,You Lil Nix Can See Me,120.68,You Lil Nix Can See Me,95.61,109.88,final,0
+14,2,Everyone is Dead,93.46,Olave To See It,150.78,Olave To See It,105.63,97.46,final,0
+14,3,Burrows and Warrens,102.68,Injured Reserve,96.74,Burrows and Warrens,102.68,94.09,final,0
+14,4,Giving Zay his Flowers,125.9,Trash Cans,100.44,Giving Zay his Flowers,102.14,95.58,final,0
+14,5,Maybe F is for Fox,137.64,Ken You Digg It?,81.54,Maybe F is for Fox,118.89,115.29,final,0
+14,6,Henry’s Chuba & Skatty’s Fatty,151.18,Skoolisforfoolsloookaammeeee,124.8,Henry’s Chuba & Skatty’s Fatty,117.74,99.25,final,0
