@@ -2,7 +2,7 @@
 
 Each step is the same command you'd type by hand (main.py --season --source web,
 draft.py, transactions.py), writing its CSVs into app_data/. Every refresh ends
-with validate.py, which only reads those CSVs (no Yahoo). The output of the
+with insights.py and validate.py, which only read those CSVs (no Yahoo). The output of the
 scripts is kept as a log the web page shows while it runs.
 """
 
@@ -18,11 +18,12 @@ STEPS = {
     "season": "Weekly matchups, players and injuries",
     "draft": "Draft grades",
     "transactions": "Pickups, drops and trades",
+    "insights": "Luck and lineups (from the files above, no Yahoo)",
     "checks": "Data check (reads the files above, no Yahoo)",
 }
 STEP_ORDER = ["season", "draft", "transactions"]
 # Runs after any refresh; not offered as its own checkbox.
-AUTO_STEPS = ["checks"]
+AUTO_STEPS = ["insights", "checks"]
 LOGIN_HINT = "cookie is missing or expired"
 MAX_LOG = 3000
 
@@ -44,6 +45,14 @@ def step_command(step, settings):
                      "--players-csv", data_path("players.csv"),
                      "--moves-out", data_path("transactions.csv"),
                      "--teams-out", data_path("transaction_teams.csv")]
+    if step == "insights":
+        return py + ["insights.py", "--league-id", str(settings["league_id"]),
+                     "--matchups-csv", data_path("matchups.csv"),
+                     "--players-csv", data_path("players.csv"),
+                     "--luck-out", data_path("luck.csv"),
+                     "--lineups-out", data_path("lineups.csv"),
+                     "--schedules-out", data_path("schedules.csv"),
+                     "--positions-out", data_path("positions.csv")]
     if step == "checks":
         return py + ["validate.py", "--league-id", str(settings["league_id"]),
                      "--matchups-csv", data_path("matchups.csv"),
@@ -129,7 +138,8 @@ class RefreshJob:
         for i, step in enumerate(s["id"] for s in list(self.steps)):
             if self._cancel:
                 return self._finish("cancelled", "Refresh cancelled.")
-            if step in AUTO_STEPS and not os.path.exists(data_path("matchups.csv")):
+            if step in AUTO_STEPS and not (os.path.exists(data_path("matchups.csv"))
+                                           and os.path.exists(data_path("players.csv"))):
                 self._set_step(i, state="skipped")
                 continue
             self._set_step(i, state="running")
@@ -171,6 +181,10 @@ class RefreshJob:
                 if step == "checks":
                     self._set_step(i, state="warning", seconds=secs)
                     warnings.append("The data check found problems; see the Data check tab.")
+                    continue
+                if step in AUTO_STEPS:
+                    self._set_step(i, state="warning", seconds=secs)
+                    warnings.append(f"{STEPS[step]} didn't finish; see the log.")
                     continue
                 self._set_step(i, state="failed", seconds=secs)
                 return self._finish("failed", f"{STEPS[step]} failed. The log below has the error.")

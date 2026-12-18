@@ -36,6 +36,13 @@ class StepCommandTests(unittest.TestCase):
         self.assertIn("checks", refresh.AUTO_STEPS)
         self.assertNotIn("checks", refresh.STEP_ORDER)
 
+    def test_insights_reads_csvs_without_cookie(self):
+        cmd = refresh.step_command("insights", self.settings)
+        self.assertIn("insights.py", cmd)
+        self.assertNotIn("--cookie-file", cmd)
+        self.assertTrue(cmd[cmd.index("--lineups-out") + 1].endswith("lineups.csv"))
+        self.assertNotIn("insights", refresh.STEP_ORDER)  # automatic, not a checkbox
+
     def test_start_needs_a_step(self):
         with self.assertRaises(ValueError):
             refresh.RefreshJob().start(["nope"])

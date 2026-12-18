@@ -184,6 +184,34 @@ How a move is scored:
 
 It only scores weeks that have been played: a game that hasn't gone final yet doesn't count. Options: `--year 2026`, `--players-csv`, `--league-id`, `--cookie-file`, `--save-html`, `--moves-out`, `--teams-out`.
 
+### Luck and lineups
+
+Reads the season CSVs `main.py` wrote and works out how lucky each team has been and how well it set its lineups. It doesn't load any Yahoo pages, so it runs in a second:
+
+```
+python main.py --season --source web     # if you haven't today
+python insights.py
+```
+
+The web app runs it automatically at the end of every refresh. Only weeks that are over count (every game final or on a bye). It prints a team table and writes:
+
+- `yahoo_season_199661_luck.csv`: one row per team.
+- `yahoo_season_199661_lineups.csv`: one row per team per week.
+- `yahoo_season_199661_schedules.csv`: every team's record against every other team's schedule.
+- `yahoo_season_199661_positions.csv`: started points per week at each position vs the league average.
+
+How it's worked out:
+
+1. **All-play record**: each week, your score against all 11 other scores. **Expected wins** = the share of teams you outscored, added up over the weeks. **Luck** = actual wins minus expected wins (ties count half). +2 means you've won two more games than your scores deserved.
+2. **Schedule swap**: your record if you'd played another team's opponents, for every team (when that team played you, you play them instead). **Schedule luck** = actual wins minus your average over all 12 schedules. `best_schedule` / `worst_schedule` name the schedule that would have helped or hurt most.
+3. **Close games** are decided by under 10 points, **blowouts** by 30 or more. `high_score_weeks` / `low_score_weeks` count weeks with the league's top or bottom score. `points_stdev` is how much your weekly score swings.
+4. **Best lineup**: the most points your roster could have scored that week, starters and bench (not IR), filling the league's own lineup slots (read from the data: QB, 2 WR, 2 RB, TE, W/R/T, K, DEF) by each player's primary position. `bench_points_lost` is best minus started, and `lineup_efficiency` is started ÷ best.
+5. **Best-lineup record** (`best_lineup_wins/losses/ties`): your real score plus what the best lineup would have added, against your opponent's real score. `wins_left_on_bench` is how many more wins that is, and `losses_lineup_cost` counts the losses the best lineup would have won. **Both at best** (`both_best_*`) pits both teams' best lineups against each other.
+6. **Worst manager award**: `worst_manager_rank` 1 is the team with the most wins left on the bench (then lowest efficiency).
+7. **Worst call** each week: the benched player who most outscored a starter he could have replaced (same position, or eligible for that flex slot).
+
+It goes by each player's primary position, so a player Yahoo lets you play at two positions only counts at the first one. Options: `--league-id`, `--matchups-csv`, `--players-csv`, `--luck-out`, `--lineups-out`, `--schedules-out`, `--positions-out`.
+
 ### Data check
 
 Looks for anything in the matchups and players CSVs that doesn't add up. It only reads the CSVs (no Yahoo), and the web app runs it after every refresh (the **Data check** tab).
@@ -204,7 +232,7 @@ Options: `--matchups-csv`, `--players-csv`, `--checks-out`, `--league-id`, and `
 
 ### Web app
 
-Everything above also runs as a website on your own computer, with a tab for each view: **Matchups** (weekly scores and standings), **Players** (actual vs projected for every player, with filters), **Draft grades**, **Injuries**, **Transactions** and **Data check**, plus **Settings** for your Yahoo cookie.
+Everything above also runs as a website on your own computer, with a tab for each view: **Matchups** (weekly scores, standings, luck and schedule swap), **Players** (actual vs projected for every player, points left on the bench, worst start/sit calls and points by position), **Draft grades**, **Injuries**, **Transactions** and **Data check**, plus **Settings** for your Yahoo cookie.
 
 One-time setup:
 
@@ -222,7 +250,7 @@ The first run builds the site (about a minute), then opens http://localhost:8000
 Using it:
 
 1. Open **Settings**, paste your Yahoo cookie (same steps as web mode above) and click **Save cookie**. It checks the cookie with Yahoo right away, and saves it to `yahoo_cookie.txt`, so the command-line scripts use it too.
-2. Click **Refresh league data**, pick what to pull and click **Start refresh**. It runs the same commands as above (`main.py --season --source web`, `draft.py`, `transactions.py`, then `validate.py`) and shows their output as they go. The season pull takes a few minutes. You can close the panel and keep browsing; the tabs update when it finishes.
+2. Click **Refresh league data**, pick what to pull and click **Start refresh**. It runs the same commands as above (`main.py --season --source web`, `draft.py`, `transactions.py`, then `insights.py` and `validate.py`) and shows their output as they go. The season pull takes a few minutes. You can close the panel and keep browsing; the tabs update when it finishes.
 3. If the cookie has expired, the refresh stops and the app tells you to paste a new one.
 
 The data is saved in `app_data/` (gitignored), so the app opens instantly next time and only goes to Yahoo when you click Refresh. Each table has a **Download CSV** link.

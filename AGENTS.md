@@ -19,6 +19,7 @@ The Yahoo Fantasy API returns 403 until Yahoo approves the app, so all real data
 | `records.py` | Shared rules for matchup status (final / in progress / not started), winners and playoff weeks. Only final, regular-season games count toward records. |
 | `validate.py` | Data check over the matchups and players CSVs (no Yahoo); runs after every refresh. |
 | `transactions.py` | Value of pickups, drops and trades, using the weekly rosters in the players CSV. |
+| `insights.py` | Luck (all-play, schedule swap) and lineup efficiency (best possible lineup, worst calls, points by position) from the season CSVs. No Yahoo calls; the refresh runs it last, automatically. |
 | `app.py` | Starts the web app (FastAPI on 127.0.0.1:8000), building `web/` first if needed. `--rebuild`, `--api-only`, `--publish`. |
 | `server/` | FastAPI backend. `refresh.py` runs the scripts above as subprocesses into `app_data/`; `datasets.py` maps dataset names to CSVs; `publish.py` builds and uploads the viewer; `config.py` paths and settings. |
 | `web/` | React + TypeScript + Vite. One file per tab in `web/src/tabs/`. `npm run build:viewer` builds the read-only published copy (`VIEWER` in `api.ts`), which reads `data/*.json` instead of the API. |
@@ -53,7 +54,7 @@ Running `main.py`, `draft.py`, `transactions.py` or a refresh hits Yahoo with th
 
 ## Adding a stat
 
-New column: add it where the CSV rows are built (`main.py`/`yahoo_web.py`, `injuries.py`, `draft.py`, `transactions.py`), then a `col(...)` in the matching `web/src/tabs/*.tsx`.
+New column: add it where the CSV rows are built (`main.py`/`yahoo_web.py`, `injuries.py`, `draft.py`, `transactions.py`, `insights.py`), then a `col(...)` in the matching `web/src/tabs/*.tsx`.
 
 New view: script in the repo root → test with fixture → step in `server/refresh.py` (`STEPS`, `STEP_ORDER`, `step_command`) → entry in `DATASETS` in `server/datasets.py` → tab in `web/src/tabs/` registered in `ALL_TABS` and the render list in `web/src/App.tsx` → README section. `web/src/tabs/Injuries.tsx` is the simplest tab to copy.
 
