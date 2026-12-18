@@ -151,14 +151,30 @@ def finished_weeks(players):
 
 
 def load_games(matchups, weeks=None):
-    """[(week, team1, pts1, team2, pts2)] for weeks with scores."""
+    """[(week, team1, pts1, team2, pts2)] for finished regular-season weeks.
+
+    Skips games marked is_playoffs=1 or with a status other than final (columns
+    main.py adds at the end of newer matchups CSVs), and, for older CSVs without
+    them, any week with fewer games than a normal week (playoffs, where some
+    teams are off), so luck and schedules only compare full weeks."""
     games = []
     for m in matchups:
         w = _week(m["week"])
         p1, p2 = _f(m.get("team1_points")), _f(m.get("team2_points"))
         if p1 is None or p2 is None or (weeks is not None and w not in weeks):
             continue
+        if str(m.get("is_playoffs", "")).strip() in ("1", "True", "true"):
+            continue
+        status = str(m.get("status", "") or "").strip().lower()
+        if status and status != "final":
+            continue
         games.append((w, m["team1"], p1, m["team2"], p2))
+    per_week = defaultdict(int)
+    for g in games:
+        per_week[g[0]] += 1
+    if per_week:
+        full = max(per_week.values())
+        games = [g for g in games if per_week[g[0]] == full]
     return games
 
 

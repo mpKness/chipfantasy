@@ -56,6 +56,17 @@ class InsightTests(unittest.TestCase):
         self.team = {t["team_name"]: t for t in self.teams}
         self.week = {(r["week"], r["team_name"]): r for r in self.lineups}
 
+    def test_skips_playoff_and_unfinished_games(self):
+        m = self.matchups + [
+            game(4, "A", 50, "B", 40),                                    # 1 game: playoff week (C, D off)
+            dict(game(5, "A", 50, "B", 40), is_playoffs="1"),
+            dict(game(5, "C", 50, "D", 40), is_playoffs="1"),
+            dict(game(6, "A", 10, "B", 5), status="in_progress"),
+            dict(game(6, "C", 10, "D", 5), status="in_progress"),
+        ]
+        weeks = {4, 5, 6, 1, 2}
+        self.assertEqual(sorted({g[0] for g in insights.load_games(m, weeks)}), [1, 2])
+
     def test_template_and_finished_weeks(self):
         self.assertEqual(self.template, TEMPLATE)
         self.assertEqual(sorted({r["week"] for r in self.lineups}), [1, 2])

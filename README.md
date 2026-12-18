@@ -190,7 +190,7 @@ python main.py --season --source web     # if you haven't today
 python insights.py
 ```
 
-The web app runs it automatically at the end of every refresh. Only weeks that are over count (every game final or on a bye). It prints a team table and writes:
+The web app runs it automatically at the end of every refresh. Only regular-season weeks that are over count (every game final or on a bye). Playoff weeks are left out: games marked `is_playoffs`, or, in older CSVs, any week with fewer games than a normal week. It prints a team table and writes:
 
 - `yahoo_season_199661_luck.csv`: one row per team.
 - `yahoo_season_199661_lineups.csv`: one row per team per week.
