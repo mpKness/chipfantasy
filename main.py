@@ -685,6 +685,10 @@ def main():
     ap.add_argument("--retries", type=int, default=MAX_RETRIES,
                     help=f"Retries per API call on rate limits / server errors (default {MAX_RETRIES})")
     ap.add_argument("--dump", action="store_true", help="Dump raw league scoreboard JSON")
+    ap.add_argument("--playoff-start-week", type=int, default=records.PLAYOFF_START_WEEK,
+                    help="First playoff week; those games don't count toward regular-season records "
+                         f"(default {records.PLAYOFF_START_WEEK or 'guess'}, or YAHOO_PLAYOFF_START_WEEK; "
+                         "0 = take Yahoo's flag in API mode, guess from byes in web mode)")
 
     web = ap.add_argument_group("web mode (read Yahoo's league pages instead of the API)")
     web.add_argument("--source", choices=["api", "web"], default=os.getenv("YAHOO_SOURCE", "api"),
@@ -756,6 +760,8 @@ def main():
             raise SystemExit(f"Error: {e}")
 
         injuries.mark_missed_games(player_rows, injuries.load_nfl_status(args.nfl_season))
+        if args.playoff_start_week:
+            records.mark_playoffs(matchup_rows, args.playoff_start_week)
         write_matchups_csv(matchup_rows, matchups_out)
         print(f"Wrote {len(matchup_rows)} rows to {matchups_out}")
         write_players_csv(player_rows, players_out)
@@ -795,10 +801,11 @@ def main():
         all_players.extend(player_rows)
 
         if args.per_week:
-            write_matchups_csv(matchup_rows, f"yahoo_week_{week}.csv")
+            write_matchups_csv(records.mark_playoffs(matchup_rows, args.playoff_start_week)
+                               if args.playoff_start_week else matchup_rows, f"yahoo_week_{week}.csv")
             write_players_csv(player_rows, f"yahoo_week_{week}_players.csv")
 
-    records.mark_playoffs(all_matchups)
+    records.mark_playoffs(all_matchups, args.playoff_start_week)
     write_matchups_csv(all_matchups, matchups_out)
     print(f"Wrote {len(all_matchups)} rows to {matchups_out}")
     unfinished = sorted({m["week"] for m in all_matchups if m.get("status") != records.FINAL})

@@ -9,6 +9,8 @@ record either, which is what Yahoo's own standings show.
 Used by main.py (API mode), yahoo_web.py (web mode) and validate.py.
 """
 
+import os
+
 FINAL = "final"
 IN_PROGRESS = "in_progress"
 NOT_STARTED = "not_started"
@@ -55,17 +57,26 @@ def winner(t1: dict, t2: dict, status: str = FINAL) -> str:
     return TIE
 
 
-def mark_playoffs(matchup_rows):
-    """Fill is_playoffs on rows that don't have it yet (web mode can't see it on the page).
+# Bottle Drop: regular season weeks 1-14, playoffs weeks 15-17 (week 18 unused).
+# Set YAHOO_PLAYOFF_START_WEEK (or --playoff-start-week) for another league; 0 means guess.
+PLAYOFF_START_WEEK = int(os.getenv("YAHOO_PLAYOFF_START_WEEK", "15") or 0)
 
-    The regular season is every week where every team plays. The first week
-    where some teams don't (byes, eliminated teams) starts the playoffs, and
-    every week after it is a playoff week too.
+
+def mark_playoffs(matchup_rows, start_week=None):
+    """Set is_playoffs on every row: 1 from start_week on, 0 before it.
+
+    With no start week (None or 0), only rows that don't have it yet are filled,
+    by guessing: the regular season is every week where every team plays, and
+    the first week where some don't (byes, eliminated teams) starts the playoffs.
     """
+    week = lambda r: int(float(r["week"]))  # noqa: E731 - CSV rows hold strings
+    if start_week:
+        for r in matchup_rows:
+            r["is_playoffs"] = 1 if week(r) >= start_week else 0
+        return matchup_rows
     teams = {r[k] for r in matchup_rows for k in ("team1", "team2")}
     if not teams:
         return matchup_rows
-    week = lambda r: int(float(r["week"]))  # noqa: E731 - CSV rows hold strings
     games = {}
     for r in matchup_rows:
         games[week(r)] = games.get(week(r), 0) + 1

@@ -65,8 +65,11 @@ def _status(m):
     return records.FINAL
 
 
-def check(matchups, players=None):
-    """Return a list of problem dicts (FIELDS)."""
+def check(matchups, players=None, playoff_start_week=None):
+    """Return a list of problem dicts (FIELDS).
+
+    playoff_start_week (if given) decides which weeks are playoffs, over the file's is_playoffs.
+    """
     out = []
 
     def add(severity, name, detail, week="", team=""):
@@ -82,7 +85,9 @@ def check(matchups, players=None):
             "This matchups file is from before the status column. Refresh to get it; "
             "0-0 games are treated as not played until then.")
 
-    if "is_playoffs" not in matchups[0]:
+    if playoff_start_week:
+        records.mark_playoffs(matchups, playoff_start_week)
+    elif "is_playoffs" not in matchups[0]:
         records.mark_playoffs(matchups)  # older file: guess from which weeks had byes
     for m in matchups:
         m["_week"] = _week(m.get("week"))
@@ -284,6 +289,9 @@ def main():
     ap.add_argument("--players-csv", default=None,
                     help="Players CSV (default yahoo_season_<league>_players.csv; skipped if missing)")
     ap.add_argument("--checks-out", default="yahoo_data_checks.csv", help="Where to write the problems found")
+    ap.add_argument("--playoff-start-week", type=int, default=records.PLAYOFF_START_WEEK,
+                    help=f"First playoff week (default {records.PLAYOFF_START_WEEK or 'from the file'}, "
+                         "or YAHOO_PLAYOFF_START_WEEK; 0 = use the file's is_playoffs column)")
     ap.add_argument("--strict", action="store_true", help="Exit with code 1 if there are any errors")
     args = ap.parse_args()
 
@@ -296,7 +304,7 @@ def main():
     if players is None:
         print(f"No players file at {players_csv}; checking matchups only.")
 
-    problems = check(matchups, players)
+    problems = check(matchups, players, args.playoff_start_week)
     write_checks_csv(problems, args.checks_out)
     print_report(problems)
     print(f"Wrote {len(problems)} rows to {args.checks_out}")

@@ -52,7 +52,7 @@ Export the whole season. Reads the league's start/end week from Yahoo and stops 
 A week pulled before or during its games is written with no winner, so it never shows up as a 0-0 tie. The matchups CSV has two columns at the end for this:
 
 - `status`: `final`, `in_progress` (some starters still to play) or `not_started`. In web mode a matchup is final once every starter's game line reads "Final" (or he was on bye); with `--season`, weeks before the current week are always final. In API mode it's Yahoo's own matchup status.
-- `is_playoffs`: 1 for playoff weeks. API mode reads it from Yahoo. Web mode can't see it on the page, so on `--weeks`/`--season` runs the first week where some teams don't play (byes, eliminated teams) and every week after it count as playoffs; a single `--week` run leaves it blank.
+- `is_playoffs`: 1 for playoff weeks. Bottle Drop's regular season is weeks 1-14 and the playoffs are weeks 15-17 (week 18 is unused), so by default week 15 on is playoffs. For another league, pass `--playoff-start-week N` or set `YAHOO_PLAYOFF_START_WEEK`. With `0`, API mode takes Yahoo's own flag and web mode guesses: the first week where some teams don't play (byes, eliminated teams) and every week after it.
 
 `winner` is blank until the game is final, and `TIE` only for a real tie. The standings in the web app only count final, regular-season games. Refresh after the games to fill the week in.
 
@@ -228,7 +228,7 @@ By default it reads `yahoo_season_199661.csv` and `yahoo_season_199661_players.c
 - each team's score equals the sum of its starters' points, starters per team match the usual lineup size, and no starter in a final game is missing points
 - no player appears twice in one week, every player row has a matchup (and the reverse), and no team was renamed mid-season (records are kept by team name)
 
-Options: `--matchups-csv`, `--players-csv`, `--checks-out`, `--league-id`, and `--strict` to exit with code 1 when there are errors.
+Options: `--matchups-csv`, `--players-csv`, `--checks-out`, `--league-id`, `--playoff-start-week` (default 15, same as `main.py`), and `--strict` to exit with code 1 when there are errors.
 
 ### Web app
 

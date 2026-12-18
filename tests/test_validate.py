@@ -76,6 +76,15 @@ class MatchupStatusTests(unittest.TestCase):
         records.mark_playoffs(rows)
         self.assertEqual([r["is_playoffs"] for r in rows], [0, 0, 1, 1])
 
+    def test_playoff_start_week_wins_over_the_guess(self):
+        rows = [{"week": str(w), "team1": "A", "team2": "B", "is_playoffs": "0"} for w in (14, 15, 17)]
+        records.mark_playoffs(rows, 15)
+        self.assertEqual([r["is_playoffs"] for r in rows], [0, 1, 1])
+
+    def test_league_default_is_week_15(self):
+        if not os.getenv("YAHOO_PLAYOFF_START_WEEK"):
+            self.assertEqual(records.PLAYOFF_START_WEEK, 15)
+
     def test_counts_toward_record(self):
         self.assertTrue(records.counts_toward_record({"status": "final", "is_playoffs": "0"}))
         self.assertTrue(records.counts_toward_record({"status": "final", "is_playoffs": ""}))
@@ -103,6 +112,13 @@ class ValidateTests(unittest.TestCase):
         # Old files have no playoff flag; the week with byes is taken as the playoffs.
         self.assertEqual(checks(problems, "error"), [])
         self.assertIn("playoffs", checks(problems, "info"))
+
+    def test_playoff_week_from_setting(self):
+        # Week 15 here has all 12 teams playing, so only the setting marks it as playoffs.
+        rows = season(weeks=15)
+        problems = validate.check(rows, playoff_start_week=15)
+        self.assertIn("playoffs", checks(problems, "info"))
+        self.assertEqual(checks(problems, "error"), [])
 
     def test_wrong_winner_and_real_tie(self):
         rows = season(weeks=2)
