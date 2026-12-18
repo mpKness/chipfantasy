@@ -2,6 +2,10 @@
 
 Pulls weekly matchup results and player performance for a Yahoo Fantasy Football league and writes them to CSV.
 
+**New here?** Start with [CONTRIBUTING.md](CONTRIBUTING.md): setting it up on your own computer, pulling the latest week, publishing, and adding your own stats. Coding agents read [AGENTS.md](AGENTS.md) (Claude Code reads [CLAUDE.md](CLAUDE.md), which points to it).
+
+While the Yahoo API is blocked, use [web mode](#web-mode-while-the-api-is-blocked) or the [web app](#web-app); the API setup below is only needed once Yahoo approves the app.
+
 ### Setup
 
 1. Install Python 3 and the dependencies:
