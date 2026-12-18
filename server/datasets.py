@@ -14,6 +14,10 @@ DATASETS = {
     "draft_grades": ("draft_grades.csv", "draft"),
     "transactions": ("transactions.csv", "transactions"),
     "transaction_teams": ("transaction_teams.csv", "transactions"),
+    "luck": ("luck.csv", "insights"),
+    "lineups": ("lineups.csv", "insights"),
+    "schedules": ("schedules.csv", "insights"),
+    "positions": ("positions.csv", "insights"),
 }
 
 # Columns that look numeric but are labels, so they stay strings.
