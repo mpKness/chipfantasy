@@ -13,6 +13,8 @@ import time
 
 import requests
 
+import records
+
 try:
     from bs4 import BeautifulSoup
 except ImportError:  # pragma: no cover - friendly message instead of a traceback
@@ -308,12 +310,7 @@ def parse_matchup_page(html: str, league_id: str, week: int, game_key: str,
             raise WebParseError(f"Week {week}: no score found for '{t['name']}'.")
 
     t1, t2 = teams
-    if t1["points"] > t2["points"]:
-        winner = t1["name"]
-    elif t2["points"] > t1["points"]:
-        winner = t2["name"]
-    else:
-        winner = "TIE"
+    status = records.matchup_status(player_rows)
 
     matchup = {
         "week": week,
@@ -326,7 +323,8 @@ def parse_matchup_page(html: str, league_id: str, week: int, game_key: str,
         "team2_key": t2["key"],
         "team2_points": t2["points"],
         "team2_projected": t2.get("projected"),
-        "winner": winner,
+        "winner": records.winner(t1, t2, status),
+        "status": status,
     }
     return matchup, player_rows
 
@@ -337,6 +335,7 @@ class WebSource:
     def __init__(self, yw: YahooWeb, game_key: str = None):
         self.yw = yw
         self.game_key = game_key
+        self.current_week = None  # set by season_weeks(); earlier weeks are final
 
     def _note_game_key(self, html):
         if not self.game_key:
@@ -349,6 +348,7 @@ class WebSource:
         all_weeks = parse_season_weeks(html) or list(range(1, 18))
         current = [w for w, _, _ in parse_scoreboard_links(html)]
         end = current[0] if current else all_weeks[-1]
+        self.current_week = end
         weeks = [w for w in all_weeks if w <= end]
         print(f"Web: league {self.yw.league_id}, weeks {weeks[0]}-{weeks[-1]} "
               f"(game key {self.game_key or '?'})")
@@ -371,8 +371,15 @@ class WebSource:
                                     save_as=f"matchup_week_{week}_{a}_vs_{b}.html")
             self._note_game_key(html)
             m, rows = parse_matchup_page(html, self.yw.league_id, week, self.game_key, idx)
+            if self.current_week and week < self.current_week and m["status"] != records.FINAL:
+                # A past week is over even if a player's game line looks odd.
+                m["status"] = records.FINAL
+                m["winner"] = records.winner(
+                    {"name": m["team1"], "points": m["team1_points"]},
+                    {"name": m["team2"], "points": m["team2_points"]})
             matchups.append(m)
             players.extend(rows)
+            note = "" if m["status"] == records.FINAL else f", {m['status'].replace('_', ' ')}"
             print(f"  {m['team1']} {m['team1_points']} vs {m['team2']} {m['team2_points']}"
-                  f" ({len(rows)} players)")
+                  f" ({len(rows)} players{note})")
         return matchups, players

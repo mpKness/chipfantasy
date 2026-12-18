@@ -21,6 +21,7 @@ DATASETS = {
     "sources": ("sources.csv", "insights"),
     "trades": ("trades.csv", "insights"),
     "recap": ("recap.csv", "insights"),
+    "data_checks": ("data_checks.csv", "checks"),
 }
 
 # Columns that look numeric but are labels, so they stay strings.

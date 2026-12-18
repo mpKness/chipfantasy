@@ -185,6 +185,7 @@ input.wide { width: min(420px, 100%); }
 }
 .form-grid .label { font-size: 13px; color: var(--text-secondary); }
 .row.tight { margin-top: 0; gap: 16px; }
+.game-status { margin-bottom: 4px; }
 
 /* heatmap grids (schedule swap, points by position) */
 .heatmap td:not(:first-child) { min-width: 56px; }

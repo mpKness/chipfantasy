@@ -2,7 +2,7 @@
 
 Each step is the same command you'd type by hand (main.py --season --source web,
 draft.py, transactions.py), writing its CSVs into app_data/. Every refresh ends
-with insights.py, which only reads those CSVs (no Yahoo). The output of the
+with insights.py and validate.py, which only read those CSVs (no Yahoo). The output of the
 scripts is kept as a log the web page shows while it runs.
 """
 
@@ -19,10 +19,11 @@ STEPS = {
     "draft": "Draft grades",
     "transactions": "Pickups, drops and trades",
     "insights": "Luck, lineups, trades and season recaps (from the files above, no Yahoo)",
+    "checks": "Data check (reads the files above, no Yahoo)",
 }
 STEP_ORDER = ["season", "draft", "transactions"]
 # Runs after any refresh; not offered as its own checkbox.
-AUTO_STEPS = ["insights"]
+AUTO_STEPS = ["insights", "checks"]
 LOGIN_HINT = "cookie is missing or expired"
 MAX_LOG = 3000
 
@@ -60,6 +61,11 @@ def step_command(step, settings):
                      "--transaction-teams-csv", data_path("transaction_teams.csv"),
                      "--injuries-csv", data_path("injuries.csv"),
                      "--recap-out", data_path("recap.csv")]
+    if step == "checks":
+        return py + ["validate.py", "--league-id", str(settings["league_id"]),
+                     "--matchups-csv", data_path("matchups.csv"),
+                     "--players-csv", data_path("players.csv"),
+                     "--checks-out", data_path("data_checks.csv"), "--strict"]
     raise ValueError(step)
 
 
@@ -179,6 +185,10 @@ class RefreshJob:
                 if step == "season" and os.path.exists(data_path("players.csv")):
                     self._set_step(i, state="warning", seconds=secs)
                     warnings.append("Some weeks failed; see the log for which ones.")
+                    continue
+                if step == "checks":
+                    self._set_step(i, state="warning", seconds=secs)
+                    warnings.append("The data check found problems; see the Data check tab.")
                     continue
                 if step in AUTO_STEPS:
                     self._set_step(i, state="warning", seconds=secs)
