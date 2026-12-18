@@ -105,6 +105,19 @@ class SummaryTests(unittest.TestCase):
         self.assertEqual([r["missed_game"] for r in rows], [0, 0, 1, 0, 0])
 
 
+class GamesLostTests(unittest.TestCase):
+    def test_net_loss_flips_a_close_loss_only(self):
+        def r(week, team, opp, pts):
+            return {"week": week, "team_name": team, "opponent_name": opp, "was_starter": 1, "points": pts}
+        rows = [r(1, "A", "B", 90), r(1, "B", "A", 95), r(2, "A", "B", 60), r(2, "B", "A", 100)]
+        out = injuries.games_lost_to_injury(rows, {("A", 1): 8.0, ("A", 2): 8.0})
+        self.assertEqual(out["A"], ["Wk 1 vs B (L 90.0-95.0, 8.0 net lost)"])
+
+    def test_summary_has_new_columns_at_the_end(self):
+        self.assertEqual(injuries.INJURY_FIELDS[-3:],
+                         ["regulars_net_points_lost", "wins_lost_to_injury", "games_lost_to_injury"])
+
+
 class NflStatusTests(unittest.TestCase):
     """Uses the NFL's weekly roster status / injury report instead of the estimate."""
 

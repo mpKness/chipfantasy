@@ -38,10 +38,32 @@ export default function Injuries() {
             col("dead_lineup_spots", "Injured starters left in", { numeric: true }),
             col("ir_slot_weeks", "IR slot weeks", { numeric: true }),
             col("injured_now", "Injured now"),
+            col("regulars_net_points_lost", "Net lost", { numeric: true, cell: (v) => fmt(v) }),
+            col("wins_lost_to_injury", "Wins lost", { numeric: true }),
             col("biggest_losses", "Biggest losses"),
           ]}
         />
+        <p className="muted small">
+          Net lost: each injured week valued at his average minus what a replacement-level player at his position
+          scored that season (roughly what a fill-in gives you). Wins lost: losses the net loss that week would have
+          turned into wins.
+        </p>
       </Section>
+      {rows.some((r) => num(r.wins_lost_to_injury) > 0) && (
+        <Section title="Games injuries cost" note="Losses where the injured regulars' net loss was bigger than the margin.">
+          <DataTable
+            rows={rows.flatMap((r) =>
+              str(r.games_lost_to_injury)
+                .split("; ")
+                .filter(Boolean)
+                .map((g) => ({ team_name: r.team_name, game: g })),
+            )}
+            search={false}
+            csvName="games_lost_to_injury"
+            columns={[col("team_name", "Team"), col("game", "Game")]}
+          />
+        </Section>
+      )}
     </>
   );
 }
