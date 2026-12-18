@@ -84,6 +84,23 @@ class InsightTests(unittest.TestCase):
         self.assertEqual(self.week[(2, "A")]["both_best_result"], "W")
         self.assertEqual(a["worst_manager_rank"], 1)
 
+    def test_recap(self):
+        grades = [{"team": "A", "grade": "B+", "draft_score": "10"}, {"team": "B", "grade": "A", "draft_score": "50"}]
+        moves = [{"team": "A", "total_value": "40", "best_move": "added X"}, {"team": "B", "total_value": "-5"}]
+        weeks = {r["week"] for r in self.lineups}
+        recap = {r["team_name"]: r for r in insights.recap_rows(
+            self.teams, self.lineups, self.players, weeks, grades=grades, moves_teams=moves)}
+        a = recap["A"]
+        self.assertEqual((a["standing"], a["draft_rank"], a["moves_rank"], a["best_move"]), (2, 2, 1, "added X"))
+        self.assertTrue(a["mvp"].startswith("A QB") or a["mvp"].startswith("A RB"))
+        self.assertIn("would have been 2-0 with the best lineup", a["summary"])
+        self.assertEqual(a["best_week"], "Wk 1: 40 vs D (W)")
+        self.assertEqual(recap["B"]["standing"], 1)
+
+    def test_rank_ties_share(self):
+        rows = [{"team_name": "A", "x": 0}, {"team_name": "B", "x": 0}, {"team_name": "C", "x": 5}]
+        self.assertEqual(insights._rank(rows, "x", reverse=False), {"A": 1, "B": 1, "C": 3})
+
     def test_all_play_and_luck(self):
         a = self.team["A"]
         # Wk1 A beat all 3, wk2 beat none.

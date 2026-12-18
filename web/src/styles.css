@@ -196,3 +196,19 @@ input.wide { width: min(420px, 100%); }
 .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+
+/* season recap */
+.recap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 12px; }
+.recap-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; cursor: pointer; }
+.recap-card:hover { background: var(--hover); }
+.recap-card.selected { outline: 2px solid var(--accent); outline-offset: -1px; }
+.recap-head { display: flex; gap: 10px; align-items: baseline; }
+.recap-head .muted { margin-left: auto; }
+.recap-rank { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.recap-summary { margin: 6px 0 10px; font-size: 13px; line-height: 1.45; }
+.factors { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
+.factor { text-align: center; padding: 6px 2px; border-radius: 8px; background: var(--bg); }
+.factor-value { font-weight: 600; font-variant-numeric: tabular-nums; margin: 2px 0 4px; }
+.recap-facts { display: grid; grid-template-columns: max-content 1fr; gap: 3px 10px; margin: 0; font-size: 12px; }
+.recap-facts dt { color: var(--text-secondary); }
+.recap-facts dd { margin: 0; }

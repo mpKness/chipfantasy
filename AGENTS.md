@@ -17,7 +17,7 @@ The Yahoo Fantasy API returns 403 until Yahoo approves the app, so all real data
 | `injuries.py`, `nfl_status.py` | Points lost to injury. Historical injury status comes from nflverse files downloaded into `nfl_data/`, not Yahoo tags (Yahoo only shows today's tag). |
 | `draft.py` | Draft grades from the Draft Results page and season points. |
 | `transactions.py` | Value of pickups, drops and trades, using the weekly rosters in the players CSV. |
-| `insights.py` | Luck (all-play, schedule swap), lineup efficiency (best possible lineup, worst calls, points by position), points by source and trades, from the season, draft and transactions CSVs. No Yahoo calls; the refresh runs it last, automatically. |
+| `insights.py` | Luck (all-play, schedule swap), lineup efficiency (best possible lineup, worst calls, points by position), points by source, trades and the per-team season recap (Recaps tab), from the season, draft, transactions and injuries CSVs. No Yahoo calls; the refresh runs it last, automatically. |
 | `app.py` | Starts the web app (FastAPI on 127.0.0.1:8000), building `web/` first if needed. `--rebuild`, `--api-only`, `--publish`. |
 | `server/` | FastAPI backend. `refresh.py` runs the scripts above as subprocesses into `app_data/`; `datasets.py` maps dataset names to CSVs; `publish.py` builds and uploads the viewer; `config.py` paths and settings. |
 | `web/` | React + TypeScript + Vite. One file per tab in `web/src/tabs/`. `npm run build:viewer` builds the read-only published copy (`VIEWER` in `api.ts`), which reads `data/*.json` instead of the API. |
