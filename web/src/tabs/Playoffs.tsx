@@ -82,7 +82,7 @@ export default function Playoffs() {
         note={
           projected
             ? "The playoffs haven't started, so this is the first round if the season ended today."
-            : "Seeds come from regular-season wins, then points for. Winners in bold."
+            : "Seeds come from the regular-season record; ties go to head-to-head, then points for. Winners in bold."
         }
       >
         <div className="bracket">

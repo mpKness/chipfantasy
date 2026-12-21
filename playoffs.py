@@ -14,8 +14,10 @@ Writes:
                                      got, then its seed under other ways of ranking
                                      the regular season, and who got robbed.
 
-Seeds: regular-season wins (ties count half), then points for, which is Yahoo's
-default tiebreaker. Only final regular-season games count (records.py).
+Seeds: regular-season record (ties count half). Teams with the same record are
+split by their head-to-head record against each other, then points for
+(Bottle Drop's rule; --tiebreak points skips head-to-head). Only final
+regular-season games count (records.py).
 
 Bracket: the top --playoff-teams seeds. The script doesn't assume a format; it
 follows the games Yahoo scheduled. Each playoff week, a game between two teams
@@ -91,9 +93,13 @@ def _status(r):
 # Seeds
 # --------------------------------------------------------------------------
 
-def standings(matchups):
-    """[{team_name, wins, losses, ties, points, seed}] from final regular-season games, best first."""
+def standings(matchups, tiebreak="h2h"):
+    """[{team_name, wins, losses, ties, points, seed}] from final regular-season games, best first.
+
+    Teams with the same record are split by their head-to-head record against
+    each other (tiebreak="h2h"), then points for; tiebreak="points" skips head-to-head."""
     teams = {}
+    h2h = defaultdict(float)  # (team, opponent) -> wins over that opponent, ties count half
     for m in matchups:
         for k in ("team1", "team2"):
             teams.setdefault(m[k], {"team_name": m[k], "wins": 0, "losses": 0, "ties": 0, "points": 0.0})
@@ -102,22 +108,47 @@ def standings(matchups):
         p1, p2 = _f(m.get("team1_points")), _f(m.get("team2_points"))
         if p1 is None or p2 is None:
             continue
-        a, b = teams[m["team1"]], teams[m["team2"]]
+        t1, t2 = m["team1"], m["team2"]
+        a, b = teams[t1], teams[t2]
         a["points"] += p1
         b["points"] += p2
+        h2h[(t1, t2)] += 0  # mark the pair as having played
+        h2h[(t2, t1)] += 0
         if p1 > p2:
             a["wins"] += 1
             b["losses"] += 1
+            h2h[(t1, t2)] += 1
         elif p2 > p1:
             b["wins"] += 1
             a["losses"] += 1
+            h2h[(t2, t1)] += 1
         else:
             a["ties"] += 1
             b["ties"] += 1
-    rows = sorted(teams.values(), key=lambda t: (-(t["wins"] + t["ties"] / 2), -t["points"], t["team_name"]))
+            h2h[(t1, t2)] += 0.5
+            h2h[(t2, t1)] += 0.5
+
+    def pct(t):
+        games = t["wins"] + t["losses"] + t["ties"]
+        return (t["wins"] + t["ties"] / 2) / games if games else 0.0
+
+    groups = defaultdict(list)
+    for t in teams.values():
+        groups[round(pct(t), 6)].append(t)
+    rows = []
+    for _p, group in sorted(groups.items(), key=lambda kv: -kv[0]):
+        names = {t["team_name"] for t in group}
+        for t in group:
+            # Share of the games against the other tied teams that this team won.
+            won = sum(h2h.get((t["team_name"], o), 0) for o in names - {t["team_name"]})
+            played = sum(h2h.get((t["team_name"], o), 0) + h2h.get((o, t["team_name"]), 0)
+                         for o in names - {t["team_name"]})
+            t["h2h"] = won / played if played and tiebreak == "h2h" and len(group) > 1 else 0.0
+        rows += sorted(group, key=lambda t: (-t["h2h"], -t["points"], t["team_name"]))
     for i, t in enumerate(rows, 1):
         t["seed"] = i
         t["points"] = round(t["points"], 2)
+        del t["h2h"]
     return rows
 
 
@@ -344,13 +375,13 @@ def _verdict(r, n, n_playoff):
 # CLI
 # --------------------------------------------------------------------------
 
-def build(matchups, luck=None, playoff_teams=0, playoff_start_week=None):
+def build(matchups, luck=None, playoff_teams=0, playoff_start_week=None, tiebreak="h2h"):
     matchups = [dict(m) for m in matchups]
     if playoff_start_week:
         records.mark_playoffs(matchups, playoff_start_week)
     elif matchups and "is_playoffs" not in matchups[0]:
         records.mark_playoffs(matchups)
-    seeds = standings(matchups)
+    seeds = standings(matchups, tiebreak)
     playoff_games = [m for m in matchups if _is_playoffs(m)]
     n = playoff_teams or guess_playoff_teams(seeds, playoff_games)
     n = min(n, len(seeds))
@@ -377,11 +408,14 @@ def main(argv=None):
     ap.add_argument("--luck-csv", default=None,
                     help="insights.py luck CSV for the what-if rankings (default yahoo_season_<league>_luck.csv if it exists)")
     ap.add_argument("--playoff-teams", type=int, default=records.PLAYOFF_TEAMS,
-                    help="Teams in the playoff bracket (default from YAHOO_PLAYOFF_TEAMS, "
-                         "or 0 = guess from the first playoff week, else 6)")
+                    help=f"Teams in the playoff bracket (default {records.PLAYOFF_TEAMS or 'guessed'}, "
+                         "or YAHOO_PLAYOFF_TEAMS; 0 = guess from the first playoff week, else 6)")
     ap.add_argument("--playoff-start-week", type=int, default=records.PLAYOFF_START_WEEK,
                     help=f"First playoff week (default {records.PLAYOFF_START_WEEK or 'from the file'}; "
                          "0 = use the file's is_playoffs column)")
+    ap.add_argument("--tiebreak", choices=["h2h", "points"], default="h2h",
+                    help="How teams with the same record are seeded: head-to-head record between them, "
+                         "then points for (h2h, Bottle Drop's rule), or points for alone")
     ap.add_argument("--bracket-out", default=None)
     ap.add_argument("--whatif-out", default=None)
     args = ap.parse_args(argv)
@@ -395,7 +429,7 @@ def main(argv=None):
     if luck is None:
         print(f"No {luck_csv}: the what-if seeding only ranks by points. Run python insights.py first for the rest.")
 
-    games, teams, n = build(read_csv(matchups_csv), luck, args.playoff_teams, args.playoff_start_week)
+    games, teams, n = build(read_csv(matchups_csv), luck, args.playoff_teams, args.playoff_start_week, args.tiebreak)
     if not teams:
         raise SystemExit("Error: no teams in that matchups CSV.")
     print(f"{n} playoff teams.")

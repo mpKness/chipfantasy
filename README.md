@@ -241,13 +241,13 @@ It writes:
 
 How it's worked out:
 
-1. **Seeds**: final regular-season games only, ranked by wins (ties count half), then points for, Yahoo's default tiebreaker. If your league breaks ties another way, a seed or two can differ from Yahoo's.
-2. **Playoff teams**: the top `--playoff-teams` seeds. By default (0) it's guessed from who played in the first playoff week: the size where the top seeds that should have byes sat out and every other playoff team played another playoff team. With no playoff games yet it's 6, Yahoo's default for 12 teams. Set `YAHOO_PLAYOFF_TEAMS` or pass `--playoff-teams` to fix it.
+1. **Seeds**: final regular-season games only, ranked by record (ties count half). Teams with the same record are split by their head-to-head record against each other (the share of their games against the other tied teams that they won), then points for. That's Bottle Drop's rule; `--tiebreak points` skips head-to-head.
+2. **Playoff teams**: the top 6 seeds, Bottle Drop's format (top 2 get a first-round bye). For another league pass `--playoff-teams N` or set `YAHOO_PLAYOFF_TEAMS`. With `0` it's guessed from who played in the first playoff week: the size where the top seeds that should have byes sat out and every other playoff team played another playoff team (6 if there are no playoff games yet).
 3. **Bracket**: it follows the games Yahoo scheduled rather than assuming a format. Each playoff week, a game between two teams still alive is a bracket game and its loser is out; an alive team with no game had a bye. Games between eliminated playoff teams are placement games (two semifinal losers play for 3rd, two quarterfinal losers for 5th), and games between teams that missed the playoffs are consolation games. A tied playoff game sends the higher seed through.
 4. **What-if seeding** ranks all 12 teams five other ways and takes the same number of playoff teams: **all-play** (`expected_wins` from the luck CSV), **best lineup** (`best_lineup_wins`), **both best lineups** (`both_best_wins`), **average schedule** (`schedule_avg_wins`) and **points for**. Ties in any of them go to points for.
 5. **Verdict**: **Earned it** made the playoffs and was in under all five, **Lucky** made it but was out under three or more, **Robbed** missed but was in under three or more, **Fair** missed and was out under all five, and **Bubble** is everything in between.
 
-Without the luck CSV only the points-for ranking is filled in. Options: `--league-id`, `--matchups-csv`, `--luck-csv`, `--playoff-teams`, `--playoff-start-week` (default 15, same as `main.py`), `--bracket-out`, `--whatif-out`.
+Without the luck CSV only the points-for ranking is filled in. Options: `--league-id`, `--matchups-csv`, `--luck-csv`, `--playoff-teams` (default 6), `--tiebreak` (`h2h` or `points`), `--playoff-start-week` (default 15, same as `main.py`), `--bracket-out`, `--whatif-out`.
 
 ### Data check
 

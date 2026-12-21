@@ -39,6 +39,27 @@ class SeedTests(unittest.TestCase):
         self.assertEqual(seeds[-1]["team_name"], "T12")
         self.assertEqual(seeds[-1]["wins"], 0)
 
+    def test_tie_goes_to_head_to_head_then_points(self):
+        # A and B both 2-1; B beat A, so B is seeded first despite far fewer points.
+        m = [game(1, "A", 200, "C", 100), game(1, "B", 90, "D", 95),
+             game(2, "A", 100, "B", 101), game(2, "C", 110, "D", 70),
+             game(3, "A", 150, "D", 60), game(3, "B", 80, "C", 75)]
+        seeds = playoffs.standings(m)
+        self.assertEqual([(t["team_name"], t["wins"]) for t in seeds[:2]], [("B", 2), ("A", 2)])
+        self.assertEqual([t["team_name"] for t in playoffs.standings(m, tiebreak="points")][:2], ["A", "B"])
+        # C and D are both 1-2 and C beat D.
+        self.assertEqual([t["team_name"] for t in seeds[2:]], ["C", "D"])
+
+    def test_three_way_tie_uses_record_among_tied_teams(self):
+        # A, B, C all 2-2. Among themselves: A 2-0, B 1-1, C 0-2.
+        m = [game(1, "A", 90, "B", 80), game(1, "C", 100, "X", 90),
+             game(2, "A", 90, "C", 80), game(2, "B", 100, "X", 90),
+             game(3, "B", 90, "C", 80), game(3, "A", 50, "X", 90),
+             game(4, "A", 50, "Y", 90), game(4, "C", 200, "Y", 90),
+             game(5, "B", 50, "Y", 90)]
+        seeds = [t["team_name"] for t in playoffs.standings(m) if t["team_name"] in "ABC"]
+        self.assertEqual(seeds, ["A", "B", "C"])
+
     def test_first_round(self):
         self.assertEqual(playoffs.first_round(6), [(1, None), (2, None), (3, 6), (4, 5)])
         self.assertEqual(playoffs.first_round(4), [(1, 4), (2, 3)])
