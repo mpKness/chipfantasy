@@ -3,7 +3,7 @@
 import csv
 import os
 
-from .config import data_path
+from .config import data_path, load_settings, move_legacy_files
 
 # name -> (file, which refresh step writes it)
 DATASETS = {
@@ -43,21 +43,31 @@ def _value(col, raw):
     return int(n) if n.is_integer() and "." not in raw else n
 
 
-def read_rows(name):
-    path = data_path(DATASETS[name][0])
+def migrate(settings=None):
+    """Move CSVs left in app_data/ by versions before seasons into the current season's folder."""
+    return move_legacy_files([fname for fname, _step in DATASETS.values()], settings)
+
+
+def read_rows(name, season=None):
+    path = data_path(DATASETS[name][0], season)
     if not os.path.exists(path):
         return None
     with open(path, newline="", encoding="utf-8") as f:
         return [{k: _value(k, v) for k, v in row.items()} for row in csv.DictReader(f)]
 
 
-def summary():
+def summary(season=None):
+    season = season or load_settings()["season"]
     out = {}
     for name, (fname, step) in DATASETS.items():
-        path = data_path(fname)
+        path = data_path(fname, season)
         out[name] = {
             "step": step,
             "exists": os.path.exists(path),
             "updated": os.path.getmtime(path) if os.path.exists(path) else None,
         }
     return out
+
+
+def has_data(season):
+    return any(os.path.exists(data_path(fname, season)) for fname, _step in DATASETS.values())

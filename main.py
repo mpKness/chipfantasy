@@ -697,6 +697,9 @@ def main():
                      help=f"League ID from the league URL (default {LEAGUE_ID}, or YAHOO_LEAGUE_ID)")
     web.add_argument("--cookie-file", type=str, default=COOKIE_FILE,
                      help=f"File holding your browser's Yahoo Cookie header (default {COOKIE_FILE})")
+    web.add_argument("--year", type=int, default=None,
+                     help="Season to read, e.g. 2025 (default: the current one). A past season needs "
+                          "that season's --league-id; it also sets --nfl-season")
     web.add_argument("--game-key", type=str, default=None,
                      help="Season game number for team/player keys (read from the page if not given)")
     web.add_argument("--save-html", nargs="?", const="web_pages", default=None, metavar="DIR",
@@ -714,6 +717,8 @@ def main():
 
     if args.week is None and args.weeks is None and not args.season:
         ap.error("one of --week, --weeks, --season or --list-leagues is required")
+    if args.year and not args.nfl_season:
+        args.nfl_season = args.year
 
     if args.source == "web":
         from yahoo_web import WebLoginError, WebParseError, WebSource, YahooWeb
@@ -721,7 +726,7 @@ def main():
             source = WebSource(
                 YahooWeb(args.league_id, args.cookie_file,
                          save_html_dir=args.save_html or ("web_pages" if args.dump else None),
-                         delay=max(1.0, REQUEST_DELAY), retries=MAX_RETRIES),
+                         delay=max(1.0, REQUEST_DELAY), retries=MAX_RETRIES, year=args.year),
                 game_key=args.game_key,
             )
         except WebLoginError as e:

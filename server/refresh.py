@@ -1,7 +1,7 @@
 """Runs the existing command-line scripts in the background to pull league data.
 
 Each step is the same command you'd type by hand (main.py --season --source web,
-draft.py, transactions.py), writing its CSVs into app_data/. Every refresh ends
+draft.py, transactions.py), writing its CSVs into app_data/seasons/<year>/. Every refresh ends
 with insights.py, playoffs.py and validate.py, which only read those CSVs (no Yahoo). The output of the
 scripts is kept as a log the web page shows while it runs.
 """
@@ -12,7 +12,10 @@ import sys
 import threading
 import time
 
-from .config import DATA_DIR, ROOT, cookie_path, data_path, load_settings
+from . import datasets
+from .config import DEFAULTS, ROOT, cookie_path, load_settings, season_dir
+from .config import data_path as _data_path
+from .config import seasons as all_seasons
 
 STEPS = {
     "season": "Weekly matchups, players and injuries",
@@ -29,14 +32,28 @@ LOGIN_HINT = "cookie is missing or expired"
 MAX_LOG = 3000
 
 
-def step_command(step, settings):
+def step_command(step, settings, season=None):
+    """The command for one step of a season's refresh (default: the current season). Each
+    season has its own league ID and its own folder, app_data/seasons/<year>/."""
+    settings = {**DEFAULTS, **settings}
+    known = all_seasons(settings)
+    season = str(season or settings["season"])
+    if season not in known:
+        raise ValueError(f"Season {season} isn't set up. Add its league ID under Settings > Seasons.")
+    info = known[season]
+
+    def data_path(name):
+        return _data_path(name, season)
+
     py = [sys.executable, "-u"]
-    common = ["--league-id", str(settings["league_id"]), "--cookie-file", cookie_path(settings)]
+    lid = info["league_id"]
+    playoffs = ["--playoff-start-week", str(info["playoff_start_week"])]
+    common = ["--league-id", lid, "--cookie-file", cookie_path(settings), "--year", season]
     if step == "season":
         return py + ["main.py", "--season", "--source", "web", *common,
                      "--matchups-out", data_path("matchups.csv"),
                      "--players-out", data_path("players.csv"),
-                     "--injuries-out", data_path("injuries.csv")]
+                     "--injuries-out", data_path("injuries.csv"), *playoffs]
     if step == "draft":
         return py + ["draft.py", *common,
                      "--picks-out", data_path("draft_picks.csv"),
@@ -47,7 +64,7 @@ def step_command(step, settings):
                      "--moves-out", data_path("transactions.csv"),
                      "--teams-out", data_path("transaction_teams.csv")]
     if step == "insights":
-        return py + ["insights.py", "--league-id", str(settings["league_id"]),
+        return py + ["insights.py", "--league-id", lid, "--year", season,
                      "--matchups-csv", data_path("matchups.csv"),
                      "--players-csv", data_path("players.csv"),
                      "--luck-out", data_path("luck.csv"),
@@ -63,13 +80,13 @@ def step_command(step, settings):
                      "--injuries-csv", data_path("injuries.csv"),
                      "--recap-out", data_path("recap.csv")]
     if step == "playoffs":
-        return py + ["playoffs.py", "--league-id", str(settings["league_id"]),
+        return py + ["playoffs.py", "--league-id", lid, *playoffs,
                      "--matchups-csv", data_path("matchups.csv"),
                      "--luck-csv", data_path("luck.csv"),
                      "--bracket-out", data_path("bracket.csv"),
                      "--whatif-out", data_path("whatif.csv")]
     if step == "checks":
-        return py + ["validate.py", "--league-id", str(settings["league_id"]),
+        return py + ["validate.py", "--league-id", lid, *playoffs,
                      "--matchups-csv", data_path("matchups.csv"),
                      "--players-csv", data_path("players.csv"),
                      "--checks-out", data_path("data_checks.csv"), "--strict"]
@@ -85,6 +102,8 @@ class RefreshJob:
         self.started = None
         self.finished = None
         self.message = ""
+        self.season = None      # the season(s) being refreshed, e.g. "2026" or "2024, 2025"
+        self.seasons = []
         self._proc = None
         self._cancel = False
 
@@ -98,23 +117,36 @@ class RefreshJob:
                 "started": self.started,
                 "finished": self.finished,
                 "message": self.message,
+                "season": self.season,
             }
 
-    def start(self, steps):
+    def start(self, steps, season=None, seasons=None):
+        """Refresh the picked steps for one season or several, oldest first (default: the
+        current season). Each season gets its own steps, then insights and the data check."""
         steps = [s for s in STEP_ORDER if s in steps]
         if not steps:
             raise ValueError("Pick at least one thing to refresh.")
-        steps += AUTO_STEPS
+        settings = load_settings()
+        known = all_seasons(settings)
+        picked = [str(y) for y in (seasons or [season or settings["season"]])]
+        for year in picked:
+            if year not in known:
+                raise ValueError(f"Season {year} isn't set up. Add its league ID under Settings > Seasons.")
+        picked = sorted(set(picked))
+        multi = len(picked) > 1
         with self.lock:
             if self.state == "running":
                 raise RuntimeError("A refresh is already running.")
             self.state = "running"
-            self.steps = [{"id": s, "label": STEPS[s], "state": "waiting", "seconds": None}
-                          for s in steps]
+            self.steps = [{"id": s, "season": year, "state": "waiting", "seconds": None,
+                           "label": f"{year}: {STEPS[s]}" if multi else STEPS[s]}
+                          for year in picked for s in steps + AUTO_STEPS]
             self.log = []
             self.started = time.time()
             self.finished = None
             self.message = ""
+            self.season = picked[-1] if not multi else ", ".join(picked)
+            self.seasons = picked
             self._cancel = False
         threading.Thread(target=self._run, daemon=True).start()
 
@@ -147,23 +179,33 @@ class RefreshJob:
 
     def _run(self):
         settings = load_settings()
-        os.makedirs(DATA_DIR, exist_ok=True)
+        datasets.migrate(settings)
         env = dict(os.environ, PYTHONUNBUFFERED="1", PYTHONIOENCODING="utf-8")
         warnings = []
-        for i, step in enumerate(s["id"] for s in list(self.steps)):
+        failed_seasons = []     # a step failed: skip the rest of that season, go on to the next
+        multi = len(self.seasons) > 1
+        for i, (step, season) in enumerate((s["id"], s["season"]) for s in list(self.steps)):
             if self._cancel:
                 return self._finish("cancelled", "Refresh cancelled.")
+
+            def data_path(name):
+                return _data_path(name, season)
+
+            if season in failed_seasons:
+                continue  # left "waiting", which _finish shows as skipped
+            os.makedirs(season_dir(season), exist_ok=True)
+            label = f"{season}: {STEPS[step]}" if multi else STEPS[step]
             if step in AUTO_STEPS and not (os.path.exists(data_path("matchups.csv"))
                                            and os.path.exists(data_path("players.csv"))):
                 self._set_step(i, state="skipped")
                 continue
             self._set_step(i, state="running")
-            self._add(f"=== {STEPS[step]} ===")
+            self._add(f"=== {label} ===")
             t0 = time.time()
             login_failed = False
             try:
                 proc = subprocess.Popen(
-                    step_command(step, settings), cwd=ROOT, env=env,
+                    step_command(step, settings, season), cwd=ROOT, env=env,
                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                     text=True, encoding="utf-8", errors="replace", bufsize=1,
                 )
@@ -184,6 +226,7 @@ class RefreshJob:
                 self._set_step(i, state="cancelled", seconds=secs)
                 return self._finish("cancelled", "Refresh cancelled.")
             if login_failed:
+                # Every season uses the same cookie, so stop everything.
                 self._set_step(i, state="failed", seconds=secs)
                 return self._finish("login", "No Yahoo cookie is saved, or Yahoo didn't accept it. Paste a fresh one "
                                              "in Settings and refresh again.")
@@ -191,20 +234,26 @@ class RefreshJob:
                 # main.py exits 1 when some weeks failed but still writes the rest.
                 if step == "season" and os.path.exists(data_path("players.csv")):
                     self._set_step(i, state="warning", seconds=secs)
-                    warnings.append("Some weeks failed; see the log for which ones.")
+                    warnings.append(f"Some {season} weeks failed; see the log for which ones.")
                     continue
                 if step == "checks":
                     self._set_step(i, state="warning", seconds=secs)
-                    warnings.append("The data check found problems; see the Data check tab.")
+                    warnings.append(f"The data check found problems in {season}; see the Data check tab.")
                     continue
                 if step in AUTO_STEPS:
                     self._set_step(i, state="warning", seconds=secs)
-                    warnings.append(f"{STEPS[step]} didn't finish; see the log.")
+                    warnings.append(f"{label} didn't finish; see the log.")
                     continue
                 self._set_step(i, state="failed", seconds=secs)
-                return self._finish("failed", f"{STEPS[step]} failed. The log below has the error.")
+                if not multi:
+                    return self._finish("failed", f"{STEPS[step]} failed. The log below has the error.")
+                failed_seasons.append(season)
+                warnings.append(f"{label} failed, so the rest of {season} was skipped; the log has the error.")
+                continue
             self._set_step(i, state="done", seconds=secs)
-        if warnings:
+        if failed_seasons and len(failed_seasons) == len(self.seasons):
+            self._finish("failed", " ".join(warnings))
+        elif warnings:
             self._finish("warning", " ".join(warnings))
         else:
             self._finish("done", "All done.")

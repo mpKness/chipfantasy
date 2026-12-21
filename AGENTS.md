@@ -22,11 +22,11 @@ The Yahoo Fantasy API returns 403 until Yahoo approves the app, so all real data
 | `insights.py` | Luck (all-play, schedule swap), lineup efficiency (best possible lineup, worst calls, points by position), points by source, trades and the per-team season recap (Recaps tab), from the season, draft, transactions and injuries CSVs. No Yahoo calls; the refresh runs it last, automatically. |
 | `playoffs.py` | Playoff bracket (follows the playoff-week games from the seeds) and what-if seeding under all-play, best-lineup, schedule and points rankings, from the matchups and luck CSVs. No Yahoo calls; the refresh runs it after `insights.py`. |
 | `app.py` | Starts the web app (FastAPI on 127.0.0.1:8000), building `web/` first if needed. `--rebuild`, `--api-only`, `--publish`. |
-| `server/` | FastAPI backend. `refresh.py` runs the scripts above as subprocesses into `app_data/`; `datasets.py` maps dataset names to CSVs; `publish.py` builds and uploads the viewer; `config.py` paths and settings. |
+| `server/` | FastAPI backend. `refresh.py` runs the scripts above as subprocesses into `app_data/seasons/<year>/` (one folder per season, each with its own league ID from Settings); `datasets.py` maps dataset names to CSVs; `publish.py` builds and uploads the viewer; `config.py` paths and settings. |
 | `web/` | React + TypeScript + Vite. One file per tab in `web/src/tabs/`. `npm run build:viewer` builds the read-only published copy (`VIEWER` in `api.ts`), which reads `data/*.json` instead of the API. |
 | `tests/` | `unittest` tests; parsers run against saved HTML in `tests/fixtures/`. |
 
-Data flow: scripts → CSVs → `server/datasets.py` → `/api/data/<name>` → tab via `useDataset("<name>")`. Publish turns each dataset into `data/<name>.json` + the raw CSV.
+Data flow: scripts → CSVs → `server/datasets.py` → `/api/data/<name>?season=<year>` → tab via `useDataset("<name>")`, which follows the header's season picker. Publish turns each season's datasets into `data/<year>/<name>.json` + the raw CSV (the current season also in `data/`).
 
 ## Commands
 
