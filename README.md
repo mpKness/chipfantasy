@@ -225,6 +225,30 @@ It always writes `yahoo_season_199661_recap.csv` too, one row per team pulling e
 
 It goes by each player's primary position, so a player Yahoo lets you play at two positions only counts at the first one. Options: `--league-id`, `--matchups-csv`, `--players-csv`, `--draft-picks-csv` (default `yahoo_draft_<year>_picks.csv`), `--transactions-csv` (default `yahoo_transactions_<year>.csv`), `--year`, `--luck-out`, `--lineups-out`, `--schedules-out`, `--positions-out`, `--sources-out`, `--trades-out`, `--draft-grades-csv`, `--transaction-teams-csv`, `--injuries-csv`, `--recap-out`.
 
+### Playoffs and what-if seeding
+
+Builds the playoff bracket and re-ranks the regular season a few other ways to see who got robbed. It only reads the CSVs (no Yahoo), and the web app runs it after `insights.py` at the end of every refresh (the **Playoffs** and **What if** tabs).
+
+```
+python insights.py      # the what-if rankings need its luck CSV
+python playoffs.py
+```
+
+It writes:
+
+- `yahoo_season_199661_bracket.csv`: one row per playoff-week game, plus a row for each first-round bye. Columns: `week`, `round` (Quarterfinal, Semifinal, Championship, 3rd place, 5th place, Consolation, Bye), `bracket` (`playoffs`, `placement`, `consolation`), both teams with their `seed` and points (higher seed first), `winner`, `loser`, `margin` and `status`. Before the playoffs start it holds the first round as it stands today, with status `projected`.
+- `yahoo_season_199661_whatif.csv`: one row per team: `seed`, record and points, `made_playoffs`, `playoff_result` (Champion, Runner-up, 3rd to 6th from the placement games, Lost in quarterfinal/semifinal, Still alive, Missed playoffs), then for each ranking below its `<ranking>_value`, `<ranking>_seed` and `<ranking>_in` (1 if that seed makes the playoffs), then `scenarios_in`, `best_seed`, `worst_seed`, `verdict` and `note`.
+
+How it's worked out:
+
+1. **Seeds**: final regular-season games only, ranked by wins (ties count half), then points for, Yahoo's default tiebreaker. If your league breaks ties another way, a seed or two can differ from Yahoo's.
+2. **Playoff teams**: the top `--playoff-teams` seeds. By default (0) it's guessed from who played in the first playoff week: the size where the top seeds that should have byes sat out and every other playoff team played another playoff team. With no playoff games yet it's 6, Yahoo's default for 12 teams. Set `YAHOO_PLAYOFF_TEAMS` or pass `--playoff-teams` to fix it.
+3. **Bracket**: it follows the games Yahoo scheduled rather than assuming a format. Each playoff week, a game between two teams still alive is a bracket game and its loser is out; an alive team with no game had a bye. Games between eliminated playoff teams are placement games (two semifinal losers play for 3rd, two quarterfinal losers for 5th), and games between teams that missed the playoffs are consolation games. A tied playoff game sends the higher seed through.
+4. **What-if seeding** ranks all 12 teams five other ways and takes the same number of playoff teams: **all-play** (`expected_wins` from the luck CSV), **best lineup** (`best_lineup_wins`), **both best lineups** (`both_best_wins`), **average schedule** (`schedule_avg_wins`) and **points for**. Ties in any of them go to points for.
+5. **Verdict**: **Earned it** made the playoffs and was in under all five, **Lucky** made it but was out under three or more, **Robbed** missed but was in under three or more, **Fair** missed and was out under all five, and **Bubble** is everything in between.
+
+Without the luck CSV only the points-for ranking is filled in. Options: `--league-id`, `--matchups-csv`, `--luck-csv`, `--playoff-teams`, `--playoff-start-week` (default 15, same as `main.py`), `--bracket-out`, `--whatif-out`.
+
 ### Data check
 
 Looks for anything in the matchups and players CSVs that doesn't add up. It only reads the CSVs (no Yahoo), and the web app runs it after every refresh (the **Data check** tab).
@@ -245,7 +269,7 @@ Options: `--matchups-csv`, `--players-csv`, `--checks-out`, `--league-id`, `--pl
 
 ### Web app
 
-Everything above also runs as a website on your own computer, with a tab for each view: **Matchups** (weekly scores, standings, luck and schedule swap), **Recaps** (a card per team summing up its season, and its week-by-week results), **Players** (actual vs projected for every player, points left on the bench, worst start/sit calls and points by position), **Draft grades**, **Injuries**, **Transactions** and **Data check**, plus **Settings** for your Yahoo cookie.
+Everything above also runs as a website on your own computer, with a tab for each view: **Matchups** (weekly scores, standings, luck and schedule swap), **Recaps** (a card per team summing up its season, and its week-by-week results), **Playoffs** (the bracket, placement and consolation games, and where everyone finished), **What if** (playoff seeds under other rankings, and who got robbed), **Players** (actual vs projected for every player, points left on the bench, worst start/sit calls and points by position), **Draft grades**, **Injuries**, **Transactions** and **Data check**, plus **Settings** for your Yahoo cookie.
 
 One-time setup:
 
@@ -263,7 +287,7 @@ The first run builds the site (about a minute), then opens http://localhost:8000
 Using it:
 
 1. Open **Settings**, paste your Yahoo cookie (same steps as web mode above) and click **Save cookie**. It checks the cookie with Yahoo right away, and saves it to `yahoo_cookie.txt`, so the command-line scripts use it too.
-2. Click **Refresh league data**, pick what to pull and click **Start refresh**. It runs the same commands as above (`main.py --season --source web`, `draft.py`, `transactions.py`, then `insights.py` and `validate.py`) and shows their output as they go. The season pull takes a few minutes. You can close the panel and keep browsing; the tabs update when it finishes.
+2. Click **Refresh league data**, pick what to pull and click **Start refresh**. It runs the same commands as above (`main.py --season --source web`, `draft.py`, `transactions.py`, then `insights.py`, `playoffs.py` and `validate.py`) and shows their output as they go. The season pull takes a few minutes. You can close the panel and keep browsing; the tabs update when it finishes.
 3. If the cookie has expired, the refresh stops and the app tells you to paste a new one.
 
 The data is saved in `app_data/` (gitignored), so the app opens instantly next time and only goes to Yahoo when you click Refresh. Each table has a **Download CSV** link.

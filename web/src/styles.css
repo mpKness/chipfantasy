@@ -213,3 +213,27 @@ input.wide { width: min(420px, 100%); }
 .recap-facts { display: grid; grid-template-columns: max-content 1fr; gap: 3px 10px; margin: 0; font-size: 12px; }
 .recap-facts dt { color: var(--text-secondary); }
 .recap-facts dd { margin: 0; }
+
+/* playoff bracket */
+.bracket { display: flex; gap: 18px; overflow-x: auto; padding-bottom: 4px; }
+.bracket-col { display: flex; flex-direction: column; justify-content: space-around; gap: 12px; min-width: 230px; }
+.bracket-round { font-size: 13px; }
+.bracket-game { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.bracket-game.bye { border-style: dashed; }
+.bracket-side { display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; padding: 6px 10px; align-items: center; }
+.bracket-side + .bracket-side { border-top: 1px solid var(--border); }
+.bracket-side.won { font-weight: 600; background: var(--good-bg); color: var(--good-fg); }
+.bracket-side.lost { color: var(--text-secondary); }
+.bracket-seed { font-size: 12px; color: var(--text-secondary); text-align: right; font-variant-numeric: tabular-nums; }
+.bracket-side.won .bracket-seed { color: inherit; }
+.bracket-team { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bracket-score { font-variant-numeric: tabular-nums; }
+.bracket-note { padding: 4px 10px; border-top: 1px solid var(--border); }
+.bracket-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+
+/* what-if seeding */
+.whatif td.whatif-cell { text-align: center; min-width: 74px; }
+.whatif td.whatif-cell.in { background: var(--good-bg); color: var(--good-fg); }
+.whatif td.whatif-cell.in .muted { color: inherit; opacity: 0.8; }
+.whatif tr.cutline td { border-bottom: 2px solid var(--text-primary); }
+.whatif-callouts { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 0 12px; }

@@ -8,13 +8,17 @@ import Draft from "./tabs/Draft";
 import Injuries from "./tabs/Injuries";
 import Matchups from "./tabs/Matchups";
 import Players from "./tabs/Players";
+import Playoffs from "./tabs/Playoffs";
 import Recap from "./tabs/Recap";
 import Settings from "./tabs/Settings";
 import Transactions from "./tabs/Transactions";
+import WhatIf from "./tabs/WhatIf";
 
 const ALL_TABS = [
   { id: "matchups", label: "Matchups", step: "season" },
   { id: "recap", label: "Recaps", step: "insights" },
+  { id: "playoffs", label: "Playoffs", step: "playoffs" },
+  { id: "whatif", label: "What if", step: "playoffs" },
   { id: "players", label: "Players", step: "season" },
   { id: "draft", label: "Draft grades", step: "draft" },
   { id: "injuries", label: "Injuries", step: "season" },
@@ -136,6 +140,8 @@ export default function App() {
         )}
         {tab === "matchups" && <Matchups />}
         {tab === "recap" && <Recap />}
+        {tab === "playoffs" && <Playoffs />}
+        {tab === "whatif" && <WhatIf />}
         {tab === "players" && <Players />}
         {tab === "draft" && <Draft />}
         {tab === "injuries" && <Injuries />}
