@@ -127,7 +127,7 @@ Web-mode options:
 - `--league-id 199661` the number in the league URL (default 199661, or set `YAHOO_LEAGUE_ID`)
 - `--cookie-file path` if the cookie lives somewhere other than `yahoo_cookie.txt`
 - `--save-html` also saves each page it reads into `web_pages/` (send these if the parser breaks)
-- `--year 2024` reads a past season. Each season of a keeper league has its own league ID, so pass that season's `--league-id` too (find it under **League → History** on Yahoo; a past season's address is `football.fantasysports.yahoo.com/<year>/f1/<league ID>`). It also sets `--nfl-season`, for the injury reports. `draft.py` and `transactions.py` take the same `--year`.
+- `--year 2024` reads a past season. Each season of a keeper league has its own league ID, so pass that season's `--league-id` too (find it under **League → History** on Yahoo; a past season's address is `football.fantasysports.yahoo.com/<year>/f1/<league ID>`). It also sets `--nfl-season`, for the injury reports. `draft.py` and `transactions.py` take the same `--year`. Past seasons' matchup pages don't list each player's NFL team and position, so the team comes from the player's game link and the position from his lineup slot, or for bench and flex players from the NFL rosters used for injuries.
 - Set `YAHOO_SOURCE=web` to make web mode the default, so you can leave off `--source web`
 
 `--season` in web mode writes `yahoo_season_199661.csv`, using the league ID instead of the year. Team and player keys come out in the same format as the API (`470.l.199661.t.8`, `470.p.33389`). Once Yahoo approves the app, drop `--source web` to go back to the API.

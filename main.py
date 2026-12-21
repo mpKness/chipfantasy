@@ -810,6 +810,9 @@ def main():
                                if args.playoff_start_week else matchup_rows, f"yahoo_week_{week}.csv")
             write_players_csv(player_rows, f"yahoo_week_{week}_players.csv")
 
+    if all_matchups and not all_players:
+        print("WARNING: the matchup pages had no players in them. Yahoo's page may look different "
+              "(for example an older season); rerun one week with --save-html and send the files.")
     records.mark_playoffs(all_matchups, args.playoff_start_week)
     write_matchups_csv(all_matchups, matchups_out)
     print(f"Wrote {len(all_matchups)} rows to {matchups_out}")

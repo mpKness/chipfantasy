@@ -507,6 +507,10 @@ def main(argv=None):
 
     with open(players_csv, newline="", encoding="utf-8") as f:
         weeks, roster, names = load_rosters(csv.DictReader(f))
+    if not weeks:
+        raise SystemExit(f"Error: {players_csv} has no weekly rosters with points, so there's nothing to "
+                         "score the moves against. Pull the season's matchups first (python main.py "
+                         "--season --source web), and check that its players CSV has points in it.")
     levels = weekly_replacement_levels(roster)
     moves = score_transactions(txns, roster, weeks, levels, names, args.year)
     teams = summarize_teams(moves, names)

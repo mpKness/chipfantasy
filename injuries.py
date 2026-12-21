@@ -97,6 +97,30 @@ def _no_game_weeks(rows):
     return seen - played
 
 
+def fill_player_details(rows, nfl=None):
+    """Fill a blank primary_pos or nfl_team from the NFL rosters. Older seasons' matchup pages
+    don't print "GB - QB" under each player, so bench and flex players come out without a
+    position, and players on a bye without a team. Returns how many rows it filled."""
+    if nfl is None or not hasattr(nfl, "player_info"):
+        return 0
+    yahoo_style = {}  # "CHI" -> "Chi": match how the pages write the rest of the teams
+    for r in rows:
+        if r.get("nfl_team"):
+            yahoo_style.setdefault(r["nfl_team"].upper(), r["nfl_team"])
+    filled = 0
+    for r in rows:
+        if r.get("primary_pos") and r.get("nfl_team"):
+            continue
+        pos, team = nfl.player_info(r.get("player_key") or r.get("player_id"), _i(r["week"]))
+        changed = False
+        if not r.get("primary_pos") and pos:
+            r["primary_pos"], changed = pos, True
+        if not r.get("nfl_team") and team:
+            r["nfl_team"], changed = yahoo_style.get(team, team), True
+        filled += changed
+    return filled
+
+
 def mark_missed_games(rows, nfl=None):
     """Add to each player row, in place:
       missed_game     1 = out injured that week, else 0
@@ -104,7 +128,9 @@ def mark_missed_games(rows, nfl=None):
       was_injured     1 = on IR or the injury report that week (even if he
                       played), 0 = not, blank = no NFL data for him that week
       injury_status   e.g. "IR" or "Questionable (Hamstring)"
-    nfl is an nfl_status.NflStatus, or None to estimate."""
+    nfl is an nfl_status.NflStatus, or None to estimate. Also fills a blank
+    primary_pos / nfl_team from the NFL rosters (fill_player_details)."""
+    fill_player_details(rows, nfl)
     no_game = _no_game_weeks(rows)
     first_played = {}
     for r in rows:

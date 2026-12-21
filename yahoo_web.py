@@ -189,27 +189,92 @@ def parse_season_weeks(html: str):
     return weeks
 
 
-def _parse_player_cell(td):
-    a = td.select_one("a.name[data-ys-playerid]") if td is not None else None
+# Yahoo's short team names, keyed by the team part of a sports.yahoo.com game address
+# ("green-bay-packers-chicago-bears-20251220003"). Older seasons' matchup pages don't
+# print "GB - QB" under the player, so the team comes from that address instead.
+NFL_TEAMS = {
+    "arizona-cardinals": "Ari", "atlanta-falcons": "Atl", "baltimore-ravens": "Bal",
+    "buffalo-bills": "Buf", "carolina-panthers": "Car", "chicago-bears": "Chi",
+    "cincinnati-bengals": "Cin", "cleveland-browns": "Cle", "dallas-cowboys": "Dal",
+    "denver-broncos": "Den", "detroit-lions": "Det", "green-bay-packers": "GB",
+    "houston-texans": "Hou", "indianapolis-colts": "Ind", "jacksonville-jaguars": "Jax",
+    "kansas-city-chiefs": "KC", "las-vegas-raiders": "LV", "los-angeles-chargers": "LAC",
+    "los-angeles-rams": "LAR", "miami-dolphins": "Mia", "minnesota-vikings": "Min",
+    "new-england-patriots": "NE", "new-orleans-saints": "NO", "new-york-giants": "NYG",
+    "new-york-jets": "NYJ", "philadelphia-eagles": "Phi", "pittsburgh-steelers": "Pit",
+    "san-francisco-49ers": "SF", "seattle-seahawks": "Sea", "tampa-bay-buccaneers": "TB",
+    "tennessee-titans": "Ten", "washington-commanders": "Was",
+    # Older names, for seasons before the renames.
+    "oakland-raiders": "LV", "san-diego-chargers": "LAC", "st-louis-rams": "LAR",
+    "washington-redskins": "Was", "washington-football-team": "Was",
+}
+GAME_URL_RE = re.compile(r"/nfl/([a-z0-9-]+?)-\d{8,}/?")
+PLAYER_URL_RE = re.compile(r"/nfl/players/(\d+)")
+PPS_RE = re.compile(r"#pps-(\d+)")
+POSITIONS = {"QB", "RB", "WR", "TE", "K", "DEF"}
+
+
+def team_from_game(td):
+    """The player's NFL team from his game link: "@ Chi" means he's the away team (listed
+    first in the address), "vs" the home team. Blank for a bye or an unknown address."""
+    link = td.select_one(".ysf-game-status a[href*='/nfl/']")
+    m = GAME_URL_RE.search(link.get("href", "")) if link is not None else None
+    if not m:
+        return ""
+    slug = m.group(1)
+    away = next((k for k in NFL_TEAMS if slug.startswith(k + "-")), None)
+    home = next((k for k in NFL_TEAMS if slug.endswith("-" + k)), None)
+    if not away or not home:
+        return ""
+    return NFL_TEAMS[away] if "@" in _text(link) else NFL_TEAMS[home]
+
+
+def _parse_player_cell(td, pts_td=None, slot=""):
+    if td is None:
+        return None
+    a = td.select_one("a.name[data-ys-playerid]") or td.select_one("a.name")
     if a is None:
         return None
+    # The id sits on the name link on this season's pages. Older seasons' pages leave it off
+    # the name: there it's on the video link, the points link (#pps-<id>) or the address.
+    player_id = a.get("data-ys-playerid")
+    if not player_id:
+        note = td.select_one("[data-ys-playerid]")
+        pps = pts_td.select_one("a[href^='#pps-']") if pts_td is not None else None
+        m = PLAYER_URL_RE.search(a.get("href", ""))
+        if note is not None:
+            player_id = note["data-ys-playerid"]
+        elif pps is not None:
+            player_id = PPS_RE.search(pps["href"]).group(1)
+        elif m:
+            player_id = m.group(1)
+        else:
+            return None
     name = a.get("title") or _text(a)
     team_pos = ""
     holder = a.find_parent(class_="ysf-player-name") or td
     span = holder.select_one("span.D-b span.Fz-xxs") or holder.select_one("span.Fz-xxs")
     if span is not None:
         team_pos = _text(span)
-    nfl_team, _, pos = team_pos.partition(" - ")
+    # "Bal - QB" on this season's pages; just "- DEF" (no team) on older seasons' pages.
+    nfl_team, dash, pos = team_pos.partition("-")
+    nfl_team, pos = (nfl_team.strip(), pos.strip()) if dash else (team_pos.strip(), "")
+    if not nfl_team:
+        nfl_team = team_from_game(td)
+    if not pos and "/nfl/teams/" in a.get("href", ""):
+        pos = "DEF"
+    if not pos and slot.upper() in POSITIONS:
+        pos = slot.upper()  # bench and flex players get theirs from NFL rosters later
     # Injury tag (IR, O, Q, D, NA...). Yahoo shows the player's status as of
     # today on every week's page, not the status he had that week.
     status_el = td.select_one(".ysf-player-status")
     # "Bye", "Final W 24-19 @ Mia", or kickoff time; blank on older layouts.
     game_el = td.select_one(".ysf-game-status")
     return {
-        "player_id": a["data-ys-playerid"],
+        "player_id": player_id,
         "player_name": name,
-        "nfl_team": nfl_team.strip(),
-        "primary_pos": pos.strip(),
+        "nfl_team": nfl_team,
+        "primary_pos": pos,
         "status_now": _text(status_el),
         "game_status": _text(game_el),
     }
@@ -275,7 +340,7 @@ def _parse_roster_tables(soup):
                 continue
             for side, p_td, proj_td, pts_td in ((0, tds[i - 4], tds[i - 3], tds[i - 2]),
                                                 (1, tds[i + 4], tds[i + 3], tds[i + 2])):
-                player = _parse_player_cell(p_td)
+                player = _parse_player_cell(p_td, pts_td, slot)
                 if player is None:  # empty slot on this side
                     continue
                 rows.append((side, order[side], slot, player,
