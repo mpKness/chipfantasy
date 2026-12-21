@@ -2,7 +2,7 @@
 
 Each step is the same command you'd type by hand (main.py --season --source web,
 draft.py, transactions.py), writing its CSVs into app_data/seasons/<year>/. Every refresh ends
-with insights.py and validate.py, which only read those CSVs (no Yahoo). The output of the
+with insights.py, playoffs.py and validate.py, which only read those CSVs (no Yahoo). The output of the
 scripts is kept as a log the web page shows while it runs.
 """
 
@@ -22,11 +22,12 @@ STEPS = {
     "draft": "Draft grades",
     "transactions": "Pickups, drops and trades",
     "insights": "Luck, lineups, trades and season recaps (from the files above, no Yahoo)",
+    "playoffs": "Playoff bracket and what-if seeding (from the files above, no Yahoo)",
     "checks": "Data check (reads the files above, no Yahoo)",
 }
 STEP_ORDER = ["season", "draft", "transactions"]
 # Runs after any refresh; not offered as its own checkbox.
-AUTO_STEPS = ["insights", "checks"]
+AUTO_STEPS = ["insights", "playoffs", "checks"]
 LOGIN_HINT = "cookie is missing or expired"
 MAX_LOG = 3000
 
@@ -78,6 +79,12 @@ def step_command(step, settings, season=None):
                      "--transaction-teams-csv", data_path("transaction_teams.csv"),
                      "--injuries-csv", data_path("injuries.csv"),
                      "--recap-out", data_path("recap.csv")]
+    if step == "playoffs":
+        return py + ["playoffs.py", "--league-id", lid, *playoffs,
+                     "--matchups-csv", data_path("matchups.csv"),
+                     "--luck-csv", data_path("luck.csv"),
+                     "--bracket-out", data_path("bracket.csv"),
+                     "--whatif-out", data_path("whatif.csv")]
     if step == "checks":
         return py + ["validate.py", "--league-id", lid, *playoffs,
                      "--matchups-csv", data_path("matchups.csv"),

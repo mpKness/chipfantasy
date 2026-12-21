@@ -62,6 +62,11 @@ def winner(t1: dict, t2: dict, status: str = FINAL) -> str:
 PLAYOFF_START_WEEK = int(os.getenv("YAHOO_PLAYOFF_START_WEEK", "15") or 0)
 
 
+# Teams in the playoff bracket: 6 in Bottle Drop. 0 means guess from who played the
+# first playoff week (playoffs.py), falling back to 6.
+PLAYOFF_TEAMS = int(os.getenv("YAHOO_PLAYOFF_TEAMS", "6") or 0)
+
+
 def mark_playoffs(matchup_rows, start_week=None):
     """Set is_playoffs on every row: 1 from start_week on, 0 before it.
 

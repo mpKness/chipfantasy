@@ -43,6 +43,16 @@ class StepCommandTests(unittest.TestCase):
         self.assertTrue(cmd[cmd.index("--lineups-out") + 1].endswith("lineups.csv"))
         self.assertNotIn("insights", refresh.STEP_ORDER)  # automatic, not a checkbox
 
+    def test_playoffs_reads_csvs_without_cookie(self):
+        cmd = refresh.step_command("playoffs", self.settings)
+        self.assertIn("playoffs.py", cmd)
+        self.assertNotIn("--cookie-file", cmd)
+        self.assertTrue(cmd[cmd.index("--luck-csv") + 1].endswith("luck.csv"))
+        self.assertTrue(cmd[cmd.index("--whatif-out") + 1].endswith("whatif.csv"))
+        # After insights (needs its luck CSV), not a checkbox.
+        self.assertLess(refresh.AUTO_STEPS.index("insights"), refresh.AUTO_STEPS.index("playoffs"))
+        self.assertNotIn("playoffs", refresh.STEP_ORDER)
+
     def test_start_needs_a_step(self):
         with self.assertRaises(ValueError):
             refresh.RefreshJob().start(["nope"])

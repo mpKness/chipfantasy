@@ -21,6 +21,8 @@ DATASETS = {
     "sources": ("sources.csv", "insights"),
     "trades": ("trades.csv", "insights"),
     "recap": ("recap.csv", "insights"),
+    "bracket": ("bracket.csv", "playoffs"),
+    "whatif": ("whatif.csv", "playoffs"),
     "data_checks": ("data_checks.csv", "checks"),
 }
 
