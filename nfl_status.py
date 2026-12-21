@@ -30,6 +30,7 @@ MAX_AGE = 12 * 3600
 
 # nflverse team codes that differ from Yahoo's.
 TEAM_FIX = {"LA": "LAR", "JAC": "JAX", "WSH": "WAS", "LVR": "LV"}
+POSITION_FIX = {"FB": "RB", "HB": "RB", "PK": "K"}
 SUFFIX_RE = re.compile(r"\b(jr|sr|ii|iii|iv|v)\b")
 
 
@@ -76,6 +77,8 @@ class NflStatus:
         self.report = {}                 # (gsis, week) -> (report_status, injury)
         self.by_yahoo = {}               # yahoo_id -> gsis
         self.by_name = defaultdict(set)  # (name, pos) -> {(gsis, team)}
+        self.yahoo_pos = {}              # yahoo_id -> position (QB, RB, WR, TE, K)
+        self.yahoo_team = {}             # (yahoo_id, week) -> team, e.g. "GB"
         for r in roster_rows:
             if r.get("game_type", "REG") not in ("REG", ""):
                 continue
@@ -90,7 +93,13 @@ class NflStatus:
             if old is None or _rank(new[0]) > _rank(old[0]):
                 self.status[(gsis, week)] = new
             if r.get("yahoo_id"):
-                self.by_yahoo[str(r["yahoo_id"]).split(".")[0]] = gsis
+                yid = str(r["yahoo_id"]).split(".")[0]
+                self.by_yahoo[yid] = gsis
+                pos = POSITION_FIX.get(r.get("position") or "", r.get("position") or "")
+                if pos:
+                    self.yahoo_pos[yid] = pos
+                if r.get("team"):
+                    self.yahoo_team[(yid, week)] = _norm_team(r["team"])
             self.by_name[(_norm_name(r.get("full_name")), r.get("position") or "")].add(
                 (gsis, _norm_team(r.get("team"))))
         for r in injury_rows:
@@ -118,6 +127,12 @@ class NflStatus:
             return next(iter(ids))
         on_team = {g for g, t in matches if t == _norm_team(team)}
         return next(iter(on_team)) if len(on_team) == 1 else None
+
+    def player_info(self, yahoo_id, week):
+        """(position, team that week) from the NFL rosters, "" where unknown. The team comes
+        in nflverse's capitals ("CHI"); compare with _norm_team."""
+        yid = str(yahoo_id or "").rsplit(".", 1)[-1]
+        return self.yahoo_pos.get(yid, ""), self.yahoo_team.get((yid, week), "")
 
     def absence(self, yahoo_id, name, pos, team, week):
         """(is_injury, reason) for a player who didn't play, or (None, "") if unknown."""

@@ -94,5 +94,43 @@ class MatchupTests(unittest.TestCase):
         self.assertEqual((m["team1_projected"], m["team2_projected"]), (93.24, 111.15))
 
 
+
+class PastSeasonMatchupTests(unittest.TestCase):
+    """A past season's matchup page (/2025/f1/<league>/matchup): the player name link has
+    no data-ys-playerid, and there's no "GB - QB" line under the name."""
+
+    def setUp(self):
+        self.m, self.rows = yw.parse_matchup_page(
+            fixture("matchup_2025_week_16_5_vs_4.html"), "418123", 16, "461", 1)
+        self.by_name = {r["player_name"]: r for r in self.rows}
+
+    def test_matchup(self):
+        self.assertEqual((self.m["team1"], self.m["team1_points"], self.m["team2"], self.m["team2_points"]),
+                         ("Team Five", 103.78, "Team Four", 128.8))
+        self.assertEqual(self.m["winner"], "Team Four")
+
+    def test_every_player_is_read(self):
+        self.assertEqual(len(self.rows), 10)
+        self.assertEqual(sum(r["was_starter"] for r in self.rows), 6)
+
+    def test_ids_without_data_attribute(self):
+        self.assertEqual(self.by_name["Jordan Love"]["player_key"], "461.p.32696")  # video link
+        self.assertEqual(self.by_name["Drake Maye"]["player_key"], "461.p.40881")   # points link
+        self.assertEqual(self.by_name["Titans"]["player_key"], "461.p.100010")      # defense
+
+    def test_team_from_game_link_and_position_from_slot(self):
+        love, maye = self.by_name["Jordan Love"], self.by_name["Drake Maye"]
+        self.assertEqual((love["nfl_team"], love["primary_pos"]), ("GB", "QB"))     # "@ Chi": away team
+        self.assertEqual(maye["nfl_team"], "NE")
+        self.assertEqual(self.by_name["Dalton Schultz"]["nfl_team"], "Hou")        # "vs LV": home team
+        titans = self.by_name["Titans"]
+        self.assertEqual((titans["nfl_team"], titans["primary_pos"]), ("Ten", "DEF"))
+        steelers = self.by_name["Steelers"]  # on the bench, still a defense
+        self.assertEqual((steelers["roster_slot"], steelers["primary_pos"]), ("BN", "DEF"))
+        # A bench player's position isn't on the page; injuries.fill_player_details adds it.
+        self.assertEqual(self.by_name["Rico Dowdle"]["primary_pos"], "")
+        self.assertEqual(self.by_name["Rico Dowdle"]["points"], 6.3)
+
+
 if __name__ == "__main__":
     unittest.main()

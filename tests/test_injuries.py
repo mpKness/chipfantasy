@@ -138,6 +138,19 @@ class NflStatusTests(unittest.TestCase):
         from nfl_status import NflStatus
         self.nfl = NflStatus(roster_rows, injury_rows)
 
+    def test_fill_blank_position_and_team(self):
+        # Older seasons' matchup pages leave bench players without a position, and a player on
+        # a bye without a team: both come from the NFL rosters, in the pages' own team style.
+        rows = [{"week": 3, "player_key": "461.p.31856", "primary_pos": "", "nfl_team": ""},
+                {"week": 3, "player_key": "461.p.41930", "primary_pos": "QB", "nfl_team": "Cle"},
+                {"week": 3, "player_key": "461.p.99999", "primary_pos": "", "nfl_team": "Chi"},
+                {"week": 3, "player_key": "461.p.31002", "primary_pos": "", "nfl_team": "Bal"}]
+        self.assertEqual(injuries.fill_player_details(rows, self.nfl), 2)
+        self.assertEqual((rows[0]["primary_pos"], rows[0]["nfl_team"]), ("RB", "GB"))
+        self.assertEqual(rows[2]["primary_pos"], "")  # not in the NFL data: left blank
+        self.assertEqual((rows[3]["primary_pos"], rows[3]["nfl_team"]), ("QB", "Bal"))
+        self.assertEqual(injuries.fill_player_details(rows, None), 0)
+
     def test_reasons(self):
         a = self.nfl.absence
         self.assertEqual(a("470.p.31002", "Lamar Jackson", "QB", "Bal", 3), (True, "reserve list: IR"))
