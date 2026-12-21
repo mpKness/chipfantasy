@@ -127,6 +127,7 @@ Web-mode options:
 - `--league-id 199661` the number in the league URL (default 199661, or set `YAHOO_LEAGUE_ID`)
 - `--cookie-file path` if the cookie lives somewhere other than `yahoo_cookie.txt`
 - `--save-html` also saves each page it reads into `web_pages/` (send these if the parser breaks)
+- `--year 2024` reads a past season. Each season of a keeper league has its own league ID, so pass that season's `--league-id` too (find it under **League → History** on Yahoo; a past season's address is `football.fantasysports.yahoo.com/<year>/f1/<league ID>`). It also sets `--nfl-season`, for the injury reports. `draft.py` and `transactions.py` take the same `--year`.
 - Set `YAHOO_SOURCE=web` to make web mode the default, so you can leave off `--source web`
 
 `--season` in web mode writes `yahoo_season_199661.csv`, using the league ID instead of the year. Team and player keys come out in the same format as the API (`470.l.199661.t.8`, `470.p.33389`). Once Yahoo approves the app, drop `--source web` to go back to the API.
@@ -266,7 +267,11 @@ Using it:
 2. Click **Refresh league data**, pick what to pull and click **Start refresh**. It runs the same commands as above (`main.py --season --source web`, `draft.py`, `transactions.py`, then `insights.py` and `validate.py`) and shows their output as they go. The season pull takes a few minutes. You can close the panel and keep browsing; the tabs update when it finishes.
 3. If the cookie has expired, the refresh stops and the app tells you to paste a new one.
 
-The data is saved in `app_data/` (gitignored), so the app opens instantly next time and only goes to Yahoo when you click Refresh. Each table has a **Download CSV** link.
+The data is saved in `app_data/seasons/<year>/` (gitignored), so the app opens instantly next time and only goes to Yahoo when you click Refresh. Each table has a **Download CSV** link. (Files left straight in `app_data/` by older versions move into the current season's folder the first time the app starts.)
+
+#### Seasons
+
+The **Season** picker at the top switches every tab to another season; the current season is the default, and a link with `?season=2024` opens straight on that season. To pull an old season, click **Refresh league data** and paste the league's Yahoo address for that year under **Seasons** (for example `https://football.fantasysports.yahoo.com/2025/f1/418123`, which any page of that season's league shows; each season of the league has its own league ID), or type the year and league ID, and click **Add**. Tick every season you want and click **Refresh**: they run one after another, oldest first, each with its own league ID and `--year`, and a failure in one season skips the rest of that season but carries on with the next. **Settings → Seasons** lists the same seasons, where you can also change the week a season's playoffs started (15 lately; before 2021 the NFL season was a week shorter). When the league renews for a new year, change the current season's year and league ID in Settings; the old season stays in the picker with its data. Removing a past season only takes it out of the picker; its files stay in `app_data/seasons/<year>/`.
 
 After pulling new code, run `python app.py --rebuild` once so the site picks up the changes. Other options: `--port 8001`, `--no-browser`.
 
@@ -274,7 +279,7 @@ To work on the site itself: run `python app.py --api-only` in one terminal and `
 
 ### Publish to the web (Cloudflare Pages)
 
-The app can put a read-only copy of these tabs online for the league, for free, on Cloudflare Pages, e.g. at `fantasy.michaelkness.com`. Pulling data still happens on your computer: click **Refresh league data**, then **Publish to web**. Publish uploads the built site plus the latest CSVs (as JSON for the pages and the raw CSVs for downloading). The published site has no Refresh button or Settings tab, and every table keeps its **Download CSV** link, with links to the raw files at the bottom of each page. Your Yahoo cookie, `app_data/settings.json` and the Cloudflare token are never uploaded.
+The app can put a read-only copy of these tabs online for the league, for free, on Cloudflare Pages, e.g. at `fantasy.michaelkness.com`. Pulling data still happens on your computer: click **Refresh league data**, then **Publish to web**. Publish uploads the built site plus the latest CSVs (as JSON for the pages and the raw CSVs for downloading). The published site has no Refresh button or Settings tab, and every table keeps its **Download CSV** link, with links to the raw files at the bottom of each page. Every season with data goes up (in `data/<year>/`, with the current season also in `data/` itself), so the published site has the same season picker. Your Yahoo cookie, `app_data/settings.json` and the Cloudflare token are never uploaded.
 
 One-time setup (the same steps are on the Settings tab):
 

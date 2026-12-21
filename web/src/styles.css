@@ -96,6 +96,9 @@ input, select, textarea {
   border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px;
 }
 input.short { width: 140px; }
+input.tiny { width: 64px; }
+.add-season { margin: 8px 0 14px; }
+.add-season .row input:first-child { flex: 1; min-width: 220px; }
 textarea.cookie { width: 100%; font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
 
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 18px; }
@@ -110,6 +113,7 @@ textarea.cookie { width: 100%; font-family: ui-monospace, Consolas, monospace; f
 .banner { padding: 10px 14px; border-radius: 8px; margin: 10px 0; }
 .banner.warn { background: var(--warn-bg); color: var(--warn-fg); }
 .banner.ok { background: var(--good-bg); color: var(--good-fg); }
+.banner.info { background: var(--neutral-bg); }
 .banner .link { color: inherit; }
 
 .badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 500; }
@@ -174,7 +178,11 @@ tr.selected { background: var(--neutral-bg) !important; }
   background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px; white-space: pre-wrap;
 }
 
-.header-actions { display: flex; gap: 10px; align-items: center; }
+.header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.season-picker { display: inline-flex; align-items: center; gap: 6px; }
+.season-picker select { font-weight: 600; }
+table.compact { width: auto; margin: 6px 0 10px; }
+table.compact td, table.compact th { padding: 4px 14px 4px 0; }
 footer { margin-top: 24px; text-align: center; line-height: 1.8; }
 input.wide { width: min(420px, 100%); }
 .form-grid { display: grid; grid-template-columns: max-content 1fr; gap: 8px 12px; align-items: center; margin-top: 10px; }

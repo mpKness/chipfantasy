@@ -1,26 +1,35 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, createElement, ReactNode, useContext, useEffect, useState } from "react";
 import { api, Row } from "./api";
 
 // Bumped after each refresh so every tab re-reads its data.
 export const DataVersion = createContext(0);
+// The season picked in the header. null until the app knows which seasons there are, so tabs
+// wait instead of loading one season and then another; "" in a copy published before seasons.
+export const Season = createContext<string | null>(null);
+
+export function DataScope({ version, season, children }: { version: number; season: string | null; children: ReactNode }) {
+  return createElement(DataVersion.Provider, { value: version }, createElement(Season.Provider, { value: season }, children));
+}
 
 export function useDataset(name: string) {
   const version = useContext(DataVersion);
+  const season = useContext(Season);
   const [rows, setRows] = useState<Row[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   useEffect(() => {
+    if (season === null) return;
     let live = true;
     setLoading(true);
     api
-      .data(name)
+      .data(name, season || undefined)
       .then((r) => live && (setRows(r), setError(null)))
       .catch((e: Error) => live && (setRows(null), setError(e.message)))
       .finally(() => live && setLoading(false));
     return () => {
       live = false;
     };
-  }, [name, version]);
+  }, [name, version, season]);
   return { rows, error, loading };
 }
 

@@ -494,7 +494,7 @@ def main(argv=None):
 
     players_csv = args.players_csv or f"yahoo_season_{args.league_id}_players.csv"
     try:
-        yw = YahooWeb(args.league_id, args.cookie_file, save_html_dir=args.save_html,
+        yw = YahooWeb(args.league_id, args.cookie_file, save_html_dir=args.save_html, year=args.year,
                       delay=max(1.0, args.delay))
         if not os.path.exists(players_csv):
             print(f"No {players_csv} yet, reading the season's matchups first...")
