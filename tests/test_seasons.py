@@ -90,6 +90,30 @@ class SeasonDataTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             refresh.RefreshJob().start(["season"], "2019")
 
+    def test_refresh_several_seasons(self):
+        import sys
+
+        def fake(step, settings, season):
+            # 2024's season pull fails; everything else succeeds and writes nothing.
+            code = 1 if (step, season) == ("season", "2024") else 0
+            return [sys.executable, "-c", f"print('{step} {season}'); raise SystemExit({code})"]
+
+        job = refresh.RefreshJob()
+        with mock.patch.object(refresh, "step_command", fake):
+            job.start(["season", "draft"], seasons=["2026", "2024"])
+            for _ in range(200):
+                if job.snapshot()["state"] != "running":
+                    break
+                import time
+                time.sleep(0.05)
+        snap = job.snapshot()
+        self.assertEqual(snap["season"], "2024, 2026")
+        self.assertEqual(snap["state"], "warning")
+        states = [(s["season"], s["id"], s["state"]) for s in snap["steps"]]
+        self.assertEqual(states[:2], [("2024", "season", "failed"), ("2024", "draft", "skipped")])
+        self.assertIn(("2026", "draft", "done"), states)
+        self.assertTrue(snap["steps"][0]["label"].startswith("2024: "))
+
     def test_api_reads_picked_season(self):
         self.write(os.path.join("seasons", "2024", "draft_grades.csv"), "rank,team\n1,Old Champs\n")
         self.assertEqual(api.data("draft_grades", "2024"), [{"rank": 1, "team": "Old Champs"}])

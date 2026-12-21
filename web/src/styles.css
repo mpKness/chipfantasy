@@ -97,6 +97,8 @@ input, select, textarea {
 }
 input.short { width: 140px; }
 input.tiny { width: 64px; }
+.add-season { margin: 8px 0 14px; }
+.add-season .row input:first-child { flex: 1; min-width: 220px; }
 textarea.cookie { width: 100%; font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
 
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 18px; }

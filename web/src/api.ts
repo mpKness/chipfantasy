@@ -8,7 +8,7 @@ export type RefreshState = "idle" | "running" | "done" | "warning" | "failed" | 
 
 export interface RefreshSnapshot {
   state: RefreshState;
-  steps: { id: string; label: string; state: StepState; seconds: number | null }[];
+  steps: { id: string; label: string; state: StepState; seconds: number | null; season?: string }[];
   log: string[];
   log_total: number;
   started: number | null;
@@ -103,6 +103,15 @@ const viewerApi = {
   },
 };
 
+/** Year and league ID from a Yahoo league address, like
+ * football.fantasysports.yahoo.com/2025/f1/418123/4 (a past season) or …/f1/199661 (the current one). */
+export function parseLeagueLink(text: string): { year?: string; league_id?: string } {
+  const t = text.trim();
+  if (/^\d+$/.test(t)) return { league_id: t };
+  const m = t.match(/(?:\/(\d{4}))?\/f1\/(\d+)/);
+  return m ? { year: m[1], league_id: m[2] } : {};
+}
+
 const q = (season?: string) => (season ? `?season=${encodeURIComponent(season)}` : "");
 
 async function request<T>(method: string, url: string, body?: unknown): Promise<T> {
@@ -129,8 +138,8 @@ export const api = {
   data: VIEWER
     ? viewerApi.data
     : (name: string, season?: string) => request<Row[]>("GET", `/api/data/${name}${q(season)}`),
-  startRefresh: (steps: string[], season?: string) =>
-    request<RefreshSnapshot>("POST", "/api/refresh", { steps, season: season ?? "" }),
+  startRefresh: (steps: string[], seasons: string[]) =>
+    request<RefreshSnapshot>("POST", "/api/refresh", { steps, seasons }),
   refresh: (since: number) => request<RefreshSnapshot>("GET", `/api/refresh?since=${since}`),
   cancelRefresh: () => request<RefreshSnapshot>("POST", "/api/refresh/cancel"),
   setCookie: (cookie: string) => request<Status>("POST", "/api/cookie", { cookie }),

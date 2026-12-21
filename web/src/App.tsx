@@ -235,6 +235,8 @@ export default function App() {
         <RefreshPanel
           status={status}
           season={shown}
+          onSeasonsChanged={loadStatus}
+          onPickSeason={setSeason}
           onClose={() => {
             setPanel(false);
             loadStatus();

@@ -95,6 +95,7 @@ def data(name: str, season: str = None):
 class RefreshRequest(BaseModel):
     steps: list[str] = STEP_ORDER
     season: str = ""   # blank means the current season
+    seasons: list[str] = []   # several seasons in one go, oldest first; overrides season
 
 
 @app.post("/api/refresh")
@@ -102,7 +103,7 @@ def start_refresh(req: RefreshRequest):
     if publisher.JOB.snapshot()["state"] == "running":
         raise HTTPException(409, "Wait for the publish to finish, then refresh.")
     try:
-        JOB.start(req.steps, req.season or None)
+        JOB.start(req.steps, req.season or None, req.seasons or None)
     except ValueError as e:
         raise HTTPException(400, str(e))
     except RuntimeError as e:
