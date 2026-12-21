@@ -19,8 +19,8 @@ import threading
 import time
 
 from . import datasets
-from .config import (DATA_DIR, PUBLISH_DIR, ROOT, VIEWER_DIST, data_path, load_settings,
-                     save_settings)
+from .config import (DATA_DIR, DEFAULTS, PUBLISH_DIR, ROOT, VIEWER_DIST, data_path, load_settings,
+                     save_settings, seasons)
 
 WEB = os.path.join(ROOT, "web")
 STEPS = {
@@ -135,39 +135,64 @@ def missing_settings(settings):
 
 def stage(dest=PUBLISH_DIR, viewer_dist=VIEWER_DIST, settings=None):
     """Build the folder that gets uploaded: the viewer site plus data/ (JSON for the
-    pages, CSV for downloads, status.json). Returns the dataset names included."""
-    settings = settings or load_settings()
+    pages, CSV for downloads, status.json). Each season with data gets data/<year>/; the
+    current season is also copied to data/ itself, where links from before seasons point.
+    Returns the current season's dataset names included."""
+    settings = {**DEFAULTS, **settings} if settings else load_settings()
     if not os.path.exists(os.path.join(viewer_dist, "index.html")):
         raise PublishError("The viewer site hasn't been built.")
+    datasets.migrate(settings)
     if os.path.exists(dest):
         shutil.rmtree(dest)
     shutil.copytree(viewer_dist, dest)
     data_dir = os.path.join(dest, "data")
     os.makedirs(data_dir, exist_ok=True)
+    current = str(settings["season"])
 
-    included = []
-    summary = datasets.summary()
-    for name, (fname, _step) in datasets.DATASETS.items():
-        rows = datasets.read_rows(name)
-        if rows is None:
+    def write_season(year, out_dir):
+        os.makedirs(out_dir, exist_ok=True)
+        included = []
+        for name, (fname, _step) in datasets.DATASETS.items():
+            rows = datasets.read_rows(name, year)
+            if rows is None:
+                continue
+            with open(os.path.join(out_dir, f"{name}.json"), "w", encoding="utf-8") as f:
+                json.dump(rows, f, separators=(",", ":"))
+            shutil.copyfile(data_path(fname, year), os.path.join(out_dir, fname))
+            included.append(name)
+        return included
+
+    published = []
+    for year, info in seasons(settings).items():
+        if not datasets.has_data(year):
             continue
-        with open(os.path.join(data_dir, f"{name}.json"), "w", encoding="utf-8") as f:
-            json.dump(rows, f, separators=(",", ":"))
-        shutil.copyfile(data_path(fname), os.path.join(data_dir, fname))
-        included.append(name)
-    if not included:
+        names = write_season(year, os.path.join(data_dir, year))
+        summary = datasets.summary(year)
+        published.append({
+            "year": year,
+            "league_id": info["league_id"],
+            "current": info["current"],
+            "datasets": {n: {**summary[n], "file": datasets.DATASETS[n][0]} for n in names},
+        })
+    if not published:
         raise PublishError("There's no league data to publish yet. Click Refresh league data first.")
+    included = write_season(current, data_dir) if datasets.has_data(current) else []
 
+    # The season people see first: the current one, or the newest with data if it has none yet.
+    default = current if included else published[0]["year"]
+    first = next(p for p in published if p["year"] == default)
     status = {
-        "league_id": settings["league_id"],
+        "league_id": first["league_id"],
         "published": time.time(),
-        "datasets": {n: {**summary[n], "file": datasets.DATASETS[n][0]} for n in included},
+        "season": default,
+        "seasons": published,
+        "datasets": first["datasets"],
     }
     with open(os.path.join(data_dir, "status.json"), "w", encoding="utf-8") as f:
         json.dump(status, f, indent=1)
     with open(os.path.join(dest, "_headers"), "w", encoding="utf-8") as f:
         f.write(HEADERS_FILE)
-    return included
+    return included or list(first["datasets"])
 
 
 def stage_github(dest=GITHUB_DIR, site=PUBLISH_DIR, project="chip-fantasy"):
@@ -342,6 +367,10 @@ class PublishJob:
             self._set_step(i, state="running")
             included = stage(settings=settings)
             self._add("Including: " + ", ".join(f"{datasets.DATASETS[n][0]}" for n in included))
+            others = sorted(y for y in os.listdir(os.path.join(PUBLISH_DIR, "data"))
+                            if y.isdigit() and y != str(settings["season"]))
+            if others:
+                self._add("Older seasons: " + ", ".join(others))
             self._set_step(i, state="done", seconds=round(time.time() - t0))
 
             if settings.get("cf_method") == "github":

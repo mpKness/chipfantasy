@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { api, Status, VIEWER } from "./api";
 import PublishPanel from "./components/PublishPanel";
 import RefreshPanel from "./components/RefreshPanel";
-import { ago, DataVersion } from "./hooks";
+import { ago, DataScope } from "./hooks";
 import DataCheck from "./tabs/DataCheck";
 import Draft from "./tabs/Draft";
 import Injuries from "./tabs/Injuries";
@@ -31,6 +31,15 @@ const initialTab = (): TabId => {
   return (TABS.find((t) => t.id === h)?.id ?? "matchups") as TabId;
 };
 
+// ?season=2025 in the address, so a link to an old season opens on it. The current season has none.
+const urlSeason = () => new URLSearchParams(window.location.search).get("season") ?? "";
+const setUrlSeason = (season: string) => {
+  const url = new URL(window.location.href);
+  if (season) url.searchParams.set("season", season);
+  else url.searchParams.delete("season");
+  window.history.replaceState(null, "", url);
+};
+
 export default function App() {
   const [tab, setTabState] = useState<TabId>(initialTab);
   const [status, setStatus] = useState<Status | null>(null);
@@ -38,6 +47,13 @@ export default function App() {
   const [panel, setPanel] = useState(false);
   const [publishPanel, setPublishPanel] = useState(false);
   const [version, setVersion] = useState(0);
+  // "" means the current season; the picker shows it as the current year.
+  const [season, setSeasonState] = useState(urlSeason);
+  const setSeason = (year: string) => {
+    const s = year === status?.season ? "" : year;
+    setSeasonState(s);
+    setUrlSeason(s);
+  };
 
   const setTab = (t: TabId) => {
     setTabState(t);
@@ -47,10 +63,23 @@ export default function App() {
   const loadStatus = useCallback(
     () =>
       api
-        .status()
-        .then((s) => (setStatus(s), setStatusError(null)))
-        .catch((e: Error) => setStatusError(e.message)),
-    [],
+        .status(season || undefined)
+        .then((s) => {
+          // A link to a season that isn't here (any more): show the current one instead.
+          if (season && !s.seasons.some((x) => x.year === season)) {
+            setSeasonState("");
+            setUrlSeason("");
+          }
+          setStatus(s);
+          setStatusError(null);
+        })
+        .catch((e: Error) => {
+          if (season && /isn't set up/.test(e.message)) {
+            setSeasonState("");
+            setUrlSeason("");
+          } else setStatusError(e.message);
+        }),
+    [season],
   );
   useEffect(() => {
     loadStatus();
@@ -67,13 +96,13 @@ export default function App() {
   useEffect(() => {
     if (!running || panel) return;
     const t = window.setInterval(async () => {
-      const s = await api.status().catch(() => null);
+      const s = await api.status(season || undefined).catch(() => null);
       if (!s) return;
       setStatus(s);
       if (s.refresh.state !== "running") setVersion((v) => v + 1);
     }, 3000);
     return () => clearInterval(t);
-  }, [running, panel]);
+  }, [running, panel, season]);
   const publishing = status?.publish?.job.state === "running";
   const lastUpdate = status
     ? Math.max(0, ...Object.values(status.datasets).map((d) => d.updated ?? 0))
@@ -83,30 +112,52 @@ export default function App() {
       ? Math.max(0, ...Object.values(status.datasets).filter((d) => d.step === step).map((d) => d.updated ?? 0))
       : 0;
   const current = TABS.find((t) => t.id === tab)!;
+  const shown = season || status?.season || "";
+  const seasons = status?.seasons ?? [];
+  const shownInfo = seasons.find((x) => x.year === shown);
+  // Tabs wait for the status, so they load the picked season's files only once.
+  const ready = status !== null || statusError !== null;
 
   return (
-    <DataVersion.Provider value={version}>
+    <DataScope version={version} season={ready ? shown : null}>
       <header>
         <div className="brand">
           <span className="logo">🏈</span>
           <div>
             <h1>Chip Fantasy</h1>
             <div className="muted small">
-              Bottle Drop · league {status?.league_id ?? "…"} · data updated {ago(lastUpdate || null)}
+              Bottle Drop · league {shownInfo?.league_id ?? status?.league_id ?? "…"} · data updated{" "}
+              {ago(lastUpdate || null)}
               {VIEWER && status?.published ? <> · published {ago(status.published)}</> : null}
             </div>
           </div>
         </div>
-        {!VIEWER && (
-          <div className="header-actions">
-            <button onClick={() => setPublishPanel(true)} disabled={!status}>
-              {publishing ? "Publishing…" : "Publish to web"}
-            </button>
-            <button className="primary" onClick={() => setPanel(true)}>
-              {running ? "Refreshing…" : "Refresh league data"}
-            </button>
-          </div>
-        )}
+        <div className="header-actions">
+          {seasons.length > 0 && (
+            <label className="season-picker">
+              <span className="muted small">Season</span>
+              <select value={shown} onChange={(e) => setSeason(e.target.value)} aria-label="Season">
+                {seasons.map((x) => (
+                  <option key={x.year} value={x.year}>
+                    {x.year}
+                    {x.current ? " (current)" : ""}
+                    {!VIEWER && !x.has_data ? " · no data yet" : ""}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          {!VIEWER && (
+            <>
+              <button onClick={() => setPublishPanel(true)} disabled={!status}>
+                {publishing ? "Publishing…" : "Publish to web"}
+              </button>
+              <button className="primary" onClick={() => setPanel(true)}>
+                {running ? "Refreshing…" : "Refresh league data"}
+              </button>
+            </>
+          )}
+        </div>
       </header>
       <nav>
         {TABS.map((t) => (
@@ -134,6 +185,14 @@ export default function App() {
         {current.step && stepUpdated(current.step) > 0 && (
           <div className="muted small updated">Updated {ago(stepUpdated(current.step))}</div>
         )}
+        {shownInfo && !shownInfo.current && tab !== "settings" && (
+          <div className="banner info">
+            Looking back at the {shown} season.{" "}
+            <button className="link" onClick={() => setSeason(status!.season)}>
+              Back to {status!.season}
+            </button>
+          </div>
+        )}
         {tab === "matchups" && <Matchups />}
         {tab === "recap" && <Recap />}
         {tab === "players" && <Players />}
@@ -141,14 +200,16 @@ export default function App() {
         {tab === "injuries" && <Injuries />}
         {tab === "transactions" && <Transactions />}
         {tab === "checks" && <DataCheck />}
-        {tab === "settings" && <Settings key={status?.league_id} status={status} onChange={setStatus} />}
+        {tab === "settings" && (
+          <Settings key={`${status?.season}-${status?.league_id}`} status={status} onChange={() => loadStatus()} />
+        )}
         {VIEWER && status && (
           <footer className="muted small">
             Raw data:{" "}
             {Object.entries(status.datasets).map(([name, d], i) => (
               <span key={name}>
                 {i > 0 && " · "}
-                <a href={`data/${d.file}`} download>
+                <a href={shown ? `data/${shown}/${d.file}` : `data/${d.file}`} download>
                   {d.file}
                 </a>
               </span>
@@ -173,6 +234,7 @@ export default function App() {
       {panel && status && (
         <RefreshPanel
           status={status}
+          season={shown}
           onClose={() => {
             setPanel(false);
             loadStatus();
@@ -187,6 +249,6 @@ export default function App() {
           }}
         />
       )}
-    </DataVersion.Provider>
+    </DataScope>
   );
 }

@@ -14,6 +14,8 @@ export interface RefreshSnapshot {
   started: number | null;
   finished: number | null;
   message: string;
+  /** The season being refreshed, e.g. "2026". */
+  season?: string | null;
 }
 
 export interface PublishSnapshot extends Omit<RefreshSnapshot, "state"> {
@@ -36,10 +38,25 @@ export interface PublishInfo {
   job: PublishSnapshot;
 }
 
+export type Datasets = Record<string, { step: string; exists: boolean; updated: number | null; file?: string }>;
+
+export interface SeasonInfo {
+  year: string;
+  league_id: string;
+  current: boolean;
+  playoff_start_week?: number;
+  has_data?: boolean;
+}
+
 export interface Status {
   league_id: string;
+  /** The current season (the default in the season picker). */
+  season: string;
+  /** Newest first. */
+  seasons: SeasonInfo[];
   cookie: { set: boolean; updated: number | null };
-  datasets: Record<string, { step: string; exists: boolean; updated: number | null; file?: string }>;
+  /** The files of the season that was asked for. */
+  datasets: Datasets;
   steps: { id: string; label: string }[];
   refresh: RefreshSnapshot;
   publish?: PublishInfo;
@@ -49,20 +66,44 @@ export interface Status {
 
 const idle: RefreshSnapshot = { state: "idle", steps: [], log: [], log_total: 0, started: null, finished: null, message: "" };
 
-// The viewer has no server: data/status.json and data/<name>.json sit next to index.html.
+interface PublishedStatus {
+  league_id: string;
+  published: number;
+  datasets: Datasets;
+  season?: string;
+  seasons?: (SeasonInfo & { datasets: Datasets })[];
+}
+
+// The viewer has no server: data/status.json sits next to index.html, with each season's
+// files in data/<year>/ (copies published before seasons existed only have data/<name>.json).
+let published: Promise<PublishedStatus> | null = null;
 const viewerApi = {
-  status: async (): Promise<Status> => {
-    const s = await request<{ league_id: string; published: number; datasets: Status["datasets"] }>("GET", "data/status.json");
-    return { ...s, cookie: { set: true, updated: null }, steps: [], refresh: idle };
+  status: async (season?: string): Promise<Status> => {
+    published ??= request<PublishedStatus>("GET", "data/status.json");
+    const s = await published;
+    const seasons = s.seasons ?? [];
+    const picked = seasons.find((x) => x.year === season) ?? seasons.find((x) => x.year === s.season);
+    return {
+      league_id: picked?.league_id ?? s.league_id,
+      season: s.season ?? "",
+      seasons: seasons.map(({ datasets: _d, ...info }) => ({ ...info, has_data: true })),
+      datasets: picked?.datasets ?? s.datasets,
+      published: s.published,
+      cookie: { set: true, updated: null },
+      steps: [],
+      refresh: idle,
+    };
   },
-  data: async (name: string): Promise<Row[]> => {
+  data: async (name: string, season?: string): Promise<Row[]> => {
     try {
-      return await request<Row[]>("GET", `data/${name}.json`);
+      return await request<Row[]>("GET", season ? `data/${season}/${name}.json` : `data/${name}.json`);
     } catch {
-      throw new Error("No data yet: this hasn't been published.");
+      throw new Error(season ? `No ${season} data has been published.` : "No data yet: this hasn't been published.");
     }
   },
 };
+
+const q = (season?: string) => (season ? `?season=${encodeURIComponent(season)}` : "");
 
 async function request<T>(method: string, url: string, body?: unknown): Promise<T> {
   const res = await fetch(url, {
@@ -84,14 +125,21 @@ async function request<T>(method: string, url: string, body?: unknown): Promise<
 }
 
 export const api = {
-  status: VIEWER ? viewerApi.status : () => request<Status>("GET", "/api/status"),
-  data: VIEWER ? viewerApi.data : (name: string) => request<Row[]>("GET", `/api/data/${name}`),
-  startRefresh: (steps: string[]) => request<RefreshSnapshot>("POST", "/api/refresh", { steps }),
+  status: VIEWER ? viewerApi.status : (season?: string) => request<Status>("GET", `/api/status${q(season)}`),
+  data: VIEWER
+    ? viewerApi.data
+    : (name: string, season?: string) => request<Row[]>("GET", `/api/data/${name}${q(season)}`),
+  startRefresh: (steps: string[], season?: string) =>
+    request<RefreshSnapshot>("POST", "/api/refresh", { steps, season: season ?? "" }),
   refresh: (since: number) => request<RefreshSnapshot>("GET", `/api/refresh?since=${since}`),
   cancelRefresh: () => request<RefreshSnapshot>("POST", "/api/refresh/cancel"),
   setCookie: (cookie: string) => request<Status>("POST", "/api/cookie", { cookie }),
   testCookie: () => request<{ ok: boolean; message: string }>("POST", "/api/cookie/test"),
-  setLeague: (league_id: string) => request<Status>("POST", "/api/settings", { league_id }),
+  setLeague: (body: { league_id: string; season: string; playoff_start_week: number }) =>
+    request<Status>("POST", "/api/settings", body),
+  saveSeason: (body: { year: string; league_id: string; playoff_start_week: number }) =>
+    request<Status>("POST", "/api/settings/seasons", body),
+  removeSeason: (year: string) => request<Status>("DELETE", `/api/settings/seasons/${encodeURIComponent(year)}`),
   startPublish: () => request<PublishSnapshot>("POST", "/api/publish"),
   publish: (since: number) => request<PublishSnapshot>("GET", `/api/publish?since=${since}`),
   setCloudflare: (body: { account_id: string; project: string; domain: string; api_token: string; method: PublishMethod }) =>

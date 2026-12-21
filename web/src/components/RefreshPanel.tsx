@@ -7,12 +7,14 @@ const ICON: Record<string, string> = {
 
 interface Props {
   status: Status;
+  /** The season picked in the header: the one this refresh pulls. */
+  season: string;
   onClose: () => void;
   onFinished: () => void;
   goSettings: () => void;
 }
 
-export default function RefreshPanel({ status, onClose, onFinished, goSettings }: Props) {
+export default function RefreshPanel({ status, season, onClose, onFinished, goSettings }: Props) {
   const [snap, setSnap] = useState<RefreshSnapshot>(status.refresh);
   const [log, setLog] = useState<string[]>([]);
   const [picked, setPicked] = useState<string[]>(status.steps.map((s) => s.id));
@@ -58,7 +60,7 @@ export default function RefreshPanel({ status, onClose, onFinished, goSettings }
     try {
       since.current = 0;
       setLog([]);
-      const s = await api.startRefresh(picked);
+      const s = await api.startRefresh(picked, season);
       wasRunning.current = true;
       setSnap(s);
     } catch (e) {
@@ -72,7 +74,7 @@ export default function RefreshPanel({ status, onClose, onFinished, goSettings }
     <div className="overlay" onClick={running ? undefined : onClose}>
       <div className="panel" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Refresh league data">
         <div className="panel-head">
-          <h2>Refresh league data</h2>
+          <h2>Refresh {running && snap.season ? snap.season : season} league data</h2>
           <button className="link" onClick={onClose}>
             {running ? "Hide (keeps running)" : "Close"}
           </button>
@@ -101,7 +103,10 @@ export default function RefreshPanel({ status, onClose, onFinished, goSettings }
 
         {!running && (
           <>
-            <p className="muted">Pick what to pull. The whole season takes a few minutes because each week is several Yahoo pages.</p>
+            <p className="muted">
+              Pick what to pull for the {season} season (change it with the season picker at the top). The whole season
+              takes a few minutes because each week is several Yahoo pages.
+            </p>
             <div className="picks">
               {status.steps.map((s) => (
                 <label key={s.id} className="check">

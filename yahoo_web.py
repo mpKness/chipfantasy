@@ -10,6 +10,7 @@ import os
 import random
 import re
 import time
+from datetime import date
 
 import requests
 
@@ -21,6 +22,7 @@ except ImportError:  # pragma: no cover - friendly message instead of a tracebac
     BeautifulSoup = None
 
 BASE = "https://football.fantasysports.yahoo.com/f1"
+SITE = "https://football.fantasysports.yahoo.com"
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -56,12 +58,27 @@ def load_cookie(path: str) -> str:
     return raw
 
 
+def default_year(today: date = None) -> int:
+    """The fantasy season in progress: from August on it's this year's, before that last year's."""
+    today = today or date.today()
+    return today.year if today.month >= 8 else today.year - 1
+
+
+def base_url(year: int = None, today: date = None) -> str:
+    """League pages live at /f1/<league> for the current season and at /<year>/f1/<league>
+    for past seasons (each season of a keeper league has its own league ID)."""
+    if year and int(year) < default_year(today):
+        return f"{SITE}/{int(year)}/f1"
+    return BASE
+
+
 class YahooWeb:
     def __init__(self, league_id: str, cookie_file: str, save_html_dir: str = None,
-                 delay: float = REQUEST_DELAY, retries: int = MAX_RETRIES):
+                 delay: float = REQUEST_DELAY, retries: int = MAX_RETRIES, year: int = None):
         if BeautifulSoup is None:
             raise SystemExit("Web mode needs BeautifulSoup: pip install -r requirements.txt")
         self.league_id = str(league_id)
+        self.base = base_url(year)
         self.save_html_dir = save_html_dir
         self.delay = delay
         self.retries = retries
@@ -81,7 +98,7 @@ class YahooWeb:
         self._last = time.monotonic()
 
     def get_html(self, path: str, params=None, save_as: str = None) -> str:
-        url = f"{BASE}/{self.league_id}{path}"
+        url = f"{self.base}/{self.league_id}{path}"
         for attempt in range(self.retries + 1):
             self._pace()
             try:

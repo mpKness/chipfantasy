@@ -2,6 +2,7 @@
 
 import os
 import time
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
@@ -10,25 +11,52 @@ from pydantic import BaseModel
 
 from . import datasets
 from . import publish as publisher
-from .config import WEB_DIST, cookie_path, load_settings, save_settings
+from .config import (DEFAULT_PLAYOFF_START_WEEK, WEB_DIST, cookie_path, default_season, load_settings,
+                     pin_season, save_settings, seasons)
 from .refresh import JOB, STEP_ORDER, STEPS
 
-app = FastAPI(title="Chip Fantasy")
+
+@asynccontextmanager
+async def lifespan(_app):
+    try:
+        pin_season()
+        datasets.migrate()  # CSVs from before seasons move into app_data/seasons/<current year>/
+    except OSError as e:
+        print(f"Note: couldn't move the old data files into a season folder: {e}")
+    yield
+
+
+app = FastAPI(title="Chip Fantasy", lifespan=lifespan)
+
+
+def pick_season(season, settings=None):
+    """The season asked for (default: the current one). Only seasons set up in Settings are
+    allowed, which also keeps the value safe to use in a file path."""
+    s = settings or load_settings()
+    if not season:
+        return str(s["season"])
+    if season not in seasons(s):
+        raise HTTPException(404, f"Season {season} isn't set up. Add it under Settings > Seasons.")
+    return season
 
 
 # ---------- Data ----------
 
 @app.get("/api/status")
-def status():
+def status(season: str = None):
     s = load_settings()
     path = cookie_path(s)
+    season = pick_season(season, s)
     return {
         "league_id": s["league_id"],
+        "season": str(s["season"]),
+        "seasons": [{"year": year, **info, "has_data": datasets.has_data(year)}
+                    for year, info in seasons(s).items()],
         "cookie": {
             "set": os.path.exists(path),
             "updated": os.path.getmtime(path) if os.path.exists(path) else None,
         },
-        "datasets": datasets.summary(),
+        "datasets": datasets.summary(season),
         "steps": [{"id": k, "label": STEPS[k]} for k in STEP_ORDER],
         "refresh": JOB.snapshot(since=10**9),
         "publish": publish_info(s),
@@ -52,12 +80,13 @@ def publish_info(s):
 
 
 @app.get("/api/data/{name}")
-def data(name: str):
+def data(name: str, season: str = None):
     if name not in datasets.DATASETS:
         raise HTTPException(404, f"Unknown dataset {name}")
-    rows = datasets.read_rows(name)
+    season = pick_season(season)
+    rows = datasets.read_rows(name, season)
     if rows is None:
-        raise HTTPException(404, "No data yet. Click Refresh league data.")
+        raise HTTPException(404, f"No {season} data yet. Click Refresh league data.")
     return rows
 
 
@@ -65,6 +94,7 @@ def data(name: str):
 
 class RefreshRequest(BaseModel):
     steps: list[str] = STEP_ORDER
+    season: str = ""   # blank means the current season
 
 
 @app.post("/api/refresh")
@@ -72,7 +102,7 @@ def start_refresh(req: RefreshRequest):
     if publisher.JOB.snapshot()["state"] == "running":
         raise HTTPException(409, "Wait for the publish to finish, then refresh.")
     try:
-        JOB.start(req.steps)
+        JOB.start(req.steps, req.season or None)
     except ValueError as e:
         raise HTTPException(400, str(e))
     except RuntimeError as e:
@@ -150,14 +180,78 @@ class CookieRequest(BaseModel):
 
 class SettingsRequest(BaseModel):
     league_id: str
+    season: str = ""                  # blank keeps the current season's year
+    playoff_start_week: int = 0       # 0 keeps the saved one
+
+
+class SeasonRequest(BaseModel):
+    year: str
+    league_id: str
+    playoff_start_week: int = DEFAULT_PLAYOFF_START_WEEK
+
+
+def _league_id(raw):
+    lid = raw.strip()
+    if not lid.isdigit():
+        raise HTTPException(400, "The league ID is the number in the league's URL, like 199661.")
+    return lid
+
+
+def _year(raw):
+    year = raw.strip()
+    if not (year.isdigit() and 2000 <= int(year) <= int(default_season()) + 1):
+        raise HTTPException(400, "Enter the season's year, like 2025.")
+    return year
+
+
+def _playoff_week(week):
+    if not 10 <= week <= 18:
+        raise HTTPException(400, "The playoffs start in a week between 10 and 18 (15 for this league lately).")
+    return week
 
 
 @app.post("/api/settings")
 def update_settings(req: SettingsRequest):
-    lid = req.league_id.strip()
-    if not lid.isdigit():
-        raise HTTPException(400, "The league ID is the number in the league's URL, like 199661.")
-    save_settings({"league_id": lid})
+    """The current season: its year and league ID. Moving to a new year keeps the old season
+    in the season picker (as a past season with its own league ID)."""
+    s = load_settings()
+    updates = {"league_id": _league_id(req.league_id)}
+    if req.playoff_start_week:
+        updates["playoff_start_week"] = _playoff_week(req.playoff_start_week)
+    year = _year(req.season) if req.season.strip() else str(s["season"])
+    if year != str(s["season"]):
+        past = dict(s.get("past_seasons") or {})
+        old = str(s["season"])
+        past.setdefault(old, {"league_id": str(s["league_id"]),
+                              "playoff_start_week": int(s.get("playoff_start_week") or DEFAULT_PLAYOFF_START_WEEK)})
+        past.pop(year, None)
+        updates.update({"season": year, "past_seasons": past})
+    save_settings(updates)
+    return status()
+
+
+@app.post("/api/settings/seasons")
+def save_season(req: SeasonRequest):
+    """Add or change a past season, so it can be refreshed and picked in the header."""
+    s = load_settings()
+    year = _year(req.year)
+    if year == str(s["season"]):
+        raise HTTPException(400, f"{year} is the current season; change its league ID under League above.")
+    past = dict(s.get("past_seasons") or {})
+    past[year] = {"league_id": _league_id(req.league_id),
+                  "playoff_start_week": _playoff_week(req.playoff_start_week)}
+    save_settings({"past_seasons": past})
+    return status()
+
+
+@app.delete("/api/settings/seasons/{year}")
+def remove_season(year: str):
+    """Take a past season out of the picker. Its CSVs stay in app_data/seasons/<year>/."""
+    s = load_settings()
+    past = dict(s.get("past_seasons") or {})
+    if past.pop(year, None) is None:
+        raise HTTPException(404, f"No past season {year}.")
+    save_settings({"past_seasons": past})
     return status()
 
 

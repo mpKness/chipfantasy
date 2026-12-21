@@ -6,6 +6,12 @@ import { ago } from "../hooks";
 export default function Settings({ status, onChange }: { status: Status | null; onChange: (s: Status) => void }) {
   const [cookie, setCookie] = useState("");
   const [league, setLeague] = useState(status?.league_id ?? "");
+  const currentInfo = status?.seasons.find((x) => x.current);
+  const [year, setYear] = useState(status?.season ?? "");
+  const [playoffWeek, setPlayoffWeek] = useState(String(currentInfo?.playoff_start_week ?? 15));
+  const past = status?.seasons.filter((x) => !x.current) ?? [];
+  const [add, setAdd] = useState({ year: "", league_id: "", playoff_start_week: "15" });
+  const [seasonMsg, setSeasonMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const pub = status?.publish;
@@ -45,11 +51,45 @@ export default function Settings({ status, onChange }: { status: Status | null; 
       setMsg({ ok: t.ok, text: t.message });
     });
 
+  const seasonRun = async (fn: () => Promise<string>) => {
+    setBusy(true);
+    setSeasonMsg(null);
+    try {
+      setSeasonMsg({ ok: true, text: await fn() });
+    } catch (e) {
+      setSeasonMsg({ ok: false, text: (e as Error).message });
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const saveLeague = () =>
-    run(async () => {
-      onChange(await api.setLeague(league));
-      setMsg({ ok: true, text: "League ID saved. Refresh to pull that league." });
+    seasonRun(async () => {
+      const moved = year !== status?.season;
+      onChange(await api.setLeague({ league_id: league, season: year, playoff_start_week: Number(playoffWeek) || 0 }));
+      return moved
+        ? `Saved. ${year} is now the current season; ${status?.season} stays in the season picker.`
+        : "Saved. Refresh to pull that league.";
     });
+
+  const addSeason = () =>
+    seasonRun(async () => {
+      onChange(
+        await api.saveSeason({ year: add.year.trim(), league_id: add.league_id.trim(), playoff_start_week: Number(add.playoff_start_week) || 15 }),
+      );
+      const y = add.year.trim();
+      setAdd({ year: "", league_id: "", playoff_start_week: "15" });
+      return `Added ${y}. Pick it in the season picker at the top, then Refresh league data to pull it.`;
+    });
+
+  const removeSeason = (y: string) =>
+    seasonRun(async () => {
+      onChange(await api.removeSeason(y));
+      return `Removed ${y} from the picker. Its files are still in app_data/seasons/${y}/, so adding it back brings them back.`;
+    });
+
+  const leagueChanged =
+    league !== status?.league_id || year !== status?.season || playoffWeek !== String(currentInfo?.playoff_start_week ?? 15);
 
   const saveCloudflare = async () => {
     setBusy(true);
@@ -109,14 +149,95 @@ export default function Settings({ status, onChange }: { status: Status | null; 
           {msg && <span className={msg.ok ? "pos" : "neg"}>{msg.text}</span>}
         </div>
       </Section>
-      <Section title="League">
-        <p className="muted">The number in your league's URL (football.fantasysports.yahoo.com/f1/<b>199661</b>). It changes every season.</p>
+      <Section title="Seasons">
+        <p>
+          Each season of the league has its own league ID: the number in the league's URL
+          (football.fantasysports.yahoo.com/f1/<b>199661</b>). The current season is the default in the season picker at
+          the top; add older seasons below so everyone can look back at them. Each season's files are kept apart, in{" "}
+          <code>app_data/seasons/&lt;year&gt;/</code>.
+        </p>
+        <h3>Current season</h3>
         <div className="row">
-          <input value={league} onChange={(e) => setLeague(e.target.value)} className="short" />
-          <button disabled={busy || league === status?.league_id} onClick={saveLeague}>
+          <label className="select">
+            Year <input value={year} onChange={(e) => setYear(e.target.value)} className="tiny" />
+          </label>
+          <label className="select">
+            League ID <input value={league} onChange={(e) => setLeague(e.target.value)} className="short" />
+          </label>
+          <label className="select">
+            Playoffs start in week{" "}
+            <input value={playoffWeek} onChange={(e) => setPlayoffWeek(e.target.value)} className="tiny" />
+          </label>
+          <button disabled={busy || !leagueChanged} onClick={saveLeague}>
             Save
           </button>
         </div>
+        <p className="muted small">
+          When the league renews for a new year, change the year and league ID here. The old season moves to the list
+          below with its data.
+        </p>
+        <h3>Past seasons</h3>
+        {past.length ? (
+          <table className="compact">
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>League ID</th>
+                <th>Playoffs start</th>
+                <th>Data</th>
+                <th />
+              </tr>
+            </thead>
+            <tbody>
+              {past.map((x) => (
+                <tr key={x.year}>
+                  <td>{x.year}</td>
+                  <td>
+                    <a href={`https://football.fantasysports.yahoo.com/${x.year}/f1/${x.league_id}`} target="_blank" rel="noreferrer">
+                      {x.league_id}
+                    </a>
+                  </td>
+                  <td>week {x.playoff_start_week}</td>
+                  <td>{x.has_data ? "pulled" : "not pulled yet"}</td>
+                  <td>
+                    <button className="link" disabled={busy} onClick={() => removeSeason(x.year)}>
+                      Remove
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : (
+          <p className="muted">None yet.</p>
+        )}
+        <p className="muted small">
+          To find an old season's league ID, open the league on Yahoo and go to <b>League → History</b> (or your Yahoo
+          Fantasy profile's past leagues), then open that season: its address ends in{" "}
+          <code>/&lt;year&gt;/f1/&lt;league ID&gt;</code>. Before 2021 the NFL season was a week shorter, so check which
+          week the playoffs started that year.
+        </p>
+        <div className="row">
+          <label className="select">
+            Year <input value={add.year} onChange={(e) => setAdd({ ...add, year: e.target.value })} className="tiny" placeholder="2025" />
+          </label>
+          <label className="select">
+            League ID{" "}
+            <input value={add.league_id} onChange={(e) => setAdd({ ...add, league_id: e.target.value })} className="short" />
+          </label>
+          <label className="select">
+            Playoffs start in week{" "}
+            <input
+              value={add.playoff_start_week}
+              onChange={(e) => setAdd({ ...add, playoff_start_week: e.target.value })}
+              className="tiny"
+            />
+          </label>
+          <button disabled={busy || !add.year.trim() || !add.league_id.trim()} onClick={addSeason}>
+            Add season
+          </button>
+        </div>
+        {seasonMsg && <p className={seasonMsg.ok ? "pos" : "neg"}>{seasonMsg.text}</p>}
       </Section>
       <Section title="Publish to the web (Cloudflare Pages)">
         <p>
