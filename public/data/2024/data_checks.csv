@@ -1,0 +1,6 @@
+severity,check,week,team,detail
+warning,lineup_size,12,Cookin' with Coleman,8 starters; most lineups have 9 (empty slot?).
+warning,lineup_size,12,Hurts to be this good,8 starters; most lineups have 9 (empty slot?).
+warning,lineup_size,14,Dylan's Definitive Team,8 starters; most lineups have 9 (empty slot?).
+info,playoffs,,,"Weeks 15, 16, 17 are playoff weeks, so they're left out of the regular-season standings."
+info,summary,,,Checked 98 matchups over 17 weeks and 3118 player rows for 12 teams.

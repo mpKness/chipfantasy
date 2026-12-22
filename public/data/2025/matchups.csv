@@ -1,0 +1,99 @@
+week,matchup_index,team1,team1_points,team2,team2_points,winner,team1_projected,team2_projected,status,is_playoffs,team1_key,team2_key,team1_manager,team2_manager
+1,1,Micah Parsons Green Bay Packer,99.72,Charles's Cool Team,97.42,Micah Parsons Green Bay Packer,108.19,107.95,final,0,461.l.418123.t.5,461.l.418123.t.1,Michael,Charles
+1,2,Dylan's Definitive Team,93.22,Little Skeet-on-urboo,87.42,Dylan's Definitive Team,104.81,107.24,final,0,461.l.418123.t.2,461.l.418123.t.10,Dylan,Emiliano
+1,3,Farfanugin,101.28,TreVeyon My Wayward Son,81.58,Farfanugin,112.84,109.55,final,0,461.l.418123.t.3,461.l.418123.t.4,Eric,Parker
+1,4,Nacua Matata,93.44,Cookin' with Coleman,105.72,Cookin' with Coleman,115.02,116.42,final,0,461.l.418123.t.6,461.l.418123.t.11,Cody,Colter
+1,5,Morning Chubb,123.06,U Lack’n The Staminaaahh,75.86,Morning Chubb,107.78,102.05,final,0,461.l.418123.t.7,461.l.418123.t.8,Sam,Paul
+1,6,Maybe F is for Fox,72.78,Hurts to be this good,121.58,Hurts to be this good,109.26,110.86,final,0,461.l.418123.t.9,461.l.418123.t.12,Alex,AJ
+2,1,Micah Parsons Green Bay Packer,139.68,Cookin' with Coleman,88.4,Micah Parsons Green Bay Packer,115.25,118.3,final,0,461.l.418123.t.5,461.l.418123.t.11,Michael,Colter
+2,2,Charles's Cool Team,101.8,Morning Chubb,80.12,Charles's Cool Team,115.0,111.14,final,0,461.l.418123.t.1,461.l.418123.t.7,Charles,Sam
+2,3,Dylan's Definitive Team,128.28,Nacua Matata,110.64,Dylan's Definitive Team,108.93,115.31,final,0,461.l.418123.t.2,461.l.418123.t.6,Dylan,Cody
+2,4,Farfanugin,102.44,Little Skeet-on-urboo,81.84,Farfanugin,113.62,85.19,final,0,461.l.418123.t.3,461.l.418123.t.10,Eric,Emiliano
+2,5,TreVeyon My Wayward Son,150.0,Maybe F is for Fox,90.88,TreVeyon My Wayward Son,114.45,104.06,final,0,461.l.418123.t.4,461.l.418123.t.9,Parker,Alex
+2,6,U Lack’n The Staminaaahh,109.4,Hurts to be this good,88.3,U Lack’n The Staminaaahh,114.43,113.5,final,0,461.l.418123.t.8,461.l.418123.t.12,Paul,AJ
+3,1,Micah Parsons Green Bay Packer,78.22,Dylan's Definitive Team,79.96,Dylan's Definitive Team,111.19,108.82,final,0,461.l.418123.t.5,461.l.418123.t.2,Michael,Dylan
+3,2,Charles's Cool Team,112.36,U Lack’n The Staminaaahh,120.42,U Lack’n The Staminaaahh,109.08,107.27,final,0,461.l.418123.t.1,461.l.418123.t.8,Charles,Paul
+3,3,Farfanugin,112.94,Nacua Matata,89.72,Farfanugin,94.37,109.73,final,0,461.l.418123.t.3,461.l.418123.t.6,Eric,Cody
+3,4,TreVeyon My Wayward Son,106.32,Hurts to be this good,78.94,TreVeyon My Wayward Son,105.81,107.31,final,0,461.l.418123.t.4,461.l.418123.t.12,Parker,AJ
+3,5,Morning Chubb,146.52,Cookin' with Coleman,108.02,Morning Chubb,113.65,109.81,final,0,461.l.418123.t.7,461.l.418123.t.11,Sam,Colter
+3,6,Maybe F is for Fox,77.2,Little Skeet-on-urboo,117.18,Little Skeet-on-urboo,99.52,101.4,final,0,461.l.418123.t.9,461.l.418123.t.10,Alex,Emiliano
+4,1,Micah Parsons Green Bay Packer,134.08,Farfanugin,109.8,Micah Parsons Green Bay Packer,97.97,106.26,final,0,461.l.418123.t.5,461.l.418123.t.3,Michael,Eric
+4,2,Charles's Cool Team,125.82,Hurts to be this good,125.56,Charles's Cool Team,115.78,102.57,final,0,461.l.418123.t.1,461.l.418123.t.12,Charles,AJ
+4,3,Dylan's Definitive Team,114.8,Morning Chubb,145.36,Morning Chubb,100.84,112.83,final,0,461.l.418123.t.2,461.l.418123.t.7,Dylan,Sam
+4,4,TreVeyon My Wayward Son,94.22,Little Skeet-on-urboo,133.96,Little Skeet-on-urboo,105.22,111.99,final,0,461.l.418123.t.4,461.l.418123.t.10,Parker,Emiliano
+4,5,Nacua Matata,108.14,Maybe F is for Fox,136.9,Maybe F is for Fox,104.8,104.02,final,0,461.l.418123.t.6,461.l.418123.t.9,Cody,Alex
+4,6,U Lack’n The Staminaaahh,58.08,Cookin' with Coleman,94.58,Cookin' with Coleman,94.87,93.38,final,0,461.l.418123.t.8,461.l.418123.t.11,Paul,Colter
+5,1,Micah Parsons Green Bay Packer,95.08,Maybe F is for Fox,116.76,Maybe F is for Fox,100.57,95.71,final,0,461.l.418123.t.5,461.l.418123.t.9,Michael,Alex
+5,2,Charles's Cool Team,89.5,Cookin' with Coleman,87.54,Charles's Cool Team,91.53,97.95,final,0,461.l.418123.t.1,461.l.418123.t.11,Charles,Colter
+5,3,Dylan's Definitive Team,130.02,U Lack’n The Staminaaahh,89.04,Dylan's Definitive Team,105.55,89.35,final,0,461.l.418123.t.2,461.l.418123.t.8,Dylan,Paul
+5,4,Farfanugin,98.5,Morning Chubb,119.72,Morning Chubb,99.32,106.86,final,0,461.l.418123.t.3,461.l.418123.t.7,Eric,Sam
+5,5,TreVeyon My Wayward Son,153.72,Nacua Matata,120.08,TreVeyon My Wayward Son,103.53,99.95,final,0,461.l.418123.t.4,461.l.418123.t.6,Parker,Cody
+5,6,Little Skeet-on-urboo,135.94,Hurts to be this good,96.78,Little Skeet-on-urboo,105.2,90.93,final,0,461.l.418123.t.10,461.l.418123.t.12,Emiliano,AJ
+6,1,Micah Parsons Green Bay Packer,120.46,TreVeyon My Wayward Son,148.04,TreVeyon My Wayward Son,107.28,117.02,final,0,461.l.418123.t.5,461.l.418123.t.4,Michael,Parker
+6,2,Charles's Cool Team,113.26,Dylan's Definitive Team,126.18,Dylan's Definitive Team,106.45,102.12,final,0,461.l.418123.t.1,461.l.418123.t.2,Charles,Dylan
+6,3,Farfanugin,92.32,U Lack’n The Staminaaahh,81.48,Farfanugin,97.09,89.55,final,0,461.l.418123.t.3,461.l.418123.t.8,Eric,Paul
+6,4,Nacua Matata,75.26,Little Skeet-on-urboo,115.34,Little Skeet-on-urboo,101.42,104.09,final,0,461.l.418123.t.6,461.l.418123.t.10,Cody,Emiliano
+6,5,Morning Chubb,100.5,Maybe F is for Fox,73.34,Morning Chubb,108.05,98.0,final,0,461.l.418123.t.7,461.l.418123.t.9,Sam,Alex
+6,6,Cookin' with Coleman,80.14,Hurts to be this good,105.44,Hurts to be this good,89.9,91.77,final,0,461.l.418123.t.11,461.l.418123.t.12,Colter,AJ
+7,1,Micah Parsons Green Bay Packer,83.06,Little Skeet-on-urboo,100.42,Little Skeet-on-urboo,93.53,103.47,final,0,461.l.418123.t.5,461.l.418123.t.10,Michael,Emiliano
+7,2,Charles's Cool Team,175.6,Farfanugin,109.34,Charles's Cool Team,102.72,95.69,final,0,461.l.418123.t.1,461.l.418123.t.3,Charles,Eric
+7,3,Dylan's Definitive Team,143.04,Cookin' with Coleman,61.34,Dylan's Definitive Team,111.3,100.58,final,0,461.l.418123.t.2,461.l.418123.t.11,Dylan,Colter
+7,4,TreVeyon My Wayward Son,161.28,Morning Chubb,128.42,TreVeyon My Wayward Son,107.3,102.3,final,0,461.l.418123.t.4,461.l.418123.t.7,Parker,Sam
+7,5,Nacua Matata,134.26,Hurts to be this good,116.76,Nacua Matata,102.24,81.86,final,0,461.l.418123.t.6,461.l.418123.t.12,Cody,AJ
+7,6,U Lack’n The Staminaaahh,99.78,Maybe F is for Fox,72.28,U Lack’n The Staminaaahh,94.47,96.17,final,0,461.l.418123.t.8,461.l.418123.t.9,Paul,Alex
+8,1,Micah Parsons Green Bay Packer,105.8,Nacua Matata,93.18,Micah Parsons Green Bay Packer,98.93,102.44,final,0,461.l.418123.t.5,461.l.418123.t.6,Michael,Cody
+8,2,Charles's Cool Team,111.68,Maybe F is for Fox,103.86,Charles's Cool Team,103.29,91.67,final,0,461.l.418123.t.1,461.l.418123.t.9,Charles,Alex
+8,3,Dylan's Definitive Team,136.96,Hurts to be this good,66.38,Dylan's Definitive Team,112.74,93.49,final,0,461.l.418123.t.2,461.l.418123.t.12,Dylan,AJ
+8,4,Farfanugin,109.36,Cookin' with Coleman,129.24,Cookin' with Coleman,81.17,96.74,final,0,461.l.418123.t.3,461.l.418123.t.11,Eric,Colter
+8,5,TreVeyon My Wayward Son,138.98,U Lack’n The Staminaaahh,89.4,TreVeyon My Wayward Son,106.91,82.16,final,0,461.l.418123.t.4,461.l.418123.t.8,Parker,Paul
+8,6,Morning Chubb,94.72,Little Skeet-on-urboo,116.32,Little Skeet-on-urboo,101.77,81.07,final,0,461.l.418123.t.7,461.l.418123.t.10,Sam,Emiliano
+9,1,Micah Parsons Green Bay Packer,125.02,Hurts to be this good,109.1,Micah Parsons Green Bay Packer,101.48,97.37,final,0,461.l.418123.t.5,461.l.418123.t.12,Michael,AJ
+9,2,Charles's Cool Team,105.7,TreVeyon My Wayward Son,127.46,TreVeyon My Wayward Son,108.87,111.71,final,0,461.l.418123.t.1,461.l.418123.t.4,Charles,Parker
+9,3,Dylan's Definitive Team,88.9,Farfanugin,87.74,Dylan's Definitive Team,114.84,89.24,final,0,461.l.418123.t.2,461.l.418123.t.3,Dylan,Eric
+9,4,Nacua Matata,105.32,Morning Chubb,121.72,Morning Chubb,107.65,111.94,final,0,461.l.418123.t.6,461.l.418123.t.7,Cody,Sam
+9,5,U Lack’n The Staminaaahh,104.96,Little Skeet-on-urboo,103.5,U Lack’n The Staminaaahh,100.66,90.73,final,0,461.l.418123.t.8,461.l.418123.t.10,Paul,Emiliano
+9,6,Maybe F is for Fox,85.54,Cookin' with Coleman,130.36,Cookin' with Coleman,99.0,87.52,final,0,461.l.418123.t.9,461.l.418123.t.11,Alex,Colter
+10,1,Micah Parsons Green Bay Packer,71.84,Morning Chubb,83.74,Morning Chubb,103.05,114.46,final,0,461.l.418123.t.5,461.l.418123.t.7,Michael,Sam
+10,2,Charles's Cool Team,103.6,Little Skeet-on-urboo,84.62,Charles's Cool Team,113.31,104.75,final,0,461.l.418123.t.1,461.l.418123.t.10,Charles,Emiliano
+10,3,Dylan's Definitive Team,109.52,Maybe F is for Fox,133.0,Maybe F is for Fox,99.65,109.17,final,0,461.l.418123.t.2,461.l.418123.t.9,Dylan,Alex
+10,4,Farfanugin,139.68,Hurts to be this good,108.22,Farfanugin,97.82,107.72,final,0,461.l.418123.t.3,461.l.418123.t.12,Eric,AJ
+10,5,TreVeyon My Wayward Son,140.1,Cookin' with Coleman,83.3,TreVeyon My Wayward Son,109.68,102.82,final,0,461.l.418123.t.4,461.l.418123.t.11,Parker,Colter
+10,6,Nacua Matata,100.8,U Lack’n The Staminaaahh,102.24,U Lack’n The Staminaaahh,109.62,103.61,final,0,461.l.418123.t.6,461.l.418123.t.8,Cody,Paul
+11,1,Micah Parsons Green Bay Packer,124.26,U Lack’n The Staminaaahh,90.16,Micah Parsons Green Bay Packer,98.21,100.86,final,0,461.l.418123.t.5,461.l.418123.t.8,Michael,Paul
+11,2,Charles's Cool Team,86.54,Nacua Matata,104.9,Nacua Matata,114.21,117.48,final,0,461.l.418123.t.1,461.l.418123.t.6,Charles,Cody
+11,3,Dylan's Definitive Team,77.54,TreVeyon My Wayward Son,112.74,TreVeyon My Wayward Son,119.27,95.48,final,0,461.l.418123.t.2,461.l.418123.t.4,Dylan,Parker
+11,4,Farfanugin,91.2,Maybe F is for Fox,104.3,Maybe F is for Fox,101.71,112.13,final,0,461.l.418123.t.3,461.l.418123.t.9,Eric,Alex
+11,5,Morning Chubb,119.08,Hurts to be this good,109.82,Morning Chubb,108.41,107.44,final,0,461.l.418123.t.7,461.l.418123.t.12,Sam,AJ
+11,6,Little Skeet-on-urboo,71.62,Cookin' with Coleman,70.58,Little Skeet-on-urboo,96.52,107.07,final,0,461.l.418123.t.10,461.l.418123.t.11,Emiliano,Colter
+12,1,Micah Parsons Green Bay Packer,64.36,Charles's Cool Team,130.14,Charles's Cool Team,85.43,120.35,final,0,461.l.418123.t.5,461.l.418123.t.1,Michael,Charles
+12,2,Dylan's Definitive Team,102.38,Little Skeet-on-urboo,93.72,Dylan's Definitive Team,103.69,97.37,final,0,461.l.418123.t.2,461.l.418123.t.10,Dylan,Emiliano
+12,3,Farfanugin,167.86,TreVeyon My Wayward Son,95.76,Farfanugin,102.68,112.97,final,0,461.l.418123.t.3,461.l.418123.t.4,Eric,Parker
+12,4,Nacua Matata,96.66,Cookin' with Coleman,104.68,Cookin' with Coleman,115.4,104.85,final,0,461.l.418123.t.6,461.l.418123.t.11,Cody,Colter
+12,5,Morning Chubb,131.02,U Lack’n The Staminaaahh,82.42,Morning Chubb,111.82,113.09,final,0,461.l.418123.t.7,461.l.418123.t.8,Sam,Paul
+12,6,Maybe F is for Fox,112.82,Hurts to be this good,93.26,Maybe F is for Fox,111.89,103.83,final,0,461.l.418123.t.9,461.l.418123.t.12,Alex,AJ
+13,1,Micah Parsons Green Bay Packer,93.06,Cookin' with Coleman,96.14,Cookin' with Coleman,97.96,108.51,final,0,461.l.418123.t.5,461.l.418123.t.11,Michael,Colter
+13,2,Charles's Cool Team,122.14,Morning Chubb,79.22,Charles's Cool Team,116.82,106.42,final,0,461.l.418123.t.1,461.l.418123.t.7,Charles,Sam
+13,3,Dylan's Definitive Team,137.74,Nacua Matata,107.24,Dylan's Definitive Team,120.47,112.64,final,0,461.l.418123.t.2,461.l.418123.t.6,Dylan,Cody
+13,4,Farfanugin,70.4,Little Skeet-on-urboo,75.76,Little Skeet-on-urboo,106.49,105.31,final,0,461.l.418123.t.3,461.l.418123.t.10,Eric,Emiliano
+13,5,TreVeyon My Wayward Son,114.68,Maybe F is for Fox,82.52,TreVeyon My Wayward Son,121.51,111.22,final,0,461.l.418123.t.4,461.l.418123.t.9,Parker,Alex
+13,6,U Lack’n The Staminaaahh,125.94,Hurts to be this good,96.0,U Lack’n The Staminaaahh,107.96,101.88,final,0,461.l.418123.t.8,461.l.418123.t.12,Paul,AJ
+14,1,Micah Parsons Green Bay Packer,120.96,Dylan's Definitive Team,59.4,Micah Parsons Green Bay Packer,103.42,112.12,final,0,461.l.418123.t.5,461.l.418123.t.2,Michael,Dylan
+14,2,Charles's Cool Team,107.96,U Lack’n The Staminaaahh,122.56,U Lack’n The Staminaaahh,121.29,97.91,final,0,461.l.418123.t.1,461.l.418123.t.8,Charles,Paul
+14,3,Farfanugin,112.1,Nacua Matata,118.38,Nacua Matata,107.42,114.04,final,0,461.l.418123.t.3,461.l.418123.t.6,Eric,Cody
+14,4,TreVeyon My Wayward Son,92.46,Hurts to be this good,108.44,Hurts to be this good,114.28,98.74,final,0,461.l.418123.t.4,461.l.418123.t.12,Parker,AJ
+14,5,Morning Chubb,128.14,Cookin' with Coleman,78.8,Morning Chubb,91.84,85.51,final,0,461.l.418123.t.7,461.l.418123.t.11,Sam,Colter
+14,6,Maybe F is for Fox,100.14,Little Skeet-on-urboo,111.16,Little Skeet-on-urboo,102.83,99.23,final,0,461.l.418123.t.9,461.l.418123.t.10,Alex,Emiliano
+15,1,Micah Parsons Green Bay Packer,121.34,Dylan's Definitive Team,99.26,Micah Parsons Green Bay Packer,99.45,92.77,final,1,461.l.418123.t.5,461.l.418123.t.2,Michael,Dylan
+15,2,Charles's Cool Team,164.6,Little Skeet-on-urboo,91.4,Charles's Cool Team,109.62,104.28,final,1,461.l.418123.t.1,461.l.418123.t.10,Charles,Emiliano
+15,3,Nacua Matata,163.08,Maybe F is for Fox,110.62,Nacua Matata,116.34,109.9,final,1,461.l.418123.t.6,461.l.418123.t.9,Cody,Alex
+15,4,Cookin' with Coleman,78.26,Hurts to be this good,93.86,Hurts to be this good,89.73,94.95,final,1,461.l.418123.t.11,461.l.418123.t.12,Colter,AJ
+16,1,Micah Parsons Green Bay Packer,103.78,TreVeyon My Wayward Son,128.8,TreVeyon My Wayward Son,108.08,107.93,final,1,461.l.418123.t.5,461.l.418123.t.4,Michael,Parker
+16,2,Charles's Cool Team,134.4,Morning Chubb,98.1,Charles's Cool Team,116.06,95.01,final,1,461.l.418123.t.1,461.l.418123.t.7,Charles,Sam
+16,3,Dylan's Definitive Team,87.88,Little Skeet-on-urboo,81.5,Dylan's Definitive Team,112.23,107.01,final,1,461.l.418123.t.2,461.l.418123.t.10,Dylan,Emiliano
+16,4,Farfanugin,104.8,Nacua Matata,166.88,Nacua Matata,112.01,116.33,final,1,461.l.418123.t.3,461.l.418123.t.6,Eric,Cody
+16,5,U Lack’n The Staminaaahh,103.44,Hurts to be this good,96.86,U Lack’n The Staminaaahh,108.9,99.66,final,1,461.l.418123.t.8,461.l.418123.t.12,Paul,AJ
+16,6,Maybe F is for Fox,132.98,Cookin' with Coleman,121.02,Maybe F is for Fox,105.92,109.18,final,1,461.l.418123.t.9,461.l.418123.t.11,Alex,Colter
+17,1,Charles's Cool Team,150.82,TreVeyon My Wayward Son,127.1,Charles's Cool Team,118.02,119.23,final,1,461.l.418123.t.1,461.l.418123.t.4,Charles,Parker
+17,2,Micah Parsons Green Bay Packer,64.94,Morning Chubb,106.08,Morning Chubb,105.12,104.98,final,1,461.l.418123.t.5,461.l.418123.t.7,Michael,Sam
+17,3,Farfanugin,75.2,Hurts to be this good,124.68,Hurts to be this good,107.61,103.1,final,1,461.l.418123.t.3,461.l.418123.t.12,Eric,AJ
+17,4,Nacua Matata,99.18,U Lack’n The Staminaaahh,120.94,U Lack’n The Staminaaahh,123.98,104.34,final,1,461.l.418123.t.6,461.l.418123.t.8,Cody,Paul

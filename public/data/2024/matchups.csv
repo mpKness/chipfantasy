@@ -1,0 +1,99 @@
+week,matchup_index,team1,team1_points,team2,team2_points,winner,team1_projected,team2_projected,status,is_playoffs,team1_key,team2_key,team1_manager,team2_manager
+1,1,Pablo Sanchez Fan Club,109.28,THE CRAZY EYES,128.22,THE CRAZY EYES,107.14,102.33,final,0,449.l.979792.t.5,449.l.979792.t.10,Michael,Emiliano
+1,2,Charles's Cool Team,116.38,Dylan's Definitive Team,86.4,Charles's Cool Team,102.01,104.04,final,0,449.l.979792.t.1,449.l.979792.t.2,Charles,Dylan
+1,3,Stroud Boys Stand By,120.26,Hurts to be this good,92.72,Stroud Boys Stand By,108.12,107.75,final,0,449.l.979792.t.3,449.l.979792.t.12,Eric,AJ
+1,4,Crème de la Cream Club,83.96,Cookin' with Coleman,122.96,Cookin' with Coleman,102.72,104.92,final,0,449.l.979792.t.4,449.l.979792.t.11,Parker,Colter
+1,5,McCaffeinated Purdy Boys,51.44,U Lack’n The Staminaaahh,101.44,U Lack’n The Staminaaahh,87.49,101.75,final,0,449.l.979792.t.6,449.l.979792.t.8,Cody,Paul
+1,6,Morning Chuba,116.58,Maybe F is for Fox,96.32,Morning Chuba,105.99,104.57,final,0,449.l.979792.t.7,449.l.979792.t.9,Sam,Alex
+2,1,Pablo Sanchez Fan Club,69.96,Charles's Cool Team,130.04,Charles's Cool Team,101.52,102.99,final,0,449.l.979792.t.5,449.l.979792.t.1,Michael,Charles
+2,2,Dylan's Definitive Team,88.08,McCaffeinated Purdy Boys,98.26,McCaffeinated Purdy Boys,106.71,94.01,final,0,449.l.979792.t.2,449.l.979792.t.6,Dylan,Cody
+2,3,Stroud Boys Stand By,89.6,Maybe F is for Fox,121.3,Maybe F is for Fox,104.84,103.78,final,0,449.l.979792.t.3,449.l.979792.t.9,Eric,Alex
+2,4,Crème de la Cream Club,94.7,THE CRAZY EYES,107.78,THE CRAZY EYES,101.46,103.68,final,0,449.l.979792.t.4,449.l.979792.t.10,Parker,Emiliano
+2,5,Morning Chuba,70.36,Cookin' with Coleman,66.02,Morning Chuba,107.34,92.73,final,0,449.l.979792.t.7,449.l.979792.t.11,Sam,Colter
+2,6,U Lack’n The Staminaaahh,171.44,Hurts to be this good,160.82,U Lack’n The Staminaaahh,105.11,104.96,final,0,449.l.979792.t.8,449.l.979792.t.12,Paul,AJ
+3,1,Pablo Sanchez Fan Club,94.68,McCaffeinated Purdy Boys,138.68,McCaffeinated Purdy Boys,101.79,99.29,final,0,449.l.979792.t.5,449.l.979792.t.6,Michael,Cody
+3,2,Charles's Cool Team,72.28,Crème de la Cream Club,93.32,Crème de la Cream Club,103.96,96.12,final,0,449.l.979792.t.1,449.l.979792.t.4,Charles,Parker
+3,3,Dylan's Definitive Team,132.96,Hurts to be this good,108.84,Dylan's Definitive Team,102.14,111.55,final,0,449.l.979792.t.2,449.l.979792.t.12,Dylan,AJ
+3,4,Stroud Boys Stand By,117.7,Morning Chuba,111.44,Stroud Boys Stand By,105.2,87.88,final,0,449.l.979792.t.3,449.l.979792.t.7,Eric,Sam
+3,5,U Lack’n The Staminaaahh,119.58,Maybe F is for Fox,109.94,U Lack’n The Staminaaahh,103.46,101.9,final,0,449.l.979792.t.8,449.l.979792.t.9,Paul,Alex
+3,6,THE CRAZY EYES,83.38,Cookin' with Coleman,87.06,Cookin' with Coleman,107.0,97.03,final,0,449.l.979792.t.10,449.l.979792.t.11,Emiliano,Colter
+4,1,Pablo Sanchez Fan Club,138.26,Hurts to be this good,89.62,Pablo Sanchez Fan Club,99.31,108.23,final,0,449.l.979792.t.5,449.l.979792.t.12,Michael,AJ
+4,2,Charles's Cool Team,68.28,THE CRAZY EYES,86.54,THE CRAZY EYES,94.72,98.08,final,0,449.l.979792.t.1,449.l.979792.t.10,Charles,Emiliano
+4,3,Dylan's Definitive Team,90.74,Maybe F is for Fox,118.7,Maybe F is for Fox,101.21,103.94,final,0,449.l.979792.t.2,449.l.979792.t.9,Dylan,Alex
+4,4,Stroud Boys Stand By,112.5,Cookin' with Coleman,105.48,Stroud Boys Stand By,100.46,91.25,final,0,449.l.979792.t.3,449.l.979792.t.11,Eric,Colter
+4,5,Crème de la Cream Club,123.86,McCaffeinated Purdy Boys,113.42,Crème de la Cream Club,92.25,92.51,final,0,449.l.979792.t.4,449.l.979792.t.6,Parker,Cody
+4,6,Morning Chuba,96.6,U Lack’n The Staminaaahh,118.7,U Lack’n The Staminaaahh,93.75,108.9,final,0,449.l.979792.t.7,449.l.979792.t.8,Sam,Paul
+5,1,Pablo Sanchez Fan Club,119.76,Maybe F is for Fox,99.36,Pablo Sanchez Fan Club,97.63,100.87,final,0,449.l.979792.t.5,449.l.979792.t.9,Michael,Alex
+5,2,Charles's Cool Team,93.9,Cookin' with Coleman,152.58,Cookin' with Coleman,95.7,93.19,final,0,449.l.979792.t.1,449.l.979792.t.11,Charles,Colter
+5,3,Dylan's Definitive Team,77.28,Morning Chuba,77.14,Dylan's Definitive Team,83.2,93.9,final,0,449.l.979792.t.2,449.l.979792.t.7,Dylan,Sam
+5,4,Stroud Boys Stand By,119.04,U Lack’n The Staminaaahh,104.94,Stroud Boys Stand By,94.62,93.66,final,0,449.l.979792.t.3,449.l.979792.t.8,Eric,Paul
+5,5,Crème de la Cream Club,109.34,Hurts to be this good,77.56,Crème de la Cream Club,100.74,101.57,final,0,449.l.979792.t.4,449.l.979792.t.12,Parker,AJ
+5,6,McCaffeinated Purdy Boys,94.06,THE CRAZY EYES,143.42,THE CRAZY EYES,94.98,95.53,final,0,449.l.979792.t.6,449.l.979792.t.10,Cody,Emiliano
+6,1,Pablo Sanchez Fan Club,103.02,Morning Chuba,99.0,Pablo Sanchez Fan Club,89.74,97.45,final,0,449.l.979792.t.5,449.l.979792.t.7,Michael,Sam
+6,2,Charles's Cool Team,123.06,McCaffeinated Purdy Boys,96.8,Charles's Cool Team,99.09,91.16,final,0,449.l.979792.t.1,449.l.979792.t.6,Charles,Cody
+6,3,Dylan's Definitive Team,105.72,Stroud Boys Stand By,98.58,Dylan's Definitive Team,92.67,99.25,final,0,449.l.979792.t.2,449.l.979792.t.3,Dylan,Eric
+6,4,Crème de la Cream Club,91.7,Maybe F is for Fox,76.3,Crème de la Cream Club,102.73,95.25,final,0,449.l.979792.t.4,449.l.979792.t.9,Parker,Alex
+6,5,U Lack’n The Staminaaahh,91.68,Cookin' with Coleman,129.42,Cookin' with Coleman,96.01,110.51,final,0,449.l.979792.t.8,449.l.979792.t.11,Paul,Colter
+6,6,THE CRAZY EYES,99.72,Hurts to be this good,96.36,THE CRAZY EYES,88.36,106.22,final,0,449.l.979792.t.10,449.l.979792.t.12,Emiliano,AJ
+7,1,Pablo Sanchez Fan Club,111.3,Stroud Boys Stand By,112.24,Stroud Boys Stand By,92.91,102.27,final,0,449.l.979792.t.5,449.l.979792.t.3,Michael,Eric
+7,2,Charles's Cool Team,107.5,Hurts to be this good,117.96,Hurts to be this good,102.13,107.19,final,0,449.l.979792.t.1,449.l.979792.t.12,Charles,AJ
+7,3,Dylan's Definitive Team,86.3,U Lack’n The Staminaaahh,79.68,Dylan's Definitive Team,100.51,99.81,final,0,449.l.979792.t.2,449.l.979792.t.8,Dylan,Paul
+7,4,Crème de la Cream Club,128.6,Morning Chuba,91.44,Crème de la Cream Club,96.61,94.67,final,0,449.l.979792.t.4,449.l.979792.t.7,Parker,Sam
+7,5,McCaffeinated Purdy Boys,88.38,Cookin' with Coleman,127.24,Cookin' with Coleman,101.13,110.92,final,0,449.l.979792.t.6,449.l.979792.t.11,Cody,Colter
+7,6,Maybe F is for Fox,135.36,THE CRAZY EYES,100.54,Maybe F is for Fox,103.14,100.81,final,0,449.l.979792.t.9,449.l.979792.t.10,Alex,Emiliano
+8,1,Pablo Sanchez Fan Club,106.84,U Lack’n The Staminaaahh,138.2,U Lack’n The Staminaaahh,104.25,103.03,final,0,449.l.979792.t.5,449.l.979792.t.8,Michael,Paul
+8,2,Charles's Cool Team,126.58,Maybe F is for Fox,110.8,Charles's Cool Team,98.76,103.46,final,0,449.l.979792.t.1,449.l.979792.t.9,Charles,Alex
+8,3,Dylan's Definitive Team,131.4,Cookin' with Coleman,119.66,Dylan's Definitive Team,110.48,112.48,final,0,449.l.979792.t.2,449.l.979792.t.11,Dylan,Colter
+8,4,Stroud Boys Stand By,116.1,Crème de la Cream Club,94.76,Stroud Boys Stand By,104.21,102.62,final,0,449.l.979792.t.3,449.l.979792.t.4,Eric,Parker
+8,5,McCaffeinated Purdy Boys,99.4,Hurts to be this good,122.34,Hurts to be this good,104.91,104.05,final,0,449.l.979792.t.6,449.l.979792.t.12,Cody,AJ
+8,6,Morning Chuba,102.72,THE CRAZY EYES,119.86,THE CRAZY EYES,97.62,102.13,final,0,449.l.979792.t.7,449.l.979792.t.10,Sam,Emiliano
+9,1,Pablo Sanchez Fan Club,79.48,Dylan's Definitive Team,123.12,Dylan's Definitive Team,108.81,114.91,final,0,449.l.979792.t.5,449.l.979792.t.2,Michael,Dylan
+9,2,Charles's Cool Team,71.86,Morning Chuba,106.7,Morning Chuba,90.91,95.63,final,0,449.l.979792.t.1,449.l.979792.t.7,Charles,Sam
+9,3,Stroud Boys Stand By,136.14,THE CRAZY EYES,128.6,Stroud Boys Stand By,102.61,107.91,final,0,449.l.979792.t.3,449.l.979792.t.10,Eric,Emiliano
+9,4,Crème de la Cream Club,87.52,U Lack’n The Staminaaahh,97.12,U Lack’n The Staminaaahh,89.43,101.36,final,0,449.l.979792.t.4,449.l.979792.t.8,Parker,Paul
+9,5,McCaffeinated Purdy Boys,97.54,Maybe F is for Fox,97.3,McCaffeinated Purdy Boys,102.3,105.04,final,0,449.l.979792.t.6,449.l.979792.t.9,Cody,Alex
+9,6,Cookin' with Coleman,118.44,Hurts to be this good,157.1,Hurts to be this good,113.48,107.94,final,0,449.l.979792.t.11,449.l.979792.t.12,Colter,AJ
+10,1,Pablo Sanchez Fan Club,98.84,Cookin' with Coleman,153.12,Cookin' with Coleman,103.56,103.99,final,0,449.l.979792.t.5,449.l.979792.t.11,Michael,Colter
+10,2,Charles's Cool Team,101.54,Stroud Boys Stand By,80.0,Charles's Cool Team,99.73,96.8,final,0,449.l.979792.t.1,449.l.979792.t.3,Charles,Eric
+10,3,Dylan's Definitive Team,100.1,Crème de la Cream Club,99.54,Dylan's Definitive Team,110.4,86.24,final,0,449.l.979792.t.2,449.l.979792.t.4,Dylan,Parker
+10,4,McCaffeinated Purdy Boys,109.22,Morning Chuba,108.1,McCaffeinated Purdy Boys,112.84,98.11,final,0,449.l.979792.t.6,449.l.979792.t.7,Cody,Sam
+10,5,U Lack’n The Staminaaahh,94.04,THE CRAZY EYES,85.7,U Lack’n The Staminaaahh,111.03,107.01,final,0,449.l.979792.t.8,449.l.979792.t.10,Paul,Emiliano
+10,6,Maybe F is for Fox,104.62,Hurts to be this good,125.78,Hurts to be this good,106.05,108.29,final,0,449.l.979792.t.9,449.l.979792.t.12,Alex,AJ
+11,1,Pablo Sanchez Fan Club,103.94,Crème de la Cream Club,122.08,Crème de la Cream Club,101.63,91.69,final,0,449.l.979792.t.5,449.l.979792.t.4,Michael,Parker
+11,2,Charles's Cool Team,133.72,U Lack’n The Staminaaahh,112.84,Charles's Cool Team,90.06,94.23,final,0,449.l.979792.t.1,449.l.979792.t.8,Charles,Paul
+11,3,Dylan's Definitive Team,111.08,THE CRAZY EYES,114.38,THE CRAZY EYES,97.91,102.12,final,0,449.l.979792.t.2,449.l.979792.t.10,Dylan,Emiliano
+11,4,Stroud Boys Stand By,107.38,McCaffeinated Purdy Boys,85.56,Stroud Boys Stand By,108.81,110.2,final,0,449.l.979792.t.3,449.l.979792.t.6,Eric,Cody
+11,5,Morning Chuba,97.78,Hurts to be this good,119.64,Hurts to be this good,87.12,108.24,final,0,449.l.979792.t.7,449.l.979792.t.12,Sam,AJ
+11,6,Maybe F is for Fox,92.6,Cookin' with Coleman,151.04,Cookin' with Coleman,96.44,109.09,final,0,449.l.979792.t.9,449.l.979792.t.11,Alex,Colter
+12,1,Pablo Sanchez Fan Club,105.62,THE CRAZY EYES,77.68,Pablo Sanchez Fan Club,99.68,91.09,final,0,449.l.979792.t.5,449.l.979792.t.10,Michael,Emiliano
+12,2,Charles's Cool Team,97.9,Dylan's Definitive Team,95.48,Charles's Cool Team,88.48,103.62,final,0,449.l.979792.t.1,449.l.979792.t.2,Charles,Dylan
+12,3,Stroud Boys Stand By,146.58,Hurts to be this good,66.46,Stroud Boys Stand By,109.57,61.37,final,0,449.l.979792.t.3,449.l.979792.t.12,Eric,AJ
+12,4,Crème de la Cream Club,105.32,Cookin' with Coleman,111.18,Cookin' with Coleman,89.21,101.01,final,0,449.l.979792.t.4,449.l.979792.t.11,Parker,Colter
+12,5,McCaffeinated Purdy Boys,130.32,U Lack’n The Staminaaahh,111.36,McCaffeinated Purdy Boys,108.18,106.03,final,0,449.l.979792.t.6,449.l.979792.t.8,Cody,Paul
+12,6,Morning Chuba,149.7,Maybe F is for Fox,105.22,Morning Chuba,93.7,95.55,final,0,449.l.979792.t.7,449.l.979792.t.9,Sam,Alex
+13,1,Pablo Sanchez Fan Club,93.26,Charles's Cool Team,95.9,Charles's Cool Team,106.14,99.3,final,0,449.l.979792.t.5,449.l.979792.t.1,Michael,Charles
+13,2,Dylan's Definitive Team,118.1,McCaffeinated Purdy Boys,111.08,Dylan's Definitive Team,104.84,112.14,final,0,449.l.979792.t.2,449.l.979792.t.6,Dylan,Cody
+13,3,Stroud Boys Stand By,102.28,Maybe F is for Fox,111.22,Maybe F is for Fox,111.15,102.73,final,0,449.l.979792.t.3,449.l.979792.t.9,Eric,Alex
+13,4,Crème de la Cream Club,89.2,THE CRAZY EYES,132.18,THE CRAZY EYES,99.17,103.79,final,0,449.l.979792.t.4,449.l.979792.t.10,Parker,Emiliano
+13,5,Morning Chuba,108.82,Cookin' with Coleman,141.26,Cookin' with Coleman,100.6,111.47,final,0,449.l.979792.t.7,449.l.979792.t.11,Sam,Colter
+13,6,U Lack’n The Staminaaahh,112.04,Hurts to be this good,123.72,Hurts to be this good,112.27,114.41,final,0,449.l.979792.t.8,449.l.979792.t.12,Paul,AJ
+14,1,Pablo Sanchez Fan Club,126.84,McCaffeinated Purdy Boys,127.42,McCaffeinated Purdy Boys,101.23,100.81,final,0,449.l.979792.t.5,449.l.979792.t.6,Michael,Cody
+14,2,Charles's Cool Team,90.66,Crème de la Cream Club,94.9,Crème de la Cream Club,88.87,96.42,final,0,449.l.979792.t.1,449.l.979792.t.4,Charles,Parker
+14,3,Dylan's Definitive Team,78.94,Hurts to be this good,111.12,Hurts to be this good,72.42,107.57,final,0,449.l.979792.t.2,449.l.979792.t.12,Dylan,AJ
+14,4,Stroud Boys Stand By,137.48,Morning Chuba,144.48,Morning Chuba,104.95,98.53,final,0,449.l.979792.t.3,449.l.979792.t.7,Eric,Sam
+14,5,U Lack’n The Staminaaahh,129.8,Maybe F is for Fox,147.1,Maybe F is for Fox,113.67,97.13,final,0,449.l.979792.t.8,449.l.979792.t.9,Paul,Alex
+14,6,THE CRAZY EYES,89.76,Cookin' with Coleman,129.66,Cookin' with Coleman,93.16,108.51,final,0,449.l.979792.t.10,449.l.979792.t.11,Emiliano,Colter
+15,1,Charles's Cool Team,92.86,Dylan's Definitive Team,73.54,Charles's Cool Team,103.25,104.96,final,1,449.l.979792.t.1,449.l.979792.t.2,Charles,Dylan
+15,2,U Lack’n The Staminaaahh,135.36,THE CRAZY EYES,119.6,U Lack’n The Staminaaahh,114.93,103.45,final,1,449.l.979792.t.8,449.l.979792.t.10,Paul,Emiliano
+15,3,Pablo Sanchez Fan Club,111.56,McCaffeinated Purdy Boys,140.5,McCaffeinated Purdy Boys,103.73,107.24,final,1,449.l.979792.t.5,449.l.979792.t.6,Michael,Cody
+15,4,Morning Chuba,97.18,Maybe F is for Fox,114.1,Maybe F is for Fox,104.02,109.04,final,1,449.l.979792.t.7,449.l.979792.t.9,Sam,Alex
+16,1,Charles's Cool Team,95.18,Stroud Boys Stand By,110.54,Stroud Boys Stand By,105.42,111.79,final,1,449.l.979792.t.1,449.l.979792.t.3,Charles,Eric
+16,2,U Lack’n The Staminaaahh,123.8,Cookin' with Coleman,121.08,U Lack’n The Staminaaahh,112.44,119.54,final,1,449.l.979792.t.8,449.l.979792.t.11,Paul,Colter
+16,3,Pablo Sanchez Fan Club,106.48,Morning Chuba,127.06,Morning Chuba,107.51,105.37,final,1,449.l.979792.t.5,449.l.979792.t.7,Michael,Sam
+16,4,Dylan's Definitive Team,134.1,THE CRAZY EYES,105.08,Dylan's Definitive Team,104.01,99.74,final,1,449.l.979792.t.2,449.l.979792.t.10,Dylan,Emiliano
+16,5,Crème de la Cream Club,89.32,McCaffeinated Purdy Boys,112.36,McCaffeinated Purdy Boys,96.61,102.34,final,1,449.l.979792.t.4,449.l.979792.t.6,Parker,Cody
+16,6,Maybe F is for Fox,133.5,Hurts to be this good,91.44,Maybe F is for Fox,106.45,97.47,final,1,449.l.979792.t.9,449.l.979792.t.12,Alex,AJ
+17,1,Stroud Boys Stand By,105.28,U Lack’n The Staminaaahh,125.46,U Lack’n The Staminaaahh,109.37,108.47,final,1,449.l.979792.t.3,449.l.979792.t.8,Eric,Paul
+17,2,Charles's Cool Team,99.64,Cookin' with Coleman,108.48,Cookin' with Coleman,102.01,108.01,final,1,449.l.979792.t.1,449.l.979792.t.11,Charles,Colter
+17,3,Crème de la Cream Club,111.66,Hurts to be this good,108.52,Crème de la Cream Club,96.21,93.85,final,1,449.l.979792.t.4,449.l.979792.t.12,Parker,AJ
+17,4,McCaffeinated Purdy Boys,107.54,Maybe F is for Fox,107.76,Maybe F is for Fox,107.45,108.62,final,1,449.l.979792.t.6,449.l.979792.t.9,Cody,Alex

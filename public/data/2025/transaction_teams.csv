@@ -1,0 +1,13 @@
+rank,team,total_value,pickup_value,drop_cost,trade_value,transactions,adds,drops,trades,pickup_started_points,pickup_weeks_started,best_move,worst_move
+1,TreVeyon My Wayward Son,56.3,75.0,-45.9,27.2,70,56,54,2,468.4,45,"added Rico Dowdle wk5 (6 starts, 103.9 pts, +44)","added Harold Fannin Jr. wk2 (4 starts, 24.1 pts, -9)"
+2,Charles's Cool Team,39.7,87.7,-48.0,0,44,44,44,0,479.8,39,"added Michael Wilson wk11 (5 starts, 92 pts, +42)","dropped Jason Myers wk6 (4 starts, 61 pts, to Morning Chubb, -28)"
+3,Nacua Matata,12.7,5.7,0.0,7.0,10,8,9,1,30.4,3,"added Andy Borregales wk12 (1 starts, 18 pts, +10)","added Juwan Johnson wk2 (2 starts, 12.4 pts, -4)"
+4,Maybe F is for Fox,6.0,20.6,-14.6,0,18,18,18,0,427.8,32,"added Matthew Stafford wk4 (12 starts, 269.2 pts, +49)","added Chig Okonkwo wk4 (4 starts, 15.3 pts, -18)"
+5,Morning Chubb,3.3,8.9,-5.7,0,7,7,7,0,76.6,8,"added Jason Myers wk10 (4 starts, 61 pts, +28)","added Cade Otton wk2 (3 starts, 11.3 pts, -14)"
+6,Dylan's Definitive Team,-13.8,-13.8,0.0,0,9,9,9,0,174.2,20,"added Evan McPherson wk1 (11 starts, 97 pts, +7)","added Hassan Haskins wk6 (1 starts, 2.8 pts, -7)"
+7,Farfanugin,-31.4,-31.4,0.0,0,45,44,44,0,389.2,44,"added Jaxson Dart wk9 (2 starts, 53.52 pts, +17)","added Woody Marks wk5 (6 starts, 38.4 pts, -22)"
+8,Hurts to be this good,-49.1,-48.2,-0.8,0,8,8,8,0,189.8,28,"added Jake Bates wk9 (9 starts, 79 pts, +5)","added Jerry Jeudy wk8 (3 starts, 6.5 pts, -24)"
+9,Cookin' with Coleman,-78.9,-74.4,-4.5,0,28,23,24,0,416.9,41,"added Kenny Gainwell wk5 (5 starts, 61.5 pts, +11)","added Quentin Johnston wk2 (12 starts, 84.7 pts, -36)"
+10,Little Skeet-on-urboo,-86.6,-24.4,-62.2,0,37,33,33,0,496.1,47,"added Jake Ferguson wk3 (12 starts, 119.3 pts, +20)","dropped Trevor Lawrence wk8 (4 starts, 107.92 pts, to Charles's Cool Team, -34)"
+11,U Lack’n The Staminaaahh,-130.0,-66.3,-63.7,0,21,20,20,0,124.3,16,"added Mark Andrews wk9 (1 starts, 8.9 pts, +1)","dropped Rico Dowdle wk3 (6 starts, 103.9 pts, to TreVeyon My Wayward Son, -44)"
+12,Micah Parsons Green Bay Packer,-161.4,-59.4,-67.8,-34.2,19,17,18,1,212.4,29,"added Eddy Pineiro wk6 (6 starts, 55 pts, +6)","added Daniel Carlson wk12 (4 starts, 13 pts, -20)"

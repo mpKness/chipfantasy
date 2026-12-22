@@ -1,0 +1,169 @@
+week,team_name,opponent_name,points,opponent_points,result,optimal_points,points_left,lineup_efficiency,lost_to_lineup,all_play_wins,all_play_losses,week_rank,worst_call,worst_call_points,benched_player,benched_points,started_player,started_points,slot,best_lineup_points,best_lineup_result,opponent_optimal,both_best_result
+1,Charles's Cool Team,Micah Parsons Green Bay Packer,97.42,99.72,L,118.32,20.9,82.3,1,6,5,6,Started Kyler Murray (18.32) over Justin Herbert (27.92),9.6,Justin Herbert,27.92,Kyler Murray,18.32,QB,118.32,W,105.6,W
+1,Cookin' with Coleman,Nacua Matata,105.72,93.44,W,120.92,15.2,87.4,0,9,2,3,Started Tyreek Hill (6) over Keon Coleman (21.2),15.2,Keon Coleman,21.2,Tyreek Hill,6.0,WR,120.92,W,108.0,W
+1,Dylan's Definitive Team,Little Skeet-on-urboo,93.22,87.42,W,113.12,19.9,82.4,0,4,7,8,Started Josh Downs (2.2) over Javonte Williams (19.4),17.2,Javonte Williams,19.4,Josh Downs,2.2,W/R/T,113.12,W,98.92,W
+1,Farfanugin,TreVeyon My Wayward Son,101.28,81.58,W,109.88,8.6,92.2,0,8,3,4,Started Jahmyr Gibbs (10) over Travis Etienne Jr. (17.1),7.1,Travis Etienne Jr.,17.1,Jahmyr Gibbs,10.0,RB,109.88,W,96.88,W
+1,Hurts to be this good,Maybe F is for Fox,121.58,72.78,W,134.48,12.9,90.4,0,10,1,2,Started Mike Evans (7.6) over Keenan Allen (16.3),8.7,Keenan Allen,16.3,Mike Evans,7.6,WR,134.48,W,100.92,W
+1,Little Skeet-on-urboo,Dylan's Definitive Team,87.42,93.22,L,98.92,11.5,88.4,1,3,8,9,Started Mark Andrews (1) over Jonnu Smith (10),9.0,Jonnu Smith,10.0,Mark Andrews,1.0,TE,98.92,W,113.12,L
+1,Maybe F is for Fox,Hurts to be this good,72.78,121.58,L,100.92,28.14,72.1,0,0,11,12,Started Xavier Worthy (0) over Jayden Reed (12),12.0,Jayden Reed,12.0,Xavier Worthy,0.0,WR,100.92,L,134.48,L
+1,Micah Parsons Green Bay Packer,Charles's Cool Team,99.72,97.42,W,105.6,5.88,94.4,0,7,4,5,Started Jordan Love (15.92) over Caleb Williams (24.2),8.28,Caleb Williams,24.2,Jordan Love,15.92,QB,105.6,W,118.32,L
+1,Morning Chubb,U Lack’n The Staminaaahh,123.06,75.86,W,136.96,13.9,89.9,0,11,0,1,Started DK Metcalf (10.3) over Michael Pittman Jr. (17),6.7,Michael Pittman Jr.,17.0,DK Metcalf,10.3,W/R/T,136.96,W,98.26,W
+1,Nacua Matata,Cookin' with Coleman,93.44,105.72,L,108.0,14.56,86.5,1,5,6,7,Started T.J. Hockenson (3) over Kyle Pitts Sr. (9.4),6.4,Kyle Pitts Sr.,9.4,T.J. Hockenson,3.0,TE,108.0,W,120.92,L
+1,TreVeyon My Wayward Son,Farfanugin,81.58,101.28,L,96.88,15.3,84.2,0,2,9,10,Started Ja'Marr Chase (3.6) over Rome Odunze (12.7),9.1,Rome Odunze,12.7,Ja'Marr Chase,3.6,WR,96.88,L,109.88,L
+1,U Lack’n The Staminaaahh,Morning Chubb,75.86,123.06,L,98.26,22.4,77.2,0,1,10,11,Started A.J. Brown (1.3) over Hollywood Brown (14.9),13.6,Hollywood Brown,14.9,A.J. Brown,1.3,WR,98.26,L,136.96,L
+2,Charles's Cool Team,Morning Chubb,101.8,80.12,W,121.28,19.48,83.9,0,5,6,7,Started Omarion Hampton (3) over Rhamondre Stevenson (18.7),15.7,Rhamondre Stevenson,18.7,Omarion Hampton,3.0,RB,121.28,W,104.02,W
+2,Cookin' with Coleman,Micah Parsons Green Bay Packer,88.4,139.68,L,96.0,7.6,92.1,0,3,8,9,Started DJ Moore (7.1) over Quentin Johnston (14.4),7.3,Quentin Johnston,14.4,DJ Moore,7.1,WR,96.0,L,139.68,L
+2,Dylan's Definitive Team,Nacua Matata,128.28,110.64,W,136.38,8.1,94.1,0,9,2,3,Started Tyler Warren (9.9) over Zach Ertz (15.4),5.5,Zach Ertz,15.4,Tyler Warren,9.9,TE,136.38,W,148.26,L
+2,Farfanugin,Little Skeet-on-urboo,102.44,81.84,W,108.44,6.0,94.5,0,6,5,6,Started Courtland Sutton (1.1) over Jerry Jeudy (7.1),6.0,Jerry Jeudy,7.1,Courtland Sutton,1.1,WR,108.44,W,121.44,L
+2,Hurts to be this good,U Lack’n The Staminaaahh,88.3,109.4,L,116.24,27.94,76.0,1,2,9,10,Started Drake London (4.4) over Keenan Allen (14.6),10.2,Keenan Allen,14.6,Drake London,4.4,WR,116.24,W,127.4,L
+2,Little Skeet-on-urboo,Farfanugin,81.84,102.44,L,121.44,39.6,67.4,1,1,10,11,Started Joe Burrow (7.04) over Trevor Lawrence (21.24),14.2,Trevor Lawrence,21.24,Joe Burrow,7.04,QB,121.44,W,108.44,W
+2,Maybe F is for Fox,TreVeyon My Wayward Son,90.88,150.0,L,90.88,0.0,100.0,0,4,7,8,,,,,,,,90.88,L,171.7,L
+2,Micah Parsons Green Bay Packer,Cookin' with Coleman,139.68,88.4,W,139.68,0.0,100.0,0,10,1,2,Started Sam LaPorta (4.1) over Dalton Schultz (4.4),0.3,Dalton Schultz,4.4,Sam LaPorta,4.1,TE,139.68,W,96.0,W
+2,Morning Chubb,Charles's Cool Team,80.12,101.8,L,104.02,23.9,77.0,1,0,11,12,Started Isiah Pacheco (3.4) over Nick Chubb (14.2),10.8,Nick Chubb,14.2,Isiah Pacheco,3.4,RB,104.02,W,121.28,L
+2,Nacua Matata,Dylan's Definitive Team,110.64,128.28,L,148.26,37.62,74.6,1,8,3,4,Started Bo Nix (21.24) over Jared Goff (33.96),12.72,Jared Goff,33.96,Bo Nix,21.24,QB,148.26,W,136.38,W
+2,TreVeyon My Wayward Son,Maybe F is for Fox,150.0,90.88,W,171.7,21.7,87.4,0,11,0,1,Started Deebo Samuel Sr. (13.9) over Rome Odunze (28.3),14.4,Rome Odunze,28.3,Deebo Samuel Sr.,13.9,W/R/T,171.7,W,90.88,W
+2,U Lack’n The Staminaaahh,Hurts to be this good,109.4,88.3,W,127.4,18.0,85.9,0,7,4,5,Started A.J. Brown (5.2) over Jauan Jennings (17.4),12.2,Jauan Jennings,17.4,A.J. Brown,5.2,WR,127.4,W,116.24,W
+3,Charles's Cool Team,U Lack’n The Staminaaahh,112.36,120.42,L,127.9,15.54,87.8,1,7,4,5,Started Rhamondre Stevenson (3.1) over DeVonta Smith (16),12.9,DeVonta Smith,16.0,Rhamondre Stevenson,3.1,W/R/T,127.9,W,138.32,L
+3,Cookin' with Coleman,Morning Chubb,108.02,146.52,L,121.32,13.3,89.0,0,6,5,6,Started Keon Coleman (3.5) over Ricky Pearsall (15.7),12.2,Ricky Pearsall,15.7,Keon Coleman,3.5,W/R/T,121.32,L,152.32,L
+3,Dylan's Definitive Team,Micah Parsons Green Bay Packer,79.96,78.22,W,82.16,2.2,97.3,0,3,8,9,Started Wan'Dale Robinson (3.1) over Zach Ertz (5.3),2.2,Zach Ertz,5.3,Wan'Dale Robinson,3.1,W/R/T,82.16,W,96.92,L
+3,Farfanugin,Nacua Matata,112.94,89.72,W,119.74,6.8,94.3,0,8,3,4,Started Tucker Kraft (4.4) over Dallas Goedert (9.8),5.4,Dallas Goedert,9.8,Tucker Kraft,4.4,TE,119.74,W,114.42,W
+3,Hurts to be this good,TreVeyon My Wayward Son,78.94,106.32,L,97.62,18.68,80.9,0,2,9,10,Started Zay Flowers (2.3) over Keenan Allen (16),13.7,Keenan Allen,16.0,Zay Flowers,2.3,W/R/T,97.62,L,108.82,L
+3,Little Skeet-on-urboo,Maybe F is for Fox,117.18,77.2,W,126.68,9.5,92.5,0,9,2,3,Started Jake Ferguson (14.7) over Mark Andrews (24.1),9.4,Mark Andrews,24.1,Jake Ferguson,14.7,TE,126.68,W,80.1,W
+3,Maybe F is for Fox,Little Skeet-on-urboo,77.2,117.18,L,80.1,2.9,96.4,0,0,11,12,Started Jacory Croskey-Merritt (9.6) over Khalil Shakir (12.5),2.9,Khalil Shakir,12.5,Jacory Croskey-Merritt,9.6,W/R/T,80.1,L,126.68,L
+3,Micah Parsons Green Bay Packer,Dylan's Definitive Team,78.22,79.96,L,96.92,18.7,80.7,1,1,10,11,Started Jordan Love (12.12) over Caleb Williams (29.12),17.0,Caleb Williams,29.12,Jordan Love,12.12,QB,96.92,W,82.16,W
+3,Morning Chubb,Cookin' with Coleman,146.52,108.02,W,152.32,5.8,96.2,0,11,0,1,Started DK Metcalf (10.7) over Michael Pittman Jr. (16.3),5.6,Michael Pittman Jr.,16.3,DK Metcalf,10.7,W/R/T,152.32,W,121.32,W
+3,Nacua Matata,Farfanugin,89.72,112.94,L,114.42,24.7,78.4,1,4,7,8,Started CeeDee Lamb (0) over Chris Olave (10.7),10.7,Chris Olave,10.7,CeeDee Lamb,0.0,WR,114.42,W,119.74,L
+3,TreVeyon My Wayward Son,Hurts to be this good,106.32,78.94,W,108.82,2.5,97.7,0,5,6,7,Started Deebo Samuel Sr. (3.9) over Ja'Marr Chase (6.4),2.5,Ja'Marr Chase,6.4,Deebo Samuel Sr.,3.9,W/R/T,108.82,W,97.62,W
+3,U Lack’n The Staminaaahh,Charles's Cool Team,120.42,112.36,W,138.32,17.9,87.1,0,10,1,2,Started Stefon Diggs (3.8) over Rashod Bateman (14.8),11.0,Rashod Bateman,14.8,Stefon Diggs,3.8,WR,138.32,W,127.9,W
+4,Charles's Cool Team,Hurts to be this good,125.82,125.56,W,152.3,26.48,82.6,0,7,4,5,Started DeVonta Smith (3.9) over Romeo Doubs (26.8),22.9,Romeo Doubs,26.8,DeVonta Smith,3.9,W/R/T,152.3,W,139.96,W
+4,Cookin' with Coleman,U Lack’n The Staminaaahh,94.58,58.08,W,95.48,0.9,99.1,0,2,9,10,Started Ricky Pearsall (6.6) over Troy Franklin (7.5),0.9,Troy Franklin,7.5,Ricky Pearsall,6.6,W/R/T,95.48,W,82.68,W
+4,Dylan's Definitive Team,Morning Chubb,114.8,145.36,L,118.3,3.5,97.0,0,5,6,7,Started Ladd McConkey (1.6) over Wan'Dale Robinson (2.9),1.3,Wan'Dale Robinson,2.9,Ladd McConkey,1.6,WR,118.3,L,151.56,L
+4,Farfanugin,Micah Parsons Green Bay Packer,109.8,134.08,L,109.8,0.0,100.0,0,4,7,8,,,,,,,,109.8,L,134.08,L
+4,Hurts to be this good,Charles's Cool Team,125.56,125.82,L,139.96,14.4,89.7,1,6,5,6,Started Keenan Allen (6.2) over D'Andre Swift (14),7.8,D'Andre Swift,14.0,Keenan Allen,6.2,W/R/T,139.96,W,152.3,L
+4,Little Skeet-on-urboo,TreVeyon My Wayward Son,133.96,94.22,W,133.96,0.0,100.0,0,8,3,4,,,,,,,,133.96,W,118.82,W
+4,Maybe F is for Fox,Nacua Matata,136.9,108.14,W,142.4,5.5,96.1,0,10,1,2,Started Nico Collins (9.9) over Khalil Shakir (15.4),5.5,Khalil Shakir,15.4,Nico Collins,9.9,WR,142.4,W,119.34,W
+4,Micah Parsons Green Bay Packer,Farfanugin,134.08,109.8,W,134.08,0.0,100.0,0,9,2,3,Started Malik Nabers (3) over Tee Higgins (4.7),1.7,Tee Higgins,4.7,Malik Nabers,3.0,WR,134.08,W,109.8,W
+4,Morning Chubb,Dylan's Definitive Team,145.36,114.8,W,151.56,6.2,95.9,0,11,0,1,Started Nick Chubb (7.2) over Isiah Pacheco (11.8),4.6,Isiah Pacheco,11.8,Nick Chubb,7.2,RB,151.56,W,118.3,W
+4,Nacua Matata,Maybe F is for Fox,108.14,136.9,L,119.34,11.2,90.6,0,3,8,9,Started Juwan Johnson (4.3) over Kyle Pitts Sr. (15.5),11.2,Kyle Pitts Sr.,15.5,Juwan Johnson,4.3,TE,119.34,L,142.4,L
+4,TreVeyon My Wayward Son,Little Skeet-on-urboo,94.22,133.96,L,118.82,24.6,79.3,0,1,10,11,Started Ja'Marr Chase (4.8) over George Pickens (29.4),24.6,George Pickens,29.4,Ja'Marr Chase,4.8,WR,118.82,L,133.96,L
+4,U Lack’n The Staminaaahh,Cookin' with Coleman,58.08,94.58,L,82.68,24.6,70.2,0,0,11,12,Started A.J. Brown (1.7) over Stefon Diggs (13.1),11.4,Stefon Diggs,13.1,A.J. Brown,1.7,WR,82.68,L,95.48,L
+5,Charles's Cool Team,Cookin' with Coleman,89.5,87.54,W,100.94,11.44,88.7,0,2,9,10,Started Trey McBride (6.6) over Darren Waller (16.3),9.7,Darren Waller,16.3,Trey McBride,6.6,TE,100.94,W,87.54,W
+5,Cookin' with Coleman,Charles's Cool Team,87.54,89.5,L,87.54,0.0,100.0,0,0,11,12,,,,,,,,87.54,L,100.94,L
+5,Dylan's Definitive Team,U Lack’n The Staminaaahh,130.02,89.04,W,132.72,2.7,98.0,0,9,2,3,Started Wan'Dale Robinson (5.7) over Josh Downs (8.4),2.7,Josh Downs,8.4,Wan'Dale Robinson,5.7,W/R/T,132.72,W,100.44,W
+5,Farfanugin,Morning Chubb,98.5,119.72,L,102.2,3.7,96.4,0,5,6,7,Started Woody Marks (2.4) over Emari Demercado (6.1),3.7,Emari Demercado,6.1,Woody Marks,2.4,W/R/T,102.2,L,124.22,L
+5,Hurts to be this good,Little Skeet-on-urboo,96.78,135.94,L,104.38,7.6,92.7,0,4,7,8,Started Jordan Addison (12.6) over David Njoku (15.7),3.1,David Njoku,15.7,Jordan Addison,12.6,W/R/T,104.38,L,141.94,L
+5,Little Skeet-on-urboo,Hurts to be this good,135.94,96.78,W,141.94,6.0,95.8,0,10,1,2,Started Giants (1) over Broncos (7),6.0,Broncos,7.0,Giants,1.0,DEF,141.94,W,104.38,W
+5,Maybe F is for Fox,Micah Parsons Green Bay Packer,116.76,95.08,W,117.12,0.36,99.7,0,6,5,6,Started Matthew Stafford (25.56) over Justin Fields (25.92),0.36,Justin Fields,25.92,Matthew Stafford,25.56,QB,117.12,W,108.08,W
+5,Micah Parsons Green Bay Packer,Maybe F is for Fox,95.08,116.76,L,108.08,13.0,88.0,0,3,8,9,Started Darius Slayton (2.6) over Calvin Ridley (15.6),13.0,Calvin Ridley,15.6,Darius Slayton,2.6,WR,108.08,L,117.12,L
+5,Morning Chubb,Farfanugin,119.72,98.5,W,124.22,4.5,96.4,0,7,4,5,Started Hunter Henry (5.6) over Cade Otton (10.1),4.5,Cade Otton,10.1,Hunter Henry,5.6,TE,124.22,W,102.2,W
+5,Nacua Matata,TreVeyon My Wayward Son,120.08,153.72,L,134.22,14.14,89.5,0,8,3,4,Started Chris Olave (9.4) over Rashid Shaheed (19.4),10.0,Rashid Shaheed,19.4,Chris Olave,9.4,WR,134.22,L,154.32,L
+5,TreVeyon My Wayward Son,Nacua Matata,153.72,120.08,W,154.32,0.6,99.6,0,11,0,1,,,,,,,,154.32,W,134.22,W
+5,U Lack’n The Staminaaahh,Dylan's Definitive Team,89.04,130.02,L,100.44,11.4,88.6,0,1,10,11,Started Chase Brown (8.3) over Kareem Hunt (18.2),9.9,Kareem Hunt,18.2,Chase Brown,8.3,RB,100.44,L,132.72,L
+6,Charles's Cool Team,Dylan's Definitive Team,113.26,126.18,L,137.16,23.9,82.6,1,7,4,5,Started Rhamondre Stevenson (1.8) over Kimani Vidal (21.3),19.5,Kimani Vidal,21.3,Rhamondre Stevenson,1.8,RB,137.16,W,140.88,L
+6,Cookin' with Coleman,Hurts to be this good,80.14,105.44,L,108.58,28.44,73.8,1,2,9,10,Started Juwan Johnson (0.5) over Dallas Goedert (21.5),21.0,Dallas Goedert,21.5,Juwan Johnson,0.5,TE,108.58,W,116.04,L
+6,Dylan's Definitive Team,Charles's Cool Team,126.18,113.26,W,140.88,14.7,89.6,0,10,1,2,Started Hassan Haskins (2.8) over Wan'Dale Robinson (17.4),14.6,Wan'Dale Robinson,17.4,Hassan Haskins,2.8,W/R/T,140.88,W,137.16,W
+6,Farfanugin,U Lack’n The Staminaaahh,92.32,81.48,W,97.52,5.2,94.7,0,4,7,8,Started Jahmyr Gibbs (7) over Michael Carter (7.4),0.4,Michael Carter,7.4,Jahmyr Gibbs,7.0,RB,97.52,W,104.68,L
+6,Hurts to be this good,Cookin' with Coleman,105.44,80.14,W,116.04,10.6,90.9,0,6,5,6,Started Keenan Allen (4.7) over Cooper Kupp (11),6.3,Cooper Kupp,11.0,Keenan Allen,4.7,W/R/T,116.04,W,108.58,W
+6,Little Skeet-on-urboo,Nacua Matata,115.34,75.26,W,115.74,0.4,99.7,0,8,3,4,,,,,,,,115.74,W,85.82,W
+6,Maybe F is for Fox,Morning Chubb,73.34,100.5,L,74.74,1.4,98.1,0,0,11,12,Started Emeka Egbuka (3.4) over Khalil Shakir (4.8),1.4,Khalil Shakir,4.8,Emeka Egbuka,3.4,WR,74.74,L,113.26,L
+6,Micah Parsons Green Bay Packer,TreVeyon My Wayward Son,120.46,148.04,L,135.86,15.4,88.7,0,9,2,3,Started Steelers (12) over Rams (21),9.0,Rams,21.0,Steelers,12.0,DEF,135.86,L,154.94,L
+6,Morning Chubb,Maybe F is for Fox,100.5,73.34,W,113.26,12.76,88.7,0,5,6,7,Started Michael Pittman Jr. (3) over Joshua Palmer (7),4.0,Joshua Palmer,7.0,Michael Pittman Jr.,3.0,WR,113.26,W,74.74,W
+6,Nacua Matata,Little Skeet-on-urboo,75.26,115.34,L,85.82,10.56,87.7,0,1,10,11,Started J.K. Dobbins (4) over Alvin Kamara (10.1),6.1,Alvin Kamara,10.1,J.K. Dobbins,4.0,W/R/T,85.82,L,115.74,L
+6,TreVeyon My Wayward Son,Micah Parsons Green Bay Packer,148.04,120.46,W,154.94,6.9,95.5,0,11,0,1,Started Deebo Samuel Sr. (3.4) over Rome Odunze (4.2),0.8,Rome Odunze,4.2,Deebo Samuel Sr.,3.4,WR,154.94,W,135.86,W
+6,U Lack’n The Staminaaahh,Farfanugin,81.48,92.32,L,104.68,23.2,77.8,1,3,8,9,Started Stefon Diggs (4.3) over Hollywood Brown (18.5),14.2,Hollywood Brown,18.5,Stefon Diggs,4.3,WR,104.68,W,97.52,W
+7,Charles's Cool Team,Farfanugin,175.6,109.34,W,180.3,4.7,97.4,0,11,0,1,,,,,,,,180.3,W,111.54,W
+7,Cookin' with Coleman,Dylan's Definitive Team,61.34,143.04,L,76.62,15.28,80.1,0,0,11,12,Started Jerry Jeudy (2.7) over Kayshon Boutte (12.5),9.8,Kayshon Boutte,12.5,Jerry Jeudy,2.7,W/R/T,76.62,L,145.14,L
+7,Dylan's Definitive Team,Cookin' with Coleman,143.04,61.34,W,145.14,2.1,98.6,0,9,2,3,Started Justin Jefferson (10.4) over Wan'Dale Robinson (12.5),2.1,Wan'Dale Robinson,12.5,Justin Jefferson,10.4,WR,145.14,W,76.62,W
+7,Farfanugin,Charles's Cool Team,109.34,175.6,L,111.54,2.2,98.0,0,5,6,7,,,,,,,,111.54,L,180.3,L
+7,Hurts to be this good,Nacua Matata,116.76,134.26,L,134.06,17.3,87.1,0,6,5,6,Started Mike Evans (0) over Jordan Addison (17.3),17.3,Jordan Addison,17.3,Mike Evans,0.0,WR,134.06,L,134.26,L
+7,Little Skeet-on-urboo,Micah Parsons Green Bay Packer,100.42,83.06,W,108.44,8.02,92.6,0,4,7,8,Started Sam Darnold (9.62) over Trevor Lawrence (17.64),8.02,Trevor Lawrence,17.64,Sam Darnold,9.62,QB,108.44,W,108.36,W
+7,Maybe F is for Fox,U Lack’n The Staminaaahh,72.28,99.78,L,74.88,2.6,96.5,0,1,10,11,Started Jameson Williams (0) over Xavier Worthy (6.3),6.3,Xavier Worthy,6.3,Jameson Williams,0.0,WR,74.88,L,114.08,L
+7,Micah Parsons Green Bay Packer,Little Skeet-on-urboo,83.06,100.42,L,108.36,25.3,76.7,1,2,9,10,Started Steelers (1) over Rams (15),14.0,Rams,15.0,Steelers,1.0,DEF,108.36,W,108.44,L
+7,Morning Chubb,TreVeyon My Wayward Son,128.42,161.28,L,133.12,4.7,96.5,0,7,4,5,Started Hunter Henry (5.3) over Cade Otton (10),4.7,Cade Otton,10.0,Hunter Henry,5.3,TE,133.12,L,175.68,L
+7,Nacua Matata,Hurts to be this good,134.26,116.76,W,134.26,0.0,100.0,0,8,3,4,,,,,,,,134.26,W,134.06,W
+7,TreVeyon My Wayward Son,Morning Chubb,161.28,128.42,W,175.68,14.4,91.8,0,10,1,2,Started Rome Odunze (4.1) over Zach Charbonnet (18.5),14.4,Zach Charbonnet,18.5,Rome Odunze,4.1,W/R/T,175.68,W,133.12,W
+7,U Lack’n The Staminaaahh,Maybe F is for Fox,99.78,72.28,W,114.08,14.3,87.5,0,3,8,9,Started Seahawks (12) over Texans (18),6.0,Texans,18.0,Seahawks,12.0,DEF,114.08,W,74.88,W
+8,Charles's Cool Team,Maybe F is for Fox,111.68,103.86,W,136.28,24.6,81.9,0,7,4,5,Started Rhamondre Stevenson (5.4) over Troy Franklin (23.9),18.5,Troy Franklin,23.9,Rhamondre Stevenson,5.4,W/R/T,136.28,W,103.86,W
+8,Cookin' with Coleman,Farfanugin,129.24,109.36,W,146.84,17.6,88.0,0,9,2,3,Started Quentin Johnston (0) over Kayshon Boutte (15),15.0,Kayshon Boutte,15.0,Quentin Johnston,0.0,WR,146.84,W,109.36,W
+8,Dylan's Definitive Team,Hurts to be this good,136.96,66.38,W,137.46,0.5,99.6,0,10,1,2,Started Justin Jefferson (10.9) over Josh Downs (11.4),0.5,Josh Downs,11.4,Justin Jefferson,10.9,WR,137.46,W,89.42,W
+8,Farfanugin,Cookin' with Coleman,109.36,129.24,L,109.36,0.0,100.0,0,6,5,6,Started Justice Hill (0.2) over Aaron Jones Sr. (4),3.8,Aaron Jones Sr.,4.0,Justice Hill,0.2,RB,109.36,L,146.84,L
+8,Hurts to be this good,Dylan's Definitive Team,66.38,136.96,L,89.42,23.04,74.2,0,0,11,12,Started Jerry Jeudy (0) over Jordan Addison (10.1),10.1,Jordan Addison,10.1,Jerry Jeudy,0.0,WR,89.42,L,137.46,L
+8,Little Skeet-on-urboo,Morning Chubb,116.32,94.72,W,117.92,1.6,98.6,0,8,3,4,Started Jordan Mason (1.1) over Xavier Legette (2.7),1.6,Xavier Legette,2.7,Jordan Mason,1.1,W/R/T,117.92,W,96.12,W
+8,Maybe F is for Fox,Charles's Cool Team,103.86,111.68,L,103.86,0.0,100.0,0,4,7,8,,,,,,,,103.86,L,136.28,L
+8,Micah Parsons Green Bay Packer,Nacua Matata,105.8,93.18,W,108.8,3.0,97.2,0,5,6,7,,,,,,,,108.8,W,97.68,W
+8,Morning Chubb,Little Skeet-on-urboo,94.72,116.32,L,96.12,1.4,98.5,0,3,8,9,Started Cade Otton (6) over Hunter Henry (7.2),1.2,Hunter Henry,7.2,Cade Otton,6.0,TE,96.12,L,117.92,L
+8,Nacua Matata,Micah Parsons Green Bay Packer,93.18,105.8,L,97.68,4.5,95.4,0,2,9,10,Started Alvin Kamara (5.5) over Rashid Shaheed (10),4.5,Rashid Shaheed,10.0,Alvin Kamara,5.5,W/R/T,97.68,L,108.8,L
+8,TreVeyon My Wayward Son,U Lack’n The Staminaaahh,138.98,89.4,W,141.98,3.0,97.9,0,11,0,1,Started Rico Dowdle (5.4) over Tyler Allgeier (8.4),3.0,Tyler Allgeier,8.4,Rico Dowdle,5.4,RB,141.98,W,117.1,W
+8,U Lack’n The Staminaaahh,TreVeyon My Wayward Son,89.4,138.98,L,117.1,27.7,76.3,0,1,10,11,Started Hollywood Brown (0) over Kareem Hunt (16.7),16.7,Kareem Hunt,16.7,Hollywood Brown,0.0,W/R/T,117.1,L,141.98,L
+9,Charles's Cool Team,TreVeyon My Wayward Son,105.7,127.46,L,108.4,2.7,97.5,0,6,5,6,Started Kimani Vidal (3) over Bam Knight (5.7),2.7,Bam Knight,5.7,Kimani Vidal,3.0,RB,108.4,L,147.86,L
+9,Cookin' with Coleman,Maybe F is for Fox,130.36,85.54,W,133.06,2.7,98.0,0,11,0,1,Started Kayshon Boutte (0) over Keon Coleman (2.7),2.7,Keon Coleman,2.7,Kayshon Boutte,0.0,W/R/T,133.06,W,96.24,W
+9,Dylan's Definitive Team,Farfanugin,88.9,87.74,W,95.5,6.6,93.1,0,2,9,10,Started Ladd McConkey (7.6) over Josh Downs (12.7),5.1,Josh Downs,12.7,Ladd McConkey,7.6,WR,95.5,W,98.34,L
+9,Farfanugin,Dylan's Definitive Team,87.74,88.9,L,98.34,10.6,89.2,1,1,10,11,Started Woody Marks (2.7) over Aaron Jones Sr. (10.8),8.1,Aaron Jones Sr.,10.8,Woody Marks,2.7,RB,98.34,W,95.5,W
+9,Hurts to be this good,Micah Parsons Green Bay Packer,109.1,125.02,L,114.2,5.1,95.5,0,7,4,5,Started Keenan Allen (5.1) over Theo Johnson (10.2),5.1,Theo Johnson,10.2,Keenan Allen,5.1,W/R/T,114.2,L,138.72,L
+9,Little Skeet-on-urboo,U Lack’n The Staminaaahh,103.5,104.96,L,106.8,3.3,96.9,1,3,8,9,Started Jaylen Waddle (11.2) over Alec Pierce (14.5),3.3,Alec Pierce,14.5,Jaylen Waddle,11.2,WR,106.8,W,130.5,L
+9,Maybe F is for Fox,Cookin' with Coleman,85.54,130.36,L,96.24,10.7,88.9,0,0,11,12,Started Xavier Worthy (4.5) over Jameson Williams (14.6),10.1,Jameson Williams,14.6,Xavier Worthy,4.5,W/R/T,96.24,L,133.06,L
+9,Micah Parsons Green Bay Packer,Hurts to be this good,125.02,109.1,W,138.72,13.7,90.1,0,9,2,3,Started Rams (11) over Steelers (18),7.0,Steelers,18.0,Rams,11.0,DEF,138.72,W,114.2,W
+9,Morning Chubb,Nacua Matata,121.72,105.32,W,124.72,3.0,97.6,0,8,3,4,Started DK Metcalf (1.6) over Christian Kirk (4.6),3.0,Christian Kirk,4.6,DK Metcalf,1.6,WR,124.72,W,120.52,W
+9,Nacua Matata,Morning Chubb,105.32,121.72,L,120.52,15.2,87.4,0,5,6,7,Started Bears (5) over Cardinals (15),10.0,Cardinals,15.0,Bears,5.0,DEF,120.52,L,124.72,L
+9,TreVeyon My Wayward Son,Charles's Cool Team,127.46,105.7,W,147.86,20.4,86.2,0,10,1,2,Started Jonathan Taylor (6.7) over Rico Dowdle (27.1),20.4,Rico Dowdle,27.1,Jonathan Taylor,6.7,RB,147.86,W,108.4,W
+9,U Lack’n The Staminaaahh,Little Skeet-on-urboo,104.96,103.5,W,130.5,25.54,80.4,0,4,7,8,Started Tyrone Tracy Jr. (5.2) over Mark Andrews (15.6),10.4,Mark Andrews,15.6,Tyrone Tracy Jr.,5.2,W/R/T,130.5,W,106.8,W
+10,Charles's Cool Team,Little Skeet-on-urboo,103.6,84.62,W,121.1,17.5,85.5,0,6,5,6,Started Romeo Doubs (1) over Parker Washington (16.4),15.4,Parker Washington,16.4,Romeo Doubs,1.0,W/R/T,121.1,W,113.1,W
+10,Cookin' with Coleman,TreVeyon My Wayward Son,83.3,140.1,L,95.4,12.1,87.3,0,1,10,11,Started DJ Moore (0) over Keon Coleman (12.1),12.1,Keon Coleman,12.1,DJ Moore,0.0,WR,95.4,L,148.8,L
+10,Dylan's Definitive Team,Maybe F is for Fox,109.52,133.0,L,111.22,1.7,98.5,0,8,3,4,,,,,,,,111.22,L,133.4,L
+10,Farfanugin,Hurts to be this good,139.68,108.22,W,148.28,8.6,94.2,0,10,1,2,Started Courtland Sutton (3.9) over Troy Franklin (12.5),8.6,Troy Franklin,12.5,Courtland Sutton,3.9,WR,148.28,W,128.42,W
+10,Hurts to be this good,Farfanugin,108.22,139.68,L,128.42,20.2,84.3,0,7,4,5,Started Keenan Allen (2.9) over Jerry Jeudy (16.8),13.9,Jerry Jeudy,16.8,Keenan Allen,2.9,W/R/T,128.42,L,148.28,L
+10,Little Skeet-on-urboo,Charles's Cool Team,84.62,103.6,L,113.1,28.48,74.8,1,3,8,9,Started Sam Darnold (5.92) over Caleb Williams (25.1),19.18,Caleb Williams,25.1,Sam Darnold,5.92,QB,113.1,W,121.1,L
+10,Maybe F is for Fox,Dylan's Definitive Team,133.0,109.52,W,133.4,0.4,99.7,0,9,2,3,Started Khalil Shakir (9.3) over Jameson Williams (20.9),11.6,Jameson Williams,20.9,Khalil Shakir,9.3,WR,133.4,W,111.22,W
+10,Micah Parsons Green Bay Packer,Morning Chubb,71.84,83.74,L,84.24,12.4,85.3,1,0,11,12,Started Calvin Austin III (2.4) over Dalton Schultz (14.8),12.4,Dalton Schultz,14.8,Calvin Austin III,2.4,W/R/T,84.24,W,106.04,L
+10,Morning Chubb,Micah Parsons Green Bay Packer,83.74,71.84,W,106.04,22.3,79.0,0,2,9,10,Started Hunter Henry (1.4) over Cade Otton (12.7),11.3,Cade Otton,12.7,Hunter Henry,1.4,TE,106.04,W,84.24,W
+10,Nacua Matata,U Lack’n The Staminaaahh,100.8,102.24,L,121.9,21.1,82.7,1,4,7,8,Started Bo Nix (7.8) over Jared Goff (24.8),17.0,Jared Goff,24.8,Bo Nix,7.8,QB,121.9,W,104.44,W
+10,TreVeyon My Wayward Son,Cookin' with Coleman,140.1,83.3,W,148.8,8.7,94.2,0,11,0,1,Started Quinshon Judkins (9.5) over Tyler Allgeier (17.7),8.2,Tyler Allgeier,17.7,Quinshon Judkins,9.5,W/R/T,148.8,W,95.4,W
+10,U Lack’n The Staminaaahh,Nacua Matata,102.24,100.8,W,104.44,2.2,97.9,0,5,6,7,Started A.J. Brown (2.3) over Tre Tucker (4.5),2.2,Tre Tucker,4.5,A.J. Brown,2.3,W/R/T,104.44,W,121.9,L
+11,Charles's Cool Team,Nacua Matata,86.54,104.9,L,114.34,27.8,75.7,1,3,8,9,Started DeVonta Smith (1.3) over Michael Wilson (26),24.7,Michael Wilson,26.0,DeVonta Smith,1.3,WR,114.34,W,133.7,L
+11,Cookin' with Coleman,Little Skeet-on-urboo,70.58,71.62,L,96.58,26.0,73.1,1,0,11,12,Started Ricky Pearsall (0.5) over Kenny Gainwell (26),25.5,Kenny Gainwell,26.0,Ricky Pearsall,0.5,W/R/T,96.58,W,95.7,W
+11,Dylan's Definitive Team,TreVeyon My Wayward Son,77.54,112.74,L,80.34,2.8,96.5,0,2,9,10,Started Ladd McConkey (2.8) over Wan'Dale Robinson (5.6),2.8,Wan'Dale Robinson,5.6,Ladd McConkey,2.8,W/R/T,80.34,L,116.84,L
+11,Farfanugin,Maybe F is for Fox,91.2,104.3,L,105.9,14.7,86.1,1,5,6,7,Started Courtland Sutton (7.9) over Christian Watson (18.6),10.7,Christian Watson,18.6,Courtland Sutton,7.9,WR,105.9,W,124.5,L
+11,Hurts to be this good,Morning Chubb,109.82,119.08,L,109.82,0.0,100.0,0,8,3,4,,,,,,,,109.82,L,140.78,L
+11,Little Skeet-on-urboo,Cookin' with Coleman,71.62,70.58,W,95.7,24.08,74.8,0,1,10,11,Started Jalen Nailor (2.1) over Devin Singletary (17.2),15.1,Devin Singletary,17.2,Jalen Nailor,2.1,W/R/T,95.7,W,96.58,L
+11,Maybe F is for Fox,Farfanugin,104.3,91.2,W,124.5,20.2,83.8,0,6,5,6,Started Khalil Shakir (0.2) over Jameson Williams (17.7),17.5,Jameson Williams,17.7,Khalil Shakir,0.2,WR,124.5,W,105.9,W
+11,Micah Parsons Green Bay Packer,U Lack’n The Staminaaahh,124.26,90.16,W,126.56,2.3,98.2,0,11,0,1,Started Josh Jacobs (4) over Tony Pollard (4.1),0.1,Tony Pollard,4.1,Josh Jacobs,4.0,RB,126.56,W,115.96,W
+11,Morning Chubb,Hurts to be this good,119.08,109.82,W,140.78,21.7,84.6,0,10,1,2,Started Lions (3) over Eagles (13),10.0,Eagles,13.0,Lions,3.0,DEF,140.78,W,109.82,W
+11,Nacua Matata,Charles's Cool Team,104.9,86.54,W,133.7,28.8,78.5,0,7,4,5,Started Jaylen Warren (7.7) over Sean Tucker (33),25.3,Sean Tucker,33.0,Jaylen Warren,7.7,RB,133.7,W,114.34,W
+11,TreVeyon My Wayward Son,Dylan's Definitive Team,112.74,77.54,W,116.84,4.1,96.5,0,9,2,3,Started Rome Odunze (5.1) over Tyler Allgeier (8.6),3.5,Tyler Allgeier,8.6,Rome Odunze,5.1,W/R/T,116.84,W,80.34,W
+11,U Lack’n The Staminaaahh,Micah Parsons Green Bay Packer,90.16,124.26,L,115.96,25.8,77.8,0,4,7,8,Started David Montgomery (4.2) over Tyrone Tracy Jr. (15.9),11.7,Tyrone Tracy Jr.,15.9,David Montgomery,4.2,RB,115.96,L,126.56,L
+12,Charles's Cool Team,Micah Parsons Green Bay Packer,130.14,64.36,W,131.24,1.1,99.2,0,9,2,3,Started DeVonta Smith (11.9) over Jakobi Meyers (13),1.1,Jakobi Meyers,13.0,DeVonta Smith,11.9,WR,131.24,W,86.56,W
+12,Cookin' with Coleman,Nacua Matata,104.68,96.66,W,117.58,12.9,89.0,0,7,4,5,Started Dallas Goedert (3) over Kenny Gainwell (15.2),12.2,Kenny Gainwell,15.2,Dallas Goedert,3.0,W/R/T,117.58,W,104.56,W
+12,Dylan's Definitive Team,Little Skeet-on-urboo,102.38,93.72,W,113.38,11.0,90.3,0,6,5,6,Started Chase McLaughlin (1) over Evan McPherson (12),11.0,Evan McPherson,12.0,Chase McLaughlin,1.0,K,113.38,W,106.16,W
+12,Farfanugin,TreVeyon My Wayward Son,167.86,95.76,W,167.86,0.0,100.0,0,11,0,1,,,,,,,,167.86,W,98.66,W
+12,Hurts to be this good,Maybe F is for Fox,93.26,112.82,L,101.56,8.3,91.8,0,2,9,10,Started D'Andre Swift (1.4) over Chuba Hubbard (6.3),4.9,Chuba Hubbard,6.3,D'Andre Swift,1.4,RB,101.56,L,116.02,L
+12,Little Skeet-on-urboo,Dylan's Definitive Team,93.72,102.38,L,106.16,12.44,88.3,1,3,8,9,Started Brock Purdy (10.32) over Caleb Williams (21.66),11.34,Caleb Williams,21.66,Brock Purdy,10.32,QB,106.16,W,113.38,L
+12,Maybe F is for Fox,Hurts to be this good,112.82,93.26,W,116.02,3.2,97.2,0,8,3,4,Started Emeka Egbuka (4.7) over Xavier Worthy (7.9),3.2,Xavier Worthy,7.9,Emeka Egbuka,4.7,W/R/T,116.02,W,101.56,W
+12,Micah Parsons Green Bay Packer,Charles's Cool Team,64.36,130.14,L,86.56,22.2,74.4,0,0,11,12,Started Steelers (10) over Rams (22),12.0,Rams,22.0,Steelers,10.0,DEF,86.56,L,131.24,L
+12,Morning Chubb,U Lack’n The Staminaaahh,131.02,82.42,W,138.86,7.84,94.4,0,10,1,2,Started Jason Myers (13) over Harrison Butker (16),3.0,Harrison Butker,16.0,Jason Myers,13.0,K,138.86,W,110.62,W
+12,Nacua Matata,Cookin' with Coleman,96.66,104.68,L,104.56,7.9,92.4,0,5,6,7,Started Kyren Williams (5.3) over Jaylen Warren (12.8),7.5,Jaylen Warren,12.8,Kyren Williams,5.3,RB,104.56,L,117.58,L
+12,TreVeyon My Wayward Son,Farfanugin,95.76,167.86,L,98.66,2.9,97.1,0,4,7,8,Started Alvin Kamara (2.5) over Tyler Allgeier (5.4),2.9,Tyler Allgeier,5.4,Alvin Kamara,2.5,RB,98.66,L,167.86,L
+12,U Lack’n The Staminaaahh,Morning Chubb,82.42,131.02,L,110.62,28.2,74.5,0,1,10,11,Started David Montgomery (5.2) over Kareem Hunt (18.5),13.3,Kareem Hunt,18.5,David Montgomery,5.2,RB,110.62,L,138.86,L
+13,Charles's Cool Team,Morning Chubb,122.14,79.22,W,150.06,27.92,81.4,0,9,2,3,Started DeVonta Smith (7.3) over Terry McLaurin (19.1),11.8,Terry McLaurin,19.1,DeVonta Smith,7.3,W/R/T,150.06,W,94.64,W
+13,Cookin' with Coleman,Micah Parsons Green Bay Packer,96.14,93.06,W,106.34,10.2,90.4,0,6,5,6,Started DJ Moore (3.7) over Kayshon Boutte (11.5),7.8,Kayshon Boutte,11.5,DJ Moore,3.7,WR,106.34,W,101.86,W
+13,Dylan's Definitive Team,Nacua Matata,137.74,107.24,W,172.54,34.8,79.8,0,11,0,1,Started Chiefs (1) over Bills (16),15.0,Bills,16.0,Chiefs,1.0,DEF,172.54,W,115.54,W
+13,Farfanugin,Little Skeet-on-urboo,70.4,75.76,L,83.2,12.8,84.6,1,0,11,12,Started Troy Franklin (3.1) over Christian Watson (16.3),13.2,Christian Watson,16.3,Troy Franklin,3.1,WR,83.2,W,108.72,L
+13,Hurts to be this good,U Lack’n The Staminaaahh,96.0,125.94,L,116.7,20.7,82.3,0,5,6,7,Started Jerry Jeudy (4.1) over Chuba Hubbard (19.4),15.3,Chuba Hubbard,19.4,Jerry Jeudy,4.1,W/R/T,116.7,L,142.24,L
+13,Little Skeet-on-urboo,Farfanugin,75.76,70.4,W,108.72,32.96,69.7,0,1,10,11,Started Amon-Ra St. Brown (0) over Alec Pierce (15.8),15.8,Alec Pierce,15.8,Amon-Ra St. Brown,0.0,WR,108.72,W,83.2,W
+13,Maybe F is for Fox,TreVeyon My Wayward Son,82.52,114.68,L,119.32,36.8,69.2,1,3,8,9,Started Khalil Shakir (1) over Jameson Williams (23.4),22.4,Jameson Williams,23.4,Khalil Shakir,1.0,WR,119.32,W,117.08,W
+13,Micah Parsons Green Bay Packer,Cookin' with Coleman,93.06,96.14,L,101.86,8.8,91.4,1,4,7,8,Started Oronde Gadsden (3.2) over Dalton Schultz (9),5.8,Dalton Schultz,9.0,Oronde Gadsden,3.2,TE,101.86,W,106.34,L
+13,Morning Chubb,Charles's Cool Team,79.22,122.14,L,94.64,15.42,83.7,0,2,9,10,Started Michael Pittman Jr. (1.8) over Hunter Henry (9.3),7.5,Hunter Henry,9.3,Michael Pittman Jr.,1.8,W/R/T,94.64,L,150.06,L
+13,Nacua Matata,Dylan's Definitive Team,107.24,137.74,L,115.54,8.3,92.8,0,7,4,5,Started Deebo Samuel Sr. (8.6) over Chris Olave (12.7),4.1,Chris Olave,12.7,Deebo Samuel Sr.,8.6,W/R/T,115.54,L,172.54,L
+13,TreVeyon My Wayward Son,Maybe F is for Fox,114.68,82.52,W,117.08,2.4,98.0,0,8,3,4,Started TreVeyon Henderson (10.1) over Tyler Allgeier (12.5),2.4,Tyler Allgeier,12.5,TreVeyon Henderson,10.1,W/R/T,117.08,W,119.32,L
+13,U Lack’n The Staminaaahh,Hurts to be this good,125.94,96.0,W,142.24,16.3,88.5,0,10,1,2,Started Tyrone Tracy Jr. (3.8) over David Montgomery (11.8),8.0,David Montgomery,11.8,Tyrone Tracy Jr.,3.8,RB,142.24,W,116.7,W
+14,Charles's Cool Team,U Lack’n The Staminaaahh,107.96,122.56,L,121.16,13.2,89.1,0,4,7,8,Started Davante Adams (4.9) over Jakobi Meyers (12.8),7.9,Jakobi Meyers,12.8,Davante Adams,4.9,WR,121.16,L,123.26,L
+14,Cookin' with Coleman,Morning Chubb,78.8,128.14,L,105.34,26.54,74.8,0,1,10,11,Started Daniel Jones (1.8) over Jacoby Brissett (20.04),18.24,Jacoby Brissett,20.04,Daniel Jones,1.8,QB,105.34,L,128.14,L
+14,Dylan's Definitive Team,Micah Parsons Green Bay Packer,59.4,120.96,L,75.8,16.4,78.4,0,0,11,12,Started Chiefs (4) over Bills (10),6.0,Bills,10.0,Chiefs,4.0,DEF,75.8,L,123.46,L
+14,Farfanugin,Nacua Matata,112.1,118.38,L,131.7,19.6,85.1,1,7,4,5,Started Browns (2) over Texans (14),12.0,Texans,14.0,Browns,2.0,DEF,131.7,W,128.56,W
+14,Hurts to be this good,TreVeyon My Wayward Son,108.44,92.46,W,122.14,13.7,88.8,0,5,6,7,Started Keenan Allen (3.7) over Jerry Jeudy (15.1),11.4,Jerry Jeudy,15.1,Keenan Allen,3.7,W/R/T,122.14,W,97.46,W
+14,Little Skeet-on-urboo,Maybe F is for Fox,111.16,100.14,W,111.96,0.8,99.3,0,6,5,6,Started Chris Rodriguez Jr. (5.2) over Rachaad White (6),0.8,Rachaad White,6.0,Chris Rodriguez Jr.,5.2,RB,111.96,W,134.64,L
+14,Maybe F is for Fox,Little Skeet-on-urboo,100.14,111.16,L,134.64,34.5,74.4,1,3,8,9,Started Emeka Egbuka (2.5) over Blake Corum (25.6),23.1,Blake Corum,25.6,Emeka Egbuka,2.5,W/R/T,134.64,W,111.96,W
+14,Micah Parsons Green Bay Packer,Dylan's Definitive Team,120.96,59.4,W,123.46,2.5,98.0,0,9,2,3,Started Oronde Gadsden (1.2) over Dalton Schultz (3.7),2.5,Dalton Schultz,3.7,Oronde Gadsden,1.2,TE,123.46,W,75.8,W
+14,Morning Chubb,Cookin' with Coleman,128.14,78.8,W,128.14,0.0,100.0,0,11,0,1,,,,,,,,128.14,W,105.34,W
+14,Nacua Matata,Farfanugin,118.38,112.1,W,128.56,10.18,92.1,0,8,3,4,Started Deebo Samuel Sr. (4.7) over Rashid Shaheed (14.7),10.0,Rashid Shaheed,14.7,Deebo Samuel Sr.,4.7,W/R/T,128.56,W,131.7,L
+14,TreVeyon My Wayward Son,Hurts to be this good,92.46,108.44,L,97.46,5.0,94.9,0,2,9,10,Started Chris Godwin Jr. (8) over Jordan Mason (11.2),3.2,Jordan Mason,11.2,Chris Godwin Jr.,8.0,W/R/T,97.46,L,122.14,L
+14,U Lack’n The Staminaaahh,Charles's Cool Team,122.56,107.96,W,123.26,0.7,99.4,0,10,1,2,Started Tre Tucker (3.4) over Hollywood Brown (4),0.6,Hollywood Brown,4.0,Tre Tucker,3.4,WR,123.26,W,121.16,W

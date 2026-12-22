@@ -1,0 +1,13 @@
+rank,team,total_value,pickup_value,drop_cost,trade_value,transactions,adds,drops,trades,pickup_started_points,pickup_weeks_started,best_move,worst_move
+1,You Lil Nix Can See Me,37.1,44.5,-7.4,0,14,14,14,0,303.3,30,"added Cam Little wk10 (6 starts, 73.2 pts, +24)","added Austin Ekeler wk9 (2 starts, 12.9 pts, -7)"
+2,Olave To See It,25.0,31.8,-5.2,-1.5,49,47,46,1,561.2,53,"added Vikings wk3 (6 starts, 73 pts, +32)","added Jacoby Brissett wk7 (1 starts, 3.46 pts, -14)"
+3,Giving Zay his Flowers,22.4,22.4,0.0,0,8,8,7,0,175.8,16,"added Tre Tucker wk6 (1 starts, 24.2 pts, +14)","added Ty Johnson wk13 (1 starts, 2.2 pts, -8)"
+4,Henry’s Chuba & Skatty’s Fatty,2.6,14.5,-11.9,0,12,10,9,0,191.6,13,"added Drake Maye wk5 (6 starts, 134.44 pts, +32)","added Marcus Mariota wk4 (1 starts, 5.34 pts, -12)"
+5,Injured Reserve,1.8,1.8,0.0,0,10,10,9,0,135.9,15,"added Wil Lutz wk13 (2 starts, 27.2 pts, +11)","added Harrison Butker wk7 (6 starts, 38.5 pts, -10)"
+6,Burrows and Warrens,-13.3,19.3,-32.5,0,16,13,13,0,222.4,24,"added 49ers wk11 (5 starts, 61 pts, +27)","dropped Seahawks wk11 (4 starts, 43 pts, to Trash Cans, -16)"
+7,Ken You Digg It?,-24.3,37.8,-62.1,0,41,33,33,0,510.3,47,"added Emmett Johnson wk2 (3 starts, 72 pts, +42)","dropped Drake Maye wk4 (6 starts, 134.44 pts, to Henry’s Chuba & Skatty’s Fatty, -32)"
+8,Brown Marks,-26.2,-2.7,-25.0,1.5,13,11,10,1,128.4,17,"added Chris Boswell wk10 (5 starts, 48.5 pts, +8)","dropped Pat Bryant wk7 (2 starts, 33.8 pts, to Trash Cans, -14)"
+9,Skoolisforfoolsloookaammeeee,-40.3,7.7,-48.0,0,16,16,16,0,250.5,25,"added Cairo Santos wk14 (1 starts, 13.4 pts, +5)","dropped Vikings wk2 (6 starts, 73 pts, to Olave To See It, -32)"
+10,Maybe F is for Fox,-50.8,-22.0,-28.8,0,15,15,15,0,159.9,23,"added Bears wk11 (1 starts, 17 pts, +10)","added Jets wk7 (3 starts, 1 pts, -19)"
+11,Everyone is Dead,-64.3,-43.1,-21.2,0,60,56,55,0,581.9,62,"added C.J. Stroud wk9 (7 starts, 134.78 pts, +16)","added Eddy Pineiro wk6 (2 starts, 5.3 pts, -11)"
+12,Trash Cans,-109.5,-14.5,-94.9,0,33,33,33,0,547.1,64,"added Spencer Shrader wk4 (11 starts, 110.1 pts, +20)","dropped 49ers wk8 (5 starts, 61 pts, to Burrows and Warrens, -27)"

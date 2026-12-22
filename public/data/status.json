@@ -1,0 +1,478 @@
+{
+ "league_id": "199661",
+ "published": 1797915929.4714556,
+ "season": "2026",
+ "seasons": [
+  {
+   "year": "2026",
+   "league_id": "199661",
+   "current": true,
+   "datasets": {
+    "matchups": {
+     "step": "season",
+     "exists": true,
+     "updated": 1797914735.6117105,
+     "file": "matchups.csv"
+    },
+    "players": {
+     "step": "season",
+     "exists": true,
+     "updated": 1797914740.7637157,
+     "file": "players.csv"
+    },
+    "injuries": {
+     "step": "season",
+     "exists": true,
+     "updated": 1797914740.7732325,
+     "file": "injuries.csv"
+    },
+    "draft_picks": {
+     "step": "draft",
+     "exists": true,
+     "updated": 1797914820.7797115,
+     "file": "draft_picks.csv"
+    },
+    "draft_grades": {
+     "step": "draft",
+     "exists": true,
+     "updated": 1797914820.788793,
+     "file": "draft_grades.csv"
+    },
+    "transactions": {
+     "step": "transactions",
+     "exists": true,
+     "updated": 1797914855.7799592,
+     "file": "transactions.csv"
+    },
+    "transaction_teams": {
+     "step": "transactions",
+     "exists": true,
+     "updated": 1797914855.7873473,
+     "file": "transaction_teams.csv"
+    },
+    "luck": {
+     "step": "insights",
+     "exists": true,
+     "updated": 1797914856.3278522,
+     "file": "luck.csv"
+    },
+    "lineups": {
+     "step": "insights",
+     "exists": true,
+     "updated": 1797914856.3295956,
+     "file": "lineups.csv"
+    },
+    "schedules": {
+     "step": "insights",
+     "exists": true,
+     "updated": 1797914856.3318155,
+     "file": "schedules.csv"
+    },
+    "positions": {
+     "step": "insights",
+     "exists": true,
+     "updated": 1797914856.3326814,
+     "file": "positions.csv"
+    },
+    "sources": {
+     "step": "insights",
+     "exists": true,
+     "updated": 1797914856.333176,
+     "file": "sources.csv"
+    },
+    "trades": {
+     "step": "insights",
+     "exists": true,
+     "updated": 1797914856.3335295,
+     "file": "trades.csv"
+    },
+    "recap": {
+     "step": "insights",
+     "exists": true,
+     "updated": 1797914856.3348505,
+     "file": "recap.csv"
+    },
+    "bracket": {
+     "step": "playoffs",
+     "exists": true,
+     "updated": 1797914856.4125695,
+     "file": "bracket.csv"
+    },
+    "whatif": {
+     "step": "playoffs",
+     "exists": true,
+     "updated": 1797914856.4145796,
+     "file": "whatif.csv"
+    },
+    "data_checks": {
+     "step": "checks",
+     "exists": true,
+     "updated": 1797914856.486531,
+     "file": "data_checks.csv"
+    }
+   }
+  },
+  {
+   "year": "2025",
+   "league_id": "418123",
+   "current": false,
+   "datasets": {
+    "matchups": {
+     "step": "season",
+     "exists": true,
+     "updated": 1797914429.3277826,
+     "file": "matchups.csv"
+    },
+    "players": {
+     "step": "season",
+     "exists": true,
+     "updated": 1797914433.7837825,
+     "file": "players.csv"
+    },
+    "injuries": {
+     "step": "season",
+     "exists": true,
+     "updated": 1797914433.7917366,
+     "file": "injuries.csv"
+    },
+    "draft_picks": {
+     "step": "draft",
+     "exists": true,
+     "updated": 1797914448.7931607,
+     "file": "draft_picks.csv"
+    },
+    "draft_grades": {
+     "step": "draft",
+     "exists": true,
+     "updated": 1797914448.795971,
+     "file": "draft_grades.csv"
+    },
+    "transactions": {
+     "step": "transactions",
+     "exists": true,
+     "updated": 1797914491.4284167,
+     "file": "transactions.csv"
+    },
+    "transaction_teams": {
+     "step": "transactions",
+     "exists": true,
+     "updated": 1797914491.4317636,
+     "file": "transaction_teams.csv"
+    },
+    "luck": {
+     "step": "insights",
+     "exists": true,
+     "updated": 1797914491.8997633,
+     "file": "luck.csv"
+    },
+    "lineups": {
+     "step": "insights",
+     "exists": true,
+     "updated": 1797914491.904958,
+     "file": "lineups.csv"
+    },
+    "schedules": {
+     "step": "insights",
+     "exists": true,
+     "updated": 1797914491.9075603,
+     "file": "schedules.csv"
+    },
+    "positions": {
+     "step": "insights",
+     "exists": true,
+     "updated": 1797914491.9084191,
+     "file": "positions.csv"
+    },
+    "sources": {
+     "step": "insights",
+     "exists": true,
+     "updated": 1797914491.9088814,
+     "file": "sources.csv"
+    },
+    "trades": {
+     "step": "insights",
+     "exists": true,
+     "updated": 1797914491.9091392,
+     "file": "trades.csv"
+    },
+    "recap": {
+     "step": "insights",
+     "exists": true,
+     "updated": 1797914491.9098275,
+     "file": "recap.csv"
+    },
+    "bracket": {
+     "step": "playoffs",
+     "exists": true,
+     "updated": 1797914491.9753296,
+     "file": "bracket.csv"
+    },
+    "whatif": {
+     "step": "playoffs",
+     "exists": true,
+     "updated": 1797914491.9770403,
+     "file": "whatif.csv"
+    },
+    "data_checks": {
+     "step": "checks",
+     "exists": true,
+     "updated": 1797914492.0378454,
+     "file": "data_checks.csv"
+    }
+   }
+  },
+  {
+   "year": "2024",
+   "league_id": "979792",
+   "current": false,
+   "datasets": {
+    "matchups": {
+     "step": "season",
+     "exists": true,
+     "updated": 1797914097.351836,
+     "file": "matchups.csv"
+    },
+    "players": {
+     "step": "season",
+     "exists": true,
+     "updated": 1797914106.48783,
+     "file": "players.csv"
+    },
+    "injuries": {
+     "step": "season",
+     "exists": true,
+     "updated": 1797914106.4918299,
+     "file": "injuries.csv"
+    },
+    "draft_picks": {
+     "step": "draft",
+     "exists": true,
+     "updated": 1797914117.5090747,
+     "file": "draft_picks.csv"
+    },
+    "draft_grades": {
+     "step": "draft",
+     "exists": true,
+     "updated": 1797914117.5112827,
+     "file": "draft_grades.csv"
+    },
+    "transactions": {
+     "step": "transactions",
+     "exists": true,
+     "updated": 1797914163.835821,
+     "file": "transactions.csv"
+    },
+    "transaction_teams": {
+     "step": "transactions",
+     "exists": true,
+     "updated": 1797914163.8516846,
+     "file": "transaction_teams.csv"
+    },
+    "luck": {
+     "step": "insights",
+     "exists": true,
+     "updated": 1797914164.3638206,
+     "file": "luck.csv"
+    },
+    "lineups": {
+     "step": "insights",
+     "exists": true,
+     "updated": 1797914164.3750415,
+     "file": "lineups.csv"
+    },
+    "schedules": {
+     "step": "insights",
+     "exists": true,
+     "updated": 1797914164.3767765,
+     "file": "schedules.csv"
+    },
+    "positions": {
+     "step": "insights",
+     "exists": true,
+     "updated": 1797914164.3781407,
+     "file": "positions.csv"
+    },
+    "sources": {
+     "step": "insights",
+     "exists": true,
+     "updated": 1797914164.3787684,
+     "file": "sources.csv"
+    },
+    "trades": {
+     "step": "insights",
+     "exists": true,
+     "updated": 1797914164.3790567,
+     "file": "trades.csv"
+    },
+    "recap": {
+     "step": "insights",
+     "exists": true,
+     "updated": 1797914164.3799572,
+     "file": "recap.csv"
+    },
+    "bracket": {
+     "step": "playoffs",
+     "exists": true,
+     "updated": 1797914164.4406593,
+     "file": "bracket.csv"
+    },
+    "whatif": {
+     "step": "playoffs",
+     "exists": true,
+     "updated": 1797914164.4422684,
+     "file": "whatif.csv"
+    },
+    "data_checks": {
+     "step": "checks",
+     "exists": true,
+     "updated": 1797914164.5617924,
+     "file": "data_checks.csv"
+    }
+   }
+  }
+ ],
+ "datasets": {
+  "matchups": {
+   "step": "season",
+   "exists": true,
+   "updated": 1797914735.6117105,
+   "file": "matchups.csv"
+  },
+  "players": {
+   "step": "season",
+   "exists": true,
+   "updated": 1797914740.7637157,
+   "file": "players.csv"
+  },
+  "injuries": {
+   "step": "season",
+   "exists": true,
+   "updated": 1797914740.7732325,
+   "file": "injuries.csv"
+  },
+  "draft_picks": {
+   "step": "draft",
+   "exists": true,
+   "updated": 1797914820.7797115,
+   "file": "draft_picks.csv"
+  },
+  "draft_grades": {
+   "step": "draft",
+   "exists": true,
+   "updated": 1797914820.788793,
+   "file": "draft_grades.csv"
+  },
+  "transactions": {
+   "step": "transactions",
+   "exists": true,
+   "updated": 1797914855.7799592,
+   "file": "transactions.csv"
+  },
+  "transaction_teams": {
+   "step": "transactions",
+   "exists": true,
+   "updated": 1797914855.7873473,
+   "file": "transaction_teams.csv"
+  },
+  "luck": {
+   "step": "insights",
+   "exists": true,
+   "updated": 1797914856.3278522,
+   "file": "luck.csv"
+  },
+  "lineups": {
+   "step": "insights",
+   "exists": true,
+   "updated": 1797914856.3295956,
+   "file": "lineups.csv"
+  },
+  "schedules": {
+   "step": "insights",
+   "exists": true,
+   "updated": 1797914856.3318155,
+   "file": "schedules.csv"
+  },
+  "positions": {
+   "step": "insights",
+   "exists": true,
+   "updated": 1797914856.3326814,
+   "file": "positions.csv"
+  },
+  "sources": {
+   "step": "insights",
+   "exists": true,
+   "updated": 1797914856.333176,
+   "file": "sources.csv"
+  },
+  "trades": {
+   "step": "insights",
+   "exists": true,
+   "updated": 1797914856.3335295,
+   "file": "trades.csv"
+  },
+  "recap": {
+   "step": "insights",
+   "exists": true,
+   "updated": 1797914856.3348505,
+   "file": "recap.csv"
+  },
+  "bracket": {
+   "step": "playoffs",
+   "exists": true,
+   "updated": 1797914856.4125695,
+   "file": "bracket.csv"
+  },
+  "whatif": {
+   "step": "playoffs",
+   "exists": true,
+   "updated": 1797914856.4145796,
+   "file": "whatif.csv"
+  },
+  "data_checks": {
+   "step": "checks",
+   "exists": true,
+   "updated": 1797914856.486531,
+   "file": "data_checks.csv"
+  }
+ },
+ "alltime": {
+  "datasets": {
+   "managers": {
+    "step": "alltime",
+    "exists": true,
+    "updated": 1797914856.797173,
+    "file": "managers.csv"
+   },
+   "seasons": {
+    "step": "alltime",
+    "exists": true,
+    "updated": 1797914856.798335,
+    "file": "seasons.csv"
+   },
+   "records": {
+    "step": "alltime",
+    "exists": true,
+    "updated": 1797914856.7992601,
+    "file": "records.csv"
+   },
+   "h2h": {
+    "step": "alltime",
+    "exists": true,
+    "updated": 1797914856.801186,
+    "file": "h2h.csv"
+   },
+   "players": {
+    "step": "alltime",
+    "exists": true,
+    "updated": 1797914856.8022575,
+    "file": "players.csv"
+   },
+   "moves": {
+    "step": "alltime",
+    "exists": true,
+    "updated": 1797914856.803559,
+    "file": "moves.csv"
+   }
+  }
+ }
+}

@@ -1,0 +1,121 @@
+category,rank,value,manager,team_name,opponent,opponent_team,year,week,detail
+Highest score,1,175.6,Charles,Charles's Cool Team,Eric,Farfanugin,2025,7,175.6-109.34
+Highest score,2,175.4,Eric,Olave To See It,Alex,Maybe F is for Fox,2026,1,175.4-127.16
+Highest score,3,171.44,Paul,U Lack’n The Staminaaahh,AJ,Hurts to be this good,2024,2,171.44-160.82
+Highest score,4,167.86,Eric,Farfanugin,Parker,TreVeyon My Wayward Son,2025,12,167.86-95.76
+Highest score,5,167.06,Sam,Henry’s Chuba & Skatty’s Fatty,Alex,Maybe F is for Fox,2026,5,167.06-160.3
+Highest score,6,164.6,Charles,Charles's Cool Team,Emiliano,Little Skeet-on-urboo,2025,15,"164.6-91.4, Quarterfinal"
+Highest score,7,161.28,Parker,TreVeyon My Wayward Son,Sam,Morning Chubb,2025,7,161.28-128.42
+Highest score,8,160.82,AJ,Hurts to be this good,Paul,U Lack’n The Staminaaahh,2024,2,160.82-171.44
+Highest score,9,160.3,Alex,Maybe F is for Fox,Sam,Henry’s Chuba & Skatty’s Fatty,2026,5,160.3-167.06
+Highest score,10,158.8,Eric,Olave To See It,Alex,Maybe F is for Fox,2026,12,158.8-106.44
+Lowest score,1,49.78,AJ,Giving Zay his Flowers,Parker,Ken You Digg It?,2026,13,49.78-87
+Lowest score,2,51.44,Cody,McCaffeinated Purdy Boys,Paul,U Lack’n The Staminaaahh,2024,1,51.44-101.44
+Lowest score,3,54.82,Michael,Brown Marks,Dylan,Injured Reserve,2026,7,54.82-87.36
+Lowest score,4,55.88,Charles,Everyone is Dead,AJ,Giving Zay his Flowers,2026,8,55.88-83.9
+Lowest score,5,57.26,Cody,Trash Cans,Colter,Burrows and Warrens,2026,1,57.26-105.36
+Lowest score,6,57.72,Charles,Everyone is Dead,Alex,Maybe F is for Fox,2026,10,57.72-149.04
+Lowest score,7,58.08,Paul,U Lack’n The Staminaaahh,Colter,Cookin' with Coleman,2025,4,58.08-94.58
+Lowest score,8,59.4,Dylan,Dylan's Definitive Team,Michael,Micah Parsons Green Bay Packer,2025,14,59.4-120.96
+Lowest score,9,61.34,Colter,Cookin' with Coleman,Dylan,Dylan's Definitive Team,2025,7,61.34-143.04
+Lowest score,10,61.46,Paul,Skoolisforfoolsloookaammeeee,Colter,Burrows and Warrens,2026,5,61.46-124.58
+Biggest blowout,1,91.32,Alex,Maybe F is for Fox,Charles,Everyone is Dead,2026,10,149.04-57.72
+Biggest blowout,2,81.7,Dylan,Dylan's Definitive Team,Colter,Cookin' with Coleman,2025,7,143.04-61.34
+Biggest blowout,3,80.12,Eric,Stroud Boys Stand By,AJ,Hurts to be this good,2024,12,146.58-66.46
+Biggest blowout,4,73.2,Charles,Charles's Cool Team,Emiliano,Little Skeet-on-urboo,2025,15,"164.6-91.4, Quarterfinal"
+Biggest blowout,5,72.1,Eric,Farfanugin,Parker,TreVeyon My Wayward Son,2025,12,167.86-95.76
+Biggest blowout,6,70.58,Dylan,Dylan's Definitive Team,AJ,Hurts to be this good,2025,8,136.96-66.38
+Biggest blowout,7,66.68,Dylan,Injured Reserve,Emiliano,You Lil Nix Can See Me,2026,9,150.8-84.12
+Biggest blowout,8,66.26,Charles,Charles's Cool Team,Eric,Farfanugin,2025,7,175.6-109.34
+Biggest blowout,9,66.06,Colter,Burrows and Warrens,Michael,Brown Marks,2026,8,154.18-88.12
+Biggest blowout,10,65.78,Charles,Charles's Cool Team,Michael,Micah Parsons Green Bay Packer,2025,12,130.14-64.36
+Closest game,1,0.14,Dylan,Dylan's Definitive Team,Sam,Morning Chuba,2024,5,77.28-77.14
+Closest game,2,0.24,Cody,McCaffeinated Purdy Boys,Alex,Maybe F is for Fox,2024,9,97.54-97.3
+Closest game,3,0.26,Charles,Charles's Cool Team,AJ,Hurts to be this good,2025,4,125.82-125.56
+Closest game,4,0.56,Dylan,Dylan's Definitive Team,Parker,Crème de la Cream Club,2024,10,100.1-99.54
+Closest game,5,0.58,Cody,McCaffeinated Purdy Boys,Michael,Pablo Sanchez Fan Club,2024,14,127.42-126.84
+Closest game,6,0.6,Parker,Ken You Digg It?,Alex,Maybe F is for Fox,2026,3,110.46-109.86
+Closest game,7,0.88,Cody,Trash Cans,Colter,Burrows and Warrens,2026,12,104.72-103.84
+Closest game,8,0.94,Eric,Stroud Boys Stand By,Michael,Pablo Sanchez Fan Club,2024,7,112.24-111.3
+Closest game,9,1.04,Emiliano,Little Skeet-on-urboo,Colter,Cookin' with Coleman,2025,11,71.62-70.58
+Closest game,10,1.12,Cody,McCaffeinated Purdy Boys,Sam,Morning Chuba,2024,10,109.22-108.1
+Most points in a loss,1,160.82,AJ,Hurts to be this good,Paul,U Lack’n The Staminaaahh,2024,2,160.82-171.44
+Most points in a loss,2,160.3,Alex,Maybe F is for Fox,Sam,Henry’s Chuba & Skatty’s Fatty,2026,5,160.3-167.06
+Most points in a loss,3,137.48,Eric,Stroud Boys Stand By,Sam,Morning Chuba,2024,14,137.48-144.48
+Most points in a loss,4,131.06,Dylan,Injured Reserve,Parker,Ken You Digg It?,2026,10,131.06-132.56
+Most points in a loss,5,129.8,Paul,U Lack’n The Staminaaahh,Alex,Maybe F is for Fox,2024,14,129.8-147.1
+Most points in a loss,6,128.6,Emiliano,THE CRAZY EYES,Eric,Stroud Boys Stand By,2024,9,128.6-136.14
+Most points in a loss,7,128.42,Sam,Morning Chubb,Parker,TreVeyon My Wayward Son,2025,7,128.42-161.28
+Most points in a loss,8,127.16,Alex,Maybe F is for Fox,Eric,Olave To See It,2026,1,127.16-175.4
+Most points in a loss,9,127.1,Parker,TreVeyon My Wayward Son,Charles,Charles's Cool Team,2025,17,"127.1-150.82, Championship"
+Most points in a loss,10,126.84,Michael,Pablo Sanchez Fan Club,Cody,McCaffeinated Purdy Boys,2024,14,126.84-127.42
+Fewest points in a win,1,70.36,Sam,Morning Chuba,Colter,Cookin' with Coleman,2024,2,70.36-66.02
+Fewest points in a win,2,71.62,Emiliano,Little Skeet-on-urboo,Colter,Cookin' with Coleman,2025,11,71.62-70.58
+Fewest points in a win,3,75.76,Emiliano,Little Skeet-on-urboo,Eric,Farfanugin,2025,13,75.76-70.4
+Fewest points in a win,4,77.28,Dylan,Dylan's Definitive Team,Sam,Morning Chuba,2024,5,77.28-77.14
+Fewest points in a win,5,79.96,Dylan,Dylan's Definitive Team,Michael,Micah Parsons Green Bay Packer,2025,3,79.96-78.22
+Fewest points in a win,6,83.74,Sam,Morning Chubb,Michael,Micah Parsons Green Bay Packer,2025,10,83.74-71.84
+Fewest points in a win,7,83.9,AJ,Giving Zay his Flowers,Charles,Everyone is Dead,2026,8,83.9-55.88
+Fewest points in a win,8,84.08,Parker,Ken You Digg It?,Cody,Trash Cans,2026,8,84.08-62.34
+Fewest points in a win,9,86.3,Dylan,Dylan's Definitive Team,Paul,U Lack’n The Staminaaahh,2024,7,86.3-79.68
+Fewest points in a win,10,86.54,Emiliano,THE CRAZY EYES,Charles,Charles's Cool Team,2024,4,86.54-68.28
+Highest-scoring game,1,332.26,Paul,U Lack’n The Staminaaahh,AJ,Hurts to be this good,2024,2,171.44-160.82
+Highest-scoring game,2,327.36,Sam,Henry’s Chuba & Skatty’s Fatty,Alex,Maybe F is for Fox,2026,5,167.06-160.3
+Highest-scoring game,3,302.56,Eric,Olave To See It,Alex,Maybe F is for Fox,2026,1,175.4-127.16
+Highest-scoring game,4,289.7,Parker,TreVeyon My Wayward Son,Sam,Morning Chubb,2025,7,161.28-128.42
+Highest-scoring game,5,284.94,Charles,Charles's Cool Team,Eric,Farfanugin,2025,7,175.6-109.34
+Highest-scoring game,6,281.96,Sam,Morning Chuba,Eric,Stroud Boys Stand By,2024,14,144.48-137.48
+Highest-scoring game,7,277.92,Charles,Charles's Cool Team,Parker,TreVeyon My Wayward Son,2025,17,"150.82-127.1, Championship"
+Highest-scoring game,8,276.9,Alex,Maybe F is for Fox,Paul,U Lack’n The Staminaaahh,2024,14,147.1-129.8
+Highest-scoring game,9,275.98,Sam,Henry’s Chuba & Skatty’s Fatty,Paul,Skoolisforfoolsloookaammeeee,2026,14,151.18-124.8
+Highest-scoring game,10,275.54,AJ,Hurts to be this good,Colter,Cookin' with Coleman,2024,9,157.1-118.44
+Longest win streak,1,7,Parker,TreVeyon My Wayward Son,,,2025,11,2025 wk 5 to 2025 wk 11
+Longest win streak,2,6,Parker,Ken You Digg It?,,,2026,13,2026 wk 8 to 2026 wk 13
+Longest win streak,3,6,Emiliano,Little Skeet-on-urboo,,,2025,8,2025 wk 3 to 2025 wk 8
+Longest win streak,4,6,Dylan,Dylan's Definitive Team,,,2024,10,2024 wk 5 to 2024 wk 10
+Longest win streak,5,5,AJ,Giving Zay his Flowers,,,2026,4,2025 wk 14 to 2026 wk 4
+Longest win streak,6,5,Dylan,Dylan's Definitive Team,,,2025,9,2025 wk 5 to 2025 wk 9
+Longest win streak,7,5,Colter,Cookin' with Coleman,,,2024,14,2024 wk 10 to 2024 wk 14
+Longest win streak,8,5,AJ,Hurts to be this good,,,2024,11,2024 wk 7 to 2024 wk 11
+Longest win streak,9,5,Parker,Crème de la Cream Club,,,2024,7,2024 wk 3 to 2024 wk 7
+Longest win streak,10,4,Colter,Burrows and Warrens,,,2026,10,2026 wk 7 to 2026 wk 10
+Longest losing streak,1,8,Emiliano,You Lil Nix Can See Me,,,2026,13,2026 wk 6 to 2026 wk 13
+Longest losing streak,2,7,AJ,Hurts to be this good,,,2025,13,2025 wk 7 to 2025 wk 13
+Longest losing streak,3,6,Charles,Everyone is Dead,,,2026,6,2026 wk 1 to 2026 wk 6
+Longest losing streak,4,6,Cody,Nacua Matata,,,2025,6,2025 wk 1 to 2025 wk 6
+Longest losing streak,5,6,Sam,Morning Chuba,,,2024,8,2024 wk 3 to 2024 wk 8
+Longest losing streak,6,6,AJ,Hurts to be this good,,,2024,6,2024 wk 1 to 2024 wk 6
+Longest losing streak,7,5,Michael,Brown Marks,,,2026,8,2026 wk 4 to 2026 wk 8
+Longest losing streak,8,5,Emiliano,You Lil Nix Can See Me,,,2026,4,2025 wk 15 to 2026 wk 4
+Longest losing streak,9,5,Alex,Maybe F is for Fox,,,2024,12,2024 wk 8 to 2024 wk 12
+Longest losing streak,10,5,Michael,Pablo Sanchez Fan Club,,,2024,11,2024 wk 7 to 2024 wk 11
+Best regular season,1,78.6,Sam,Henry’s Chuba & Skatty’s Fatty,,,2026,,"11-3, Still alive"
+Best regular season,2,78.6,Parker,Ken You Digg It?,,,2026,,"11-3, Still alive"
+Best regular season,3,71.4,Parker,TreVeyon My Wayward Son,,,2025,,"10-4, Runner-up"
+Best regular season,4,71.4,Colter,Cookin' with Coleman,,,2024,,"10-4, 3rd"
+Best regular season,5,71.4,Sam,Morning Chubb,,,2025,,"10-4, 3rd"
+Best regular season,6,71.4,Dylan,Dylan's Definitive Team,,,2025,,"10-4, 5th"
+Best regular season,7,71.4,AJ,Giving Zay his Flowers,,,2026,,"10-4, Lost in quarterfinal"
+Best regular season,8,64.3,Colter,Burrows and Warrens,,,2026,,"9-5, Still alive"
+Best regular season,9,64.3,Eric,Stroud Boys Stand By,,,2024,,"9-5, Runner-up"
+Best regular season,10,64.3,Emiliano,Little Skeet-on-urboo,,,2025,,"9-5, 6th"
+Worst regular season,1,14.3,Emiliano,You Lil Nix Can See Me,,,2026,,"2-12, Missed playoffs"
+Worst regular season,2,21.4,Charles,Everyone is Dead,,,2026,,"3-11, Missed playoffs"
+Worst regular season,3,21.4,AJ,Hurts to be this good,,,2025,,"3-11, Missed playoffs"
+Worst regular season,4,21.4,Cody,Nacua Matata,,,2025,,"3-11, Missed playoffs"
+Worst regular season,5,28.6,Michael,Pablo Sanchez Fan Club,,,2024,,"4-10, Missed playoffs"
+Worst regular season,6,35.7,Cody,Trash Cans,,,2026,,"5-9, Missed playoffs"
+Worst regular season,7,35.7,Alex,Maybe F is for Fox,,,2025,,"5-9, Missed playoffs"
+Worst regular season,8,35.7,Paul,Skoolisforfoolsloookaammeeee,,,2026,,"5-9, Missed playoffs"
+Worst regular season,9,35.7,Sam,Morning Chuba,,,2024,,"5-9, Missed playoffs"
+Worst regular season,10,35.7,Alex,Maybe F is for Fox,,,2024,,"5-9, Missed playoffs"
+Most points per game in a season,1,122.67,Parker,TreVeyon My Wayward Son,,,2025,,"10-4, Runner-up"
+Most points per game in a season,2,122.51,Colter,Cookin' with Coleman,,,2024,,"10-4, 3rd"
+Most points per game in a season,3,122.46,Sam,Henry’s Chuba & Skatty’s Fatty,,,2026,,"11-3, Still alive"
+Most points per game in a season,4,119.67,Alex,Maybe F is for Fox,,,2026,,"7-7, Missed playoffs"
+Most points per game in a season,5,117.46,Colter,Burrows and Warrens,,,2026,,"9-5, Still alive"
+Most points per game in a season,6,114.38,Sam,Morning Chubb,,,2025,,"10-4, 3rd"
+Most points per game in a season,7,113.99,Eric,Stroud Boys Stand By,,,2024,,"9-5, Runner-up"
+Most points per game in a season,8,113.11,Charles,Charles's Cool Team,,,2025,,"8-6, Champion"
+Most points per game in a season,9,113.06,Paul,U Lack’n The Staminaaahh,,,2024,,"7-7, Champion"
+Most points per game in a season,10,112.2,Eric,Olave To See It,,,2026,,"7-7, Still alive"

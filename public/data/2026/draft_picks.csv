@@ -1,0 +1,193 @@
+overall_pick,round,round_pick,fantasy_team,player_name,position,nfl_team,is_keeper,games,season_points,pos_rank_among_drafted,replacement_points,vor,value,value_rank,expected_value,surplus,picks_gained,verdict,player_id
+1,1,1,Maybe F is for Fox,Ja'Marr Chase,WR,Cin,0,14,226.7,WR3,113.2,113.5,113.5,8,113.5,0.0,-7,fair,33393
+2,1,2,Giving Zay his Flowers,Jonathan Taylor,RB,Ind,0,14,216.6,RB8,112.7,103.9,103.9,13,104.67,-0.77,-11,fair,32711
+3,1,3,Trash Cans,Saquon Barkley,RB,Phi,0,12,104.9,RB27,112.7,-7.8,0.0,100,104.67,-104.67,-97,bust,30972
+4,1,4,Skoolisforfoolsloookaammeeee,Amon-Ra St. Brown,WR,Det,0,14,216.12,WR5,113.2,102.92,102.92,14,104.67,-1.75,-10,fair,33500
+5,1,5,Injured Reserve,Christian McCaffrey,RB,SF,0,14,281.9,RB3,112.7,169.2,169.2,4,104.67,64.53,1,good,30121
+6,1,6,Burrows and Warrens,CeeDee Lamb,WR,Dal,0,14,246.6,WR2,113.2,133.4,133.4,6,104.67,28.73,0,good,32687
+7,1,7,You Lil Nix Can See Me,Justin Jefferson,WR,Min,0,13,174.8,WR10,113.2,61.6,61.6,33,104.67,-43.07,-26,reach,32692
+8,1,8,Henry’s Chuba & Skatty’s Fatty,Derrick Henry,RB,Bal,0,14,199.48,RB11,112.7,86.78,86.78,21,104.67,-17.89,-13,fair,29279
+9,1,9,Brown Marks,Omarion Hampton,RB,LAC,0,14,132.3,RB22,112.7,19.6,19.6,63,104.67,-85.07,-54,bust,41807
+10,1,10,Olave To See It,Jahmyr Gibbs,RB,Det,1,13,354.1,RB1,112.7,241.4,241.4,1,104.67,136.73,9,steal,40059
+11,1,11,Everyone is Dead,Bijan Robinson,RB,Atl,1,14,240.6,RB5,112.7,127.9,127.9,7,104.67,23.23,4,fair,40055
+12,1,12,Ken You Digg It?,Kenneth Walker III,RB,KC,0,10,209.9,RB9,112.7,97.2,97.2,15,97.2,0.0,-3,fair,33996
+13,2,1,Ken You Digg It?,Kyren Williams,RB,LAR,0,14,177.7,RB15,112.7,65.0,65.0,31,65.0,0.0,-18,fair,34120
+14,2,2,Everyone is Dead,De'Von Achane,RB,Mia,0,3,21.1,RB55,112.7,-91.6,0.0,175,54.65,-54.65,-161,reach,40118
+15,2,3,Olave To See It,Nico Collins,WR,Hou,0,12,145.0,WR18,113.2,31.8,31.8,49,54.65,-22.85,-34,fair,33477
+16,2,4,Brown Marks,A.J. Brown,WR,NE,0,4,18.3,WR65,113.2,-94.9,0.0,178,54.65,-54.65,-162,reach,31883
+17,2,5,Henry’s Chuba & Skatty’s Fatty,Malik Nabers,WR,NYG,0,14,165.1,WR15,113.2,51.9,51.9,41,54.65,-2.75,-24,fair,40899
+18,2,6,You Lil Nix Can See Me,Brock Bowers,TE,LV,0,10,147.3,TE4,91.9,55.4,55.4,38,54.65,0.75,-20,fair,40878
+19,2,7,Burrows and Warrens,Ashton Jeanty,RB,LV,0,14,195.4,RB13,112.7,82.7,82.7,23,54.65,28.05,-4,good,41791
+20,2,8,Injured Reserve,Javonte Williams,RB,Dal,0,14,224.1,RB6,112.7,111.4,111.4,9,54.65,56.75,11,good,33423
+21,2,9,Skoolisforfoolsloookaammeeee,Chase Brown,RB,Cin,1,14,153.2,RB19,112.7,40.5,40.5,47,54.65,-14.15,-26,fair,40196
+22,2,10,Trash Cans,Puka Nacua,WR,LAR,1,7,138.6,WR23,113.2,25.4,25.4,58,54.65,-29.25,-36,reach,40168
+23,2,11,Giving Zay his Flowers,Jeremiyah Love,RB,Ari,0,6,47.9,RB49,112.7,-64.8,0.0,163,54.65,-54.65,-140,reach,42625
+24,2,12,Maybe F is for Fox,Drake London,WR,Atl,0,14,168.7,WR13,113.2,55.5,55.5,37,54.65,0.85,-13,fair,33963
+25,3,1,Maybe F is for Fox,Josh Allen,QB,Buf,0,14,327.58,QB1,220.06,107.52,107.52,11,54.65,52.87,14,good,30977
+26,3,2,Giving Zay his Flowers,Tee Higgins,WR,Cin,0,12,180.9,WR9,113.2,67.7,67.7,30,54.65,13.05,-4,fair,32703
+27,3,3,Trash Cans,DeVonta Smith,WR,Phi,0,9,132.0,WR25,113.2,18.8,18.8,64,54.65,-35.85,-37,reach,33398
+28,3,4,Skoolisforfoolsloookaammeeee,Jaylen Waddle,WR,Den,0,14,107.1,WR35,113.2,-6.1,0.0,96,54.65,-54.65,-68,reach,33394
+29,3,5,Injured Reserve,Rashee Rice,WR,KC,0,11,86.8,WR45,113.2,-26.4,0.0,124,54.65,-54.65,-95,reach,40084
+30,3,6,Burrows and Warrens,Trey McBride,TE,Ari,0,14,180.5,TE1,91.9,88.6,88.6,19,54.65,33.95,11,good,34010
+31,3,7,You Lil Nix Can See Me,Breece Hall,RB,NYJ,0,9,92.8,RB31,112.7,-19.9,0.0,116,54.65,-54.65,-85,reach,33991
+32,3,8,Henry’s Chuba & Skatty’s Fatty,Jaxon Smith-Njigba,WR,Sea,1,14,304.76,WR1,113.2,191.56,191.56,3,54.65,136.91,29,steal,40041
+33,3,9,Brown Marks,Tetairoa McMillan,WR,Car,0,14,200.4,WR7,113.2,87.2,87.2,20,54.65,32.55,13,good,41793
+34,3,10,Olave To See It,Chris Olave,WR,NO,0,14,192.4,WR8,113.2,79.2,79.2,24,54.65,24.55,10,fair,33966
+35,3,11,Everyone is Dead,Colston Loveland,TE,Chi,0,11,74.2,TE15,91.9,-17.7,0.0,112,54.65,-54.65,-77,reach,41795
+36,3,12,Ken You Digg It?,Christian Watson,WR,GB,0,14,218.8,WR4,113.2,105.6,105.6,12,54.65,50.95,24,good,33989
+37,4,1,Ken You Digg It?,George Pickens,WR,Dal,1,13,167.6,WR14,113.2,54.4,54.4,39,54.65,-0.25,-2,fair,34007
+38,4,2,Everyone is Dead,Lamar Jackson,QB,Bal,0,5,79.08,QB19,220.06,-140.98,0.0,189,54.65,-54.65,-151,reach,31002
+39,4,3,Olave To See It,D'Andre Swift,RB,Chi,0,13,196.4,RB12,112.7,83.7,83.7,22,54.65,29.05,17,good,32705
+40,4,4,Brown Marks,James Cook III,RB,Buf,1,14,249.3,RB4,112.7,136.6,136.6,5,54.65,81.95,35,steal,34019
+41,4,5,Henry’s Chuba & Skatty’s Fatty,Cam Skattebo,RB,NYG,0,12,126.1,RB24,112.7,13.4,13.4,71,32.24,-18.84,-30,fair,41922
+42,4,6,You Lil Nix Can See Me,Ladd McConkey,WR,LAC,0,11,98.1,WR39,113.2,-15.1,0.0,108,32.24,-32.24,-66,reach,40908
+43,4,7,Burrows and Warrens,Luther Burden III,WR,Chi,0,14,157.4,WR16,113.2,44.2,44.2,46,32.24,11.96,-3,fair,41824
+44,4,8,Injured Reserve,Tyler Warren,TE,Ind,0,12,91.9,TE10,91.9,0.0,0.0,84,32.24,-32.24,-40,reach,41799
+45,4,9,Skoolisforfoolsloookaammeeee,David Montgomery,RB,Hou,0,8,67.7,RB43,112.7,-45.0,0.0,147,32.24,-32.24,-102,reach,31905
+46,4,10,Trash Cans,Travis Etienne Jr.,RB,NO,0,9,86.5,RB32,112.7,-26.2,0.0,122,32.24,-32.24,-76,reach,33413
+47,4,11,Giving Zay his Flowers,DJ Moore,WR,Buf,0,12,137.3,WR24,113.2,24.1,24.1,62,32.24,-8.14,-15,fair,30994
+48,4,12,Maybe F is for Fox,Bucky Irving,RB,TB,0,13,221.4,RB7,112.7,108.7,108.7,10,32.24,76.46,38,steal,40993
+49,5,1,Maybe F is for Fox,Bhayshul Tuten,RB,Jax,0,12,172.6,RB16,112.7,59.9,59.9,34,32.24,27.66,15,good,41900
+50,5,2,Giving Zay his Flowers,Zay Flowers,WR,Bal,1,13,170.5,WR11,113.2,57.3,57.3,35,32.24,25.06,15,good,40039
+51,5,3,Trash Cans,Terry McLaurin,WR,Was,0,5,38.5,WR62,113.2,-74.7,0.0,169,32.24,-32.24,-118,reach,31908
+52,5,4,Skoolisforfoolsloookaammeeee,Quinshon Judkins,RB,Cle,0,11,112.7,RB25,112.7,0.0,0.0,85,32.24,-32.24,-33,reach,41821
+53,5,5,Injured Reserve,Parker Washington,WR,Jax,0,11,140.88,WR22,113.2,27.68,27.68,56,32.24,-4.56,-3,fair,40234
+54,5,6,Burrows and Warrens,Joe Burrow,QB,Cin,0,14,312.44,QB2,220.06,92.38,92.38,16,32.24,60.14,38,good,32671
+55,5,7,You Lil Nix Can See Me,Jameson Williams,WR,Det,0,14,169.2,WR12,113.2,56.0,56.0,36,32.24,23.76,19,fair,33967
+56,5,8,Henry’s Chuba & Skatty’s Fatty,Caleb Williams,QB,Chi,0,11,220.06,QB9,220.06,0.0,0.0,86,19.46,-19.46,-30,fair,40900
+57,5,9,Brown Marks,Garrett Wilson,WR,NYJ,0,13,141.9,WR20,113.2,28.7,28.7,54,19.46,9.24,3,fair,33965
+58,5,10,Olave To See It,Jadarian Price,RB,Sea,0,7,43.26,RB50,112.7,-69.44,0.0,167,19.46,-19.46,-109,fair,42654
+59,5,11,Everyone is Dead,Davante Adams,WR,LAR,0,6,87.0,WR44,113.2,-26.2,0.0,123,19.46,-19.46,-64,fair,27581
+60,5,12,Ken You Digg It?,Rhamondre Stevenson,RB,NE,0,13,160.8,RB18,112.7,48.1,48.1,45,19.46,28.64,15,good,33508
+61,6,1,Ken You Digg It?,Chris Godwin Jr.,WR,TB,0,13,56.0,WR57,113.2,-57.2,0.0,160,19.46,-19.46,-99,fair,30197
+62,6,2,Everyone is Dead,Rome Odunze,WR,Chi,0,14,151.4,WR17,113.2,38.2,38.2,48,19.46,18.74,14,fair,40901
+63,6,3,Olave To See It,Tucker Kraft,TE,GB,0,13,86.1,TE12,91.9,-5.8,0.0,95,19.46,-19.46,-32,fair,40102
+64,6,4,Brown Marks,MarShawn Lloyd,RB,GB,0,10,52.8,RB48,112.7,-59.9,0.0,161,19.46,-19.46,-97,fair,40971
+65,6,5,Henry’s Chuba & Skatty’s Fatty,Harold Fannin Jr.,TE,Cle,0,14,141.3,TE6,91.9,49.4,49.4,43,19.46,29.94,22,good,41877
+66,6,6,You Lil Nix Can See Me,TreVeyon Henderson,RB,NE,0,6,31.3,RB51,112.7,-81.4,0.0,170,19.46,-19.46,-104,fair,41823
+67,6,7,Burrows and Warrens,Jaylen Warren,RB,Pit,0,14,165.9,RB17,112.7,53.2,53.2,40,19.46,33.74,27,good,34447
+68,6,8,Injured Reserve,Jalen Hurts,QB,Phi,0,5,80.02,QB18,220.06,-140.04,0.0,188,19.46,-19.46,-120,fair,32723
+69,6,9,Skoolisforfoolsloookaammeeee,Marvin Harrison Jr.,WR,Hou,0,11,73.2,WR50,113.2,-40.0,0.0,144,19.46,-19.46,-75,fair,40893
+70,6,10,Trash Cans,Justin Herbert,QB,LAC,0,13,179.32,QB15,220.06,-40.74,0.0,145,19.46,-19.46,-75,fair,32676
+71,6,11,Giving Zay his Flowers,Sam LaPorta,TE,Det,0,14,109.7,TE7,91.9,17.8,17.8,65,19.46,-1.66,6,fair,40064
+72,6,12,Maybe F is for Fox,Mike Evans,WR,SF,0,11,123.1,WR30,113.2,9.9,9.9,75,19.46,-9.56,-3,fair,27535
+73,7,1,Maybe F is for Fox,Emeka Egbuka,WR,TB,1,12,99.9,WR37,113.2,-13.3,0.0,105,19.46,-19.46,-32,fair,41804
+74,7,2,Giving Zay his Flowers,Brian Thomas Jr.,WR,Jax,0,14,44.1,WR58,113.2,-69.1,0.0,164,19.46,-19.46,-90,fair,40883
+75,7,3,Trash Cans,Kyle Pitts Sr.,TE,Atl,0,14,92.3,TE9,91.9,0.4,0.4,83,19.46,-19.06,-8,fair,33392
+76,7,4,Skoolisforfoolsloookaammeeee,Patrick Mahomes,QB,KC,0,13,236.64,QB7,220.06,16.58,16.58,67,19.46,-2.88,9,fair,30123
+77,7,5,Injured Reserve,Rico Dowdle,RB,Pit,0,11,61.9,RB44,112.7,-50.8,0.0,152,19.46,-19.46,-75,fair,33100
+78,7,6,Burrows and Warrens,Carnell Tate,WR,Ten,0,12,142.7,WR19,113.2,29.5,29.5,52,19.46,10.04,26,fair,42626
+79,7,7,You Lil Nix Can See Me,J.K. Dobbins,RB,Jax,0,12,74.8,RB40,112.7,-37.9,0.0,142,19.46,-19.46,-63,fair,32725
+80,7,8,Henry’s Chuba & Skatty’s Fatty,Chuba Hubbard,RB,Car,0,14,307.5,RB2,112.7,194.8,194.8,2,19.46,175.34,78,steal,33514
+81,7,9,Brown Marks,Trevor Lawrence,QB,Jax,0,13,220.88,QB8,220.06,0.82,0.82,82,16.12,-15.3,-1,fair,33389
+82,7,10,Olave To See It,Jayden Daniels,QB,Was,0,12,188.96,QB12,220.06,-31.1,0.0,131,16.12,-16.12,-49,fair,40896
+83,7,11,Everyone is Dead,Jonathon Brooks,RB,Car,0,5,28.5,RB52,112.7,-84.2,0.0,171,16.12,-16.12,-88,fair,40926
+84,7,12,Ken You Digg It?,Stefon Diggs,WR,Was,0,13,130.4,WR26,113.2,17.2,17.2,66,16.12,1.08,18,fair,28534
+85,8,1,Ken You Digg It?,Jordan Mason,RB,Min,0,10,74.3,RB41,112.7,-38.4,0.0,143,16.12,-16.12,-58,fair,34320
+86,8,2,Everyone is Dead,Alec Pierce,WR,Ind,0,2,9.7,WR67,113.2,-103.5,0.0,184,16.12,-16.12,-98,fair,34008
+87,8,3,Olave To See It,DK Metcalf,WR,Pit,0,14,115.8,WR33,113.2,2.6,2.6,81,16.12,-13.52,6,fair,31896
+88,8,4,Brown Marks,Jacory Croskey-Merritt,RB,Was,0,10,98.5,RB28,112.7,-14.2,0.0,106,16.12,-16.12,-18,fair,42010
+89,8,5,Henry’s Chuba & Skatty’s Fatty,Jayden Reed,WR,GB,0,2,4.4,WR68,113.2,-108.8,0.0,185,16.12,-16.12,-96,fair,40063
+90,8,6,You Lil Nix Can See Me,Bo Nix,QB,Den,0,14,204.38,QB10,220.06,-15.68,0.0,110,16.12,-16.12,-20,fair,40875
+91,8,7,Burrows and Warrens,Tony Pollard,RB,Ten,0,14,202.4,RB10,112.7,89.7,89.7,18,16.12,73.58,73,good,31960
+92,8,8,Injured Reserve,Josh Downs,WR,KC,0,14,98.18,WR38,113.2,-15.02,0.0,107,16.12,-16.12,-15,fair,40126
+93,8,9,Skoolisforfoolsloookaammeeee,George Kittle,TE,SF,0,14,169.7,TE3,91.9,77.8,77.8,27,16.12,61.68,66,good,30259
+94,8,10,Trash Cans,Quentin Johnston,WR,LAC,0,13,78.8,WR47,113.2,-34.4,0.0,136,16.12,-16.12,-42,fair,40051
+95,8,11,Giving Zay his Flowers,Kenny Gainwell,RB,TB,0,11,75.12,RB39,112.7,-37.58,0.0,140,16.12,-16.12,-45,fair,33538
+96,8,12,Maybe F is for Fox,Blake Corum,RB,LAR,0,14,182.5,RB14,112.7,69.8,69.8,29,16.12,53.68,67,good,40962
+97,9,1,Maybe F is for Fox,Josh Jacobs,RB,GB,0,6,81.1,RB36,112.7,-31.6,0.0,132,12.87,-12.87,-35,fair,31856
+98,9,2,Giving Zay his Flowers,De'Zhaun Stribling,WR,SF,0,0,0.0,WR69,113.2,-113.2,0.0,186,12.87,-12.87,-88,fair,42655
+99,9,3,Trash Cans,RJ Harvey,RB,Den,0,9,93.8,RB30,112.7,-18.9,0.0,114,12.87,-12.87,-15,fair,41845
+100,9,4,Skoolisforfoolsloookaammeeee,Brandon Aubrey,K,Dal,0,14,128.3,K7,133.0,-4.7,0.0,94,12.87,-12.87,6,fair,40819
+101,9,5,Injured Reserve,Rams,DEF,LAR,0,14,97.0,DEF6,98.0,-1.0,0.0,89,12.87,-12.87,12,fair,
+102,9,6,Burrows and Warrens,Kyle Monangai,RB,Chi,0,9,109.4,RB26,112.7,-3.3,0.0,92,12.87,-12.87,10,fair,42025
+103,9,7,You Lil Nix Can See Me,Courtland Sutton,WR,Den,0,14,59.6,WR56,113.2,-53.6,0.0,157,12.87,-12.87,-54,fair,31010
+104,9,8,Henry’s Chuba & Skatty’s Fatty,Jason Myers,K,Sea,0,14,123.3,K9,133.0,-9.7,0.0,102,12.87,-12.87,2,fair,28378
+105,9,9,Brown Marks,KC Concepcion Jr.,WR,Cle,0,14,123.22,WR28,113.2,10.02,10.02,72,12.87,-2.85,33,fair,42646
+106,9,10,Olave To See It,Michael Pittman Jr.,WR,Pit,0,7,19.1,WR64,113.2,-94.1,0.0,177,12.87,-12.87,-71,fair,32704
+107,9,11,Everyone is Dead,Jordan Addison,WR,Min,0,10,77.1,WR49,113.2,-36.1,0.0,138,12.87,-12.87,-31,fair,40042
+108,9,12,Ken You Digg It?,Drake Maye,QB,NE,1,10,182.2,QB14,220.06,-37.86,0.0,141,12.87,-12.87,-33,fair,40881
+109,10,1,Ken You Digg It?,Juwan Johnson,TE,NO,0,13,88.0,TE11,91.9,-3.9,0.0,93,12.87,-12.87,16,fair,33113
+110,10,2,Everyone is Dead,Chris Rodriguez Jr.,RB,Jax,0,13,83.5,RB34,112.7,-29.2,0.0,129,12.87,-12.87,-19,fair,40231
+111,10,3,Olave To See It,Jordyn Tyson,WR,NO,0,7,44.0,WR59,113.2,-69.2,0.0,165,12.87,-12.87,-54,fair,42630
+112,10,4,Brown Marks,Dalton Kincaid,TE,Buf,0,13,98.0,TE8,91.9,6.1,6.1,77,12.87,-6.77,35,fair,40048
+113,10,5,Henry’s Chuba & Skatty’s Fatty,Aaron Jones Sr.,RB,Min,0,14,141.5,RB21,112.7,28.8,28.8,53,12.87,15.93,60,fair,30295
+114,10,6,You Lil Nix Can See Me,Texans,DEF,Hou,0,14,96.0,DEF7,98.0,-2.0,0.0,90,12.87,-12.87,24,fair,
+115,10,7,Burrows and Warrens,Michael Wilson,WR,Ari,0,9,95.18,WR41,113.2,-18.02,0.0,113,12.87,-12.87,2,fair,40121
+116,10,8,Injured Reserve,Matthew Golden,WR,GB,0,14,204.5,WR6,113.2,91.3,91.3,17,12.87,78.43,99,steal,41808
+117,10,9,Skoolisforfoolsloookaammeeee,Jalen Coker,WR,Car,0,13,121.48,WR31,113.2,8.28,8.28,76,12.87,-4.59,41,fair,41293
+118,10,10,Trash Cans,Makai Lemon,WR,Phi,0,14,88.3,WR43,113.2,-24.9,0.0,121,12.87,-12.87,-3,fair,42642
+119,10,11,Giving Zay his Flowers,Dak Prescott,QB,Dal,1,14,299.16,QB3,220.06,79.1,79.1,25,12.87,66.23,94,good,29369
+120,10,12,Maybe F is for Fox,Isaiah Likely,TE,NYG,0,14,170.8,TE2,91.9,78.9,78.9,26,12.87,66.03,94,good,34095
+121,11,1,Maybe F is for Fox,Keaton Mitchell,RB,LAC,0,13,56.8,RB47,112.7,-55.9,0.0,159,12.87,-12.87,-38,fair,40641
+122,11,2,Giving Zay his Flowers,Romeo Doubs,WR,NE,0,8,61.9,WR55,113.2,-51.3,0.0,155,12.87,-12.87,-33,fair,34088
+123,11,3,Trash Cans,Rashid Shaheed,WR,Sea,0,12,63.96,WR53,113.2,-49.24,0.0,151,12.87,-12.87,-28,fair,34659
+124,11,4,Skoolisforfoolsloookaammeeee,Rachaad White,RB,Was,0,13,84.74,RB33,112.7,-27.96,0.0,128,12.87,-12.87,-4,fair,34047
+125,11,5,Injured Reserve,Harrison Mevis,K,LAR,0,5,33.9,K12,133.0,-99.1,0.0,179,12.87,-12.87,-54,fair,41312
+126,11,6,Burrows and Warrens,Xavier Worthy,WR,KC,0,13,68.1,WR51,113.2,-45.1,0.0,148,12.87,-12.87,-22,fair,40877
+127,11,7,You Lil Nix Can See Me,Brenton Strange,TE,Jax,0,13,78.9,TE14,91.9,-13.0,0.0,104,12.87,-12.87,23,fair,40078
+128,11,8,Henry’s Chuba & Skatty’s Fatty,Broncos,DEF,Den,0,14,108.0,DEF4,98.0,10.0,10.0,73,12.87,-2.87,55,fair,
+129,11,9,Brown Marks,Woody Marks,RB,Hou,0,13,97.6,RB29,112.7,-15.1,0.0,109,12.87,-12.87,20,fair,41902
+130,11,10,Olave To See It,Isiah Pacheco,RB,Det,0,1,9.34,RB58,112.7,-103.36,0.0,183,12.87,-12.87,-53,fair,34207
+131,11,11,Everyone is Dead,Wan'Dale Robinson,WR,Ten,0,9,62.3,WR54,113.2,-50.9,0.0,153,12.87,-12.87,-22,fair,33998
+132,11,12,Ken You Digg It?,Jonah Coleman,RB,Den,0,10,143.44,RB20,112.7,30.74,30.74,51,12.87,17.87,81,fair,42730
+133,12,1,Ken You Digg It?,Ka'imi Fairbairn,K,Hou,0,14,158.3,K1,133.0,25.3,25.3,59,12.87,12.43,74,fair,29792
+134,12,2,Everyone is Dead,Seahawks,DEF,Sea,0,14,124.0,DEF2,98.0,26.0,26.0,57,12.87,13.13,77,fair,
+135,12,3,Olave To See It,Jakobi Meyers,WR,Jax,0,14,119.1,WR32,113.2,5.9,5.9,78,12.87,-6.97,57,fair,32231
+136,12,4,Brown Marks,Brock Purdy,QB,SF,0,13,296.54,QB4,220.06,76.48,76.48,28,12.87,63.61,108,good,34218
+137,12,5,Henry’s Chuba & Skatty’s Fatty,Travis Kelce,TE,KC,0,13,142.7,TE5,91.9,50.8,50.8,42,12.87,37.93,95,good,26686
+138,12,6,You Lil Nix Can See Me,Matthew Stafford,QB,LAR,0,14,196.5,QB11,220.06,-23.56,0.0,120,7.47,-7.47,18,fair,9265
+139,12,7,Burrows and Warrens,Jaxson Dart,QB,NYG,0,2,27.4,QB22,220.06,-192.66,0.0,192,7.47,-7.47,-53,fair,41810
+140,12,8,Injured Reserve,Mark Andrews,TE,Bal,0,14,65.5,TE16,91.9,-26.4,0.0,125,7.47,-7.47,15,fair,31056
+141,12,9,Skoolisforfoolsloookaammeeee,Khalil Shakir,WR,Buf,0,14,141.82,WR21,113.2,28.62,28.62,55,7.47,21.15,86,fair,34104
+142,12,10,Trash Cans,Mike Washington Jr.,RB,LV,0,14,57.6,RB46,112.7,-55.1,0.0,158,7.47,-7.47,-16,fair,42744
+143,12,11,Giving Zay his Flowers,Tank Bigsby,RB,Phi,0,6,19.14,RB56,112.7,-93.56,0.0,176,7.47,-7.47,-33,fair,40095
+144,12,12,Maybe F is for Fox,Dontayvion Wicks,WR,Phi,0,6,43.9,WR60,113.2,-69.3,0.0,166,7.47,-7.47,-22,fair,40201
+145,13,1,Maybe F is for Fox,Ray Davis,RB,Buf,0,14,26.6,RB53,112.7,-86.1,0.0,173,7.47,-7.47,-28,fair,40980
+146,13,2,Giving Zay his Flowers,Eagles,DEF,Phi,0,14,66.0,DEF12,98.0,-32.0,0.0,133,7.47,-7.47,13,fair,
+147,13,3,Trash Cans,Jared Goff,QB,Det,0,14,251.7,QB6,220.06,31.64,31.64,50,7.47,24.17,97,fair,29235
+148,13,4,Skoolisforfoolsloookaammeeee,Dallas Goedert,TE,Phi,0,9,64.2,TE17,91.9,-27.7,0.0,127,7.47,-7.47,21,fair,31019
+149,13,5,Injured Reserve,Tyler Allgeier,RB,Ari,0,14,126.2,RB23,112.7,13.5,13.5,70,7.47,6.03,79,fair,34107
+150,13,6,Burrows and Warrens,Cameron Dicker,K,LAC,1,14,110.6,K10,133.0,-22.4,0.0,119,7.47,-7.47,31,fair,34344
+151,13,7,You Lil Nix Can See Me,Samaje Perine,RB,Cin,0,14,83.44,RB35,112.7,-29.26,0.0,130,7.47,-7.47,21,fair,30227
+152,13,8,Henry’s Chuba & Skatty’s Fatty,Tyjae Spears,RB,Ten,0,7,22.9,RB54,112.7,-89.8,0.0,174,7.47,-7.47,-22,fair,40119
+153,13,9,Brown Marks,Kaelon Black,RB,SF,0,14,78.9,RB38,112.7,-33.8,0.0,135,7.47,-7.47,18,fair,42712
+154,13,10,Olave To See It,Zach Charbonnet,RB,Sea,0,7,80.0,RB37,112.7,-32.7,0.0,134,7.47,-7.47,20,fair,40075
+155,13,11,Everyone is Dead,Jalen McMillan,WR,TB,0,5,13.2,WR66,113.2,-100.0,0.0,180,7.47,-7.47,-25,fair,40954
+156,13,12,Ken You Digg It?,Lions,DEF,Det,0,14,103.0,DEF5,98.0,5.0,5.0,80,7.47,-2.47,76,fair,
+157,14,1,Ken You Digg It?,Adonai Mitchell,WR,NYJ,0,10,78.4,WR48,113.2,-34.8,0.0,137,7.47,-7.47,20,fair,40915
+158,14,2,Everyone is Dead,Denzel Boston,WR,Cle,0,13,96.62,WR40,113.2,-16.58,0.0,111,7.47,-7.47,47,fair,42661
+159,14,3,Olave To See It,Jaguars,DEF,Jax,0,14,123.0,DEF3,98.0,25.0,25.0,60,7.47,17.53,99,fair,
+160,14,4,Brown Marks,Ravens,DEF,Bal,0,14,79.0,DEF10,98.0,-19.0,0.0,115,7.47,-7.47,45,fair,
+161,14,5,Henry’s Chuba & Skatty’s Fatty,Deebo Samuel Sr.,WR,SF,0,10,123.18,WR29,113.2,9.98,9.98,74,7.47,2.51,87,fair,31868
+162,14,6,You Lil Nix Can See Me,Najee Harris,RB,NYG,0,5,10.9,RB57,112.7,-101.8,0.0,181,7.47,-7.47,-19,fair,33412
+163,14,7,Burrows and Warrens,Patriots,DEF,NE,0,13,90.0,DEF9,98.0,-8.0,0.0,101,7.47,-7.47,62,fair,
+164,14,8,Injured Reserve,Brian Robinson Jr.,RB,Atl,0,7,60.26,RB45,112.7,-52.44,0.0,156,7.47,-7.47,8,fair,34054
+165,14,9,Skoolisforfoolsloookaammeeee,Vikings,DEF,Min,0,14,147.0,DEF1,98.0,49.0,49.0,44,7.47,41.53,121,good,
+166,14,10,Trash Cans,Tre Tucker,WR,LV,0,14,128.8,WR27,113.2,15.6,15.6,69,7.47,8.13,97,fair,40114
+167,14,11,Giving Zay his Flowers,Will Reichard,K,Min,0,14,149.3,K3,133.0,16.3,16.3,68,7.47,8.83,99,fair,41093
+168,14,12,Maybe F is for Fox,Ja'Kobi Lane,WR,Bal,0,10,38.8,WR61,113.2,-74.4,0.0,168,7.47,-7.47,0,fair,42702
+169,15,1,Maybe F is for Fox,Jets,DEF,NYJ,0,14,91.0,DEF8,98.0,-7.0,0.0,98,7.47,-7.47,71,fair,
+170,15,2,Giving Zay his Flowers,Kyler Murray,QB,Min,0,6,73.58,QB20,220.06,-146.48,0.0,190,7.47,-7.47,-20,fair,31833
+171,15,3,Trash Cans,Chargers,DEF,LAC,0,14,77.0,DEF11,98.0,-21.0,0.0,118,7.47,-7.47,53,fair,
+172,15,4,Skoolisforfoolsloookaammeeee,Sam Darnold,QB,Sea,0,11,159.74,QB16,220.06,-60.32,0.0,162,7.47,-7.47,10,fair,30973
+173,15,5,Injured Reserve,Jordan Love,QB,GB,0,14,284.78,QB5,220.06,64.72,64.72,32,7.47,57.25,141,good,32696
+174,15,6,Burrows and Warrens,Caleb Douglas,WR,Mia,0,11,93.1,WR42,113.2,-20.1,0.0,117,7.47,-7.47,57,fair,42697
+175,15,7,You Lil Nix Can See Me,Cam Little,K,Jax,0,14,157.5,K2,133.0,24.5,24.5,61,7.47,17.03,114,fair,41062
+176,15,8,Henry’s Chuba & Skatty’s Fatty,Malik Willis,QB,Mia,0,9,117.24,QB17,220.06,-102.82,0.0,182,1.73,-1.73,-6,fair,34042
+177,15,9,Brown Marks,Pat Bryant,WR,Den,0,10,113.2,WR34,113.2,0.0,0.0,87,1.73,-1.73,90,fair,41860
+178,15,10,Olave To See It,Evan McPherson,K,Cin,0,14,138.2,K4,133.0,5.2,5.2,79,1.73,3.47,99,fair,33537
+179,15,11,Everyone is Dead,Dylan Sampson,RB,Cle,0,9,68.46,RB42,112.7,-44.24,0.0,146,0.0,0.0,33,fair,41907
+180,15,12,Ken You Digg It?,Tyler Shough,QB,NO,0,11,183.12,QB13,220.06,-36.94,0.0,139,0.0,0.0,41,fair,41825
+181,16,1,Ken You Digg It?,Jalen Nailor,WR,LV,0,13,28.9,WR63,113.2,-84.3,0.0,172,0.0,0.0,9,fair,34147
+182,16,2,Everyone is Dead,Jake Bates,K,Det,0,14,133.0,K5,133.0,0.0,0.0,88,0.0,0.0,94,fair,40835
+183,16,3,Olave To See It,Jake Ferguson,TE,Dal,0,9,45.1,TE18,91.9,-46.8,0.0,149,0.0,0.0,34,fair,34085
+184,16,4,Brown Marks,Tyler Loop,K,Bal,0,9,82.1,K11,133.0,-50.9,0.0,154,0.0,0.0,30,fair,41988
+185,16,5,Henry’s Chuba & Skatty’s Fatty,Malik Washington,WR,Mia,0,11,85.86,WR46,113.2,-27.34,0.0,126,0.0,0.0,59,fair,41058
+186,16,6,You Lil Nix Can See Me,Keenan Allen,WR,SF,0,14,103.4,WR36,113.2,-9.8,0.0,103,0.0,0.0,83,fair,26699
+187,16,7,Burrows and Warrens,Travis Hunter,WR,Jax,0,0,0.0,WR70,113.2,-113.2,0.0,187,0.0,0.0,0,fair,41787
+188,16,8,Injured Reserve,Kayshon Boutte,WR,Hou,0,10,64.4,WR52,113.2,-48.8,0.0,150,0.0,0.0,38,fair,40224
+189,16,9,Skoolisforfoolsloookaammeeee,Shedeur Sanders,QB,Cle,0,7,64.84,QB21,220.06,-155.22,0.0,191,0.0,0.0,-2,fair,41930
+190,16,10,Trash Cans,Wil Lutz,K,Den,0,14,126.9,K8,133.0,-6.1,0.0,97,0.0,0.0,93,fair,29754
+191,16,11,Giving Zay his Flowers,Dalton Schultz,TE,Hou,0,14,84.9,TE13,91.9,-7.0,0.0,99,0.0,0.0,92,fair,31107
+192,16,12,Maybe F is for Fox,Cairo Santos,K,Chi,0,14,129.9,K6,133.0,-3.1,0.0,91,0.0,0.0,101,fair,28227

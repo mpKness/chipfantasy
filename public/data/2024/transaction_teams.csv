@@ -1,0 +1,13 @@
+rank,team,total_value,pickup_value,drop_cost,trade_value,transactions,adds,drops,trades,pickup_started_points,pickup_weeks_started,best_move,worst_move
+1,Stroud Boys Stand By,88.9,88.9,0.0,0,37,37,37,0,457.6,37,"added Ka'imi Fairbairn wk5 (9 starts, 107 pts, +34)","added Noah Gray wk15 (1 starts, 1.5 pts, -6)"
+2,Hurts to be this good,57.4,44.2,0.0,13.2,8,7,7,1,165.7,13,"added Jonnu Smith wk9 (6 starts, 85.6 pts, +40)","added Zane Gonzalez wk17 (1 starts, 6 pts, -2)"
+3,U Lack’n The Staminaaahh,47.5,50.2,-2.7,0,19,16,16,0,289.1,19,"added Chase Brown wk2 (9 starts, 143 pts, +49)","added Wan'Dale Robinson wk5 (3 starts, 25.8 pts, -6)"
+4,Dylan's Definitive Team,31.8,38.4,-6.6,0,9,8,8,0,522.2,44,"added Keenan Allen wk1 (6 starts, 92 pts, +27)","added Darnell Mooney wk3 (8 starts, 59.6 pts, -26)"
+5,Pablo Sanchez Fan Club,29.8,34.5,-4.7,0,12,12,12,0,387.1,28,"added Jason Sanders wk10 (7 starts, 86 pts, +29)","added Christian Watson wk6 (1 starts, 1 pts, -10)"
+6,Maybe F is for Fox,-30.6,-13.5,-17.2,0,26,26,26,0,498.0,46,"added Mark Andrews wk7 (10 starts, 116.8 pts, +40)","added Matthew Stafford wk9 (9 starts, 137.44 pts, -20)"
+7,Cookin' with Coleman,-33.5,-0.7,-32.8,0,16,14,14,0,178.3,19,"added Chris Boswell wk3 (11 starts, 130 pts, +40)","dropped Jason Sanders wk3 (7 starts, 86 pts, to Pablo Sanchez Fan Club, -29)"
+8,THE CRAZY EYES,-56.9,-9.4,-47.6,0,28,24,24,0,140.1,17,"added David Njoku wk4 (7 starts, 79.3 pts, +26)","dropped Taysom Hill wk7 (2 starts, 45.72 pts, to Charles's Cool Team, -30)"
+9,Crème de la Cream Club,-83.7,32.2,-115.8,0,113,90,97,0,673.7,63,"added Bo Nix wk8 (4 starts, 96.18 pts, +26)","dropped Chase Brown wk2 (9 starts, 143 pts, to U Lack’n The Staminaaahh, -49)"
+10,McCaffeinated Purdy Boys,-109.7,-42.5,-67.3,0,21,21,21,0,211.5,21,"added Isaac Guerendo wk14 (3 starts, 47.2 pts, +16)","dropped Jauan Jennings wk6 (3 starts, 57.4 pts, to Crème de la Cream Club, -25)"
+11,Morning Chuba,-153.1,-74.3,-65.6,-13.2,22,19,19,1,125.7,23,"added Dalton Schultz wk12 (2 starts, 17.6 pts, +2)","dropped Mark Andrews wk6 (10 starts, 116.8 pts, to Maybe F is for Fox, -40)"
+12,Charles's Cool Team,-169.1,-42.6,-126.6,0,85,85,85,0,389.5,47,"added Taysom Hill wk10 (2 starts, 45.72 pts, +30)","dropped Mark Andrews wk5 (10 starts, 116.8 pts, to Maybe F is for Fox, -40)"

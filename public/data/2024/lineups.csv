@@ -1,0 +1,169 @@
+week,team_name,opponent_name,points,opponent_points,result,optimal_points,points_left,lineup_efficiency,lost_to_lineup,all_play_wins,all_play_losses,week_rank,worst_call,worst_call_points,benched_player,benched_points,started_player,started_points,slot,best_lineup_points,best_lineup_result,opponent_optimal,both_best_result
+1,Charles's Cool Team,Dylan's Definitive Team,116.38,86.4,W,122.48,6.1,95.0,0,7,4,5,Started Deebo Samuel Sr. (16.2) over Jameson Williams (21.9),5.7,Jameson Williams,21.9,Deebo Samuel Sr.,16.2,WR,122.48,W,103.4,W
+1,Cookin' with Coleman,Crème de la Cream Club,122.96,83.96,W,126.18,3.22,97.4,0,10,1,2,Started Joe Burrow (8.06) over Trevor Lawrence (11.28),3.22,Trevor Lawrence,11.28,Joe Burrow,8.06,QB,126.18,W,136.26,L
+1,Crème de la Cream Club,Cookin' with Coleman,83.96,122.96,L,136.26,52.3,61.6,1,1,10,11,Started Amon-Ra St. Brown (2.8) over Jayden Reed (31.1),28.3,Jayden Reed,31.1,Amon-Ra St. Brown,2.8,WR,136.26,W,126.18,W
+1,Dylan's Definitive Team,Charles's Cool Team,86.4,116.38,L,103.4,17.0,83.6,0,2,9,10,Started Devin Singletary (7.2) over J.K. Dobbins (21.4),14.2,J.K. Dobbins,21.4,Devin Singletary,7.2,W/R/T,103.4,L,122.48,L
+1,Hurts to be this good,Stroud Boys Stand By,92.72,120.26,L,98.12,5.4,94.5,0,3,8,9,Started Michael Pittman Jr. (5.1) over George Pickens (10.5),5.4,George Pickens,10.5,Michael Pittman Jr.,5.1,WR,98.12,L,128.46,L
+1,Maybe F is for Fox,Morning Chuba,96.32,116.58,L,107.32,11.0,89.8,0,4,7,8,Started Derrick Henry (10.6) over Brian Robinson Jr. (16.4),5.8,Brian Robinson Jr.,16.4,Derrick Henry,10.6,RB,107.32,L,123.78,L
+1,McCaffeinated Purdy Boys,U Lack’n The Staminaaahh,51.44,101.44,L,78.76,27.32,65.3,0,0,11,12,Started Christian McCaffrey (0) over Zack Moss (13.1),13.1,Zack Moss,13.1,Christian McCaffrey,0.0,RB,78.76,L,113.84,L
+1,Morning Chuba,Maybe F is for Fox,116.58,96.32,W,123.78,7.2,94.2,0,8,3,4,Started Chuba Hubbard (1.4) over Bucky Irving (8.6),7.2,Bucky Irving,8.6,Chuba Hubbard,1.4,W/R/T,123.78,W,107.32,W
+1,Pablo Sanchez Fan Club,THE CRAZY EYES,109.28,128.22,L,115.68,6.4,94.5,0,6,5,6,Started Drake London (2.5) over Jakobi Meyers (7.9),5.4,Jakobi Meyers,7.9,Drake London,2.5,W/R/T,115.68,L,128.22,L
+1,Stroud Boys Stand By,Hurts to be this good,120.26,92.72,W,128.46,8.2,93.6,0,9,2,3,Started Tank Dell (7.4) over Brandin Cooks (12.5),5.1,Brandin Cooks,12.5,Tank Dell,7.4,WR,128.46,W,98.12,W
+1,THE CRAZY EYES,Pablo Sanchez Fan Club,128.22,109.28,W,128.22,0.0,100.0,0,11,0,1,,,,,,,,128.22,W,115.68,W
+1,U Lack’n The Staminaaahh,McCaffeinated Purdy Boys,101.44,51.44,W,113.84,12.4,89.1,0,5,6,7,Started Marvin Harrison Jr. (0.9) over Khalil Shakir (11.7),10.8,Khalil Shakir,11.7,Marvin Harrison Jr.,0.9,WR,113.84,W,78.76,W
+2,Charles's Cool Team,Pablo Sanchez Fan Club,130.04,69.96,W,149.74,19.7,86.8,0,9,2,3,Started Mike Evans (5.7) over Rashid Shaheed (18.9),13.2,Rashid Shaheed,18.9,Mike Evans,5.7,WR,149.74,W,75.56,W
+2,Cookin' with Coleman,Morning Chuba,66.02,70.36,L,92.42,26.4,71.4,1,0,11,12,Started Tyler Johnson (3) over Brock Bowers (14.3),11.3,Brock Bowers,14.3,Tyler Johnson,3.0,W/R/T,92.42,W,74.04,W
+2,Crème de la Cream Club,THE CRAZY EYES,94.7,107.78,L,121.2,26.5,78.1,1,5,6,7,Started Jayden Reed (5.6) over DK Metcalf (23.9),18.3,DK Metcalf,23.9,Jayden Reed,5.6,WR,121.2,W,112.68,W
+2,Dylan's Definitive Team,McCaffeinated Purdy Boys,88.08,98.26,L,101.18,13.1,87.1,1,3,8,9,Started Joe Mixon (6.5) over J.K. Dobbins (19.6),13.1,J.K. Dobbins,19.6,Joe Mixon,6.5,RB,101.18,W,101.86,L
+2,Hurts to be this good,U Lack’n The Staminaaahh,160.82,171.44,L,175.52,14.7,91.6,1,10,1,2,Started Michael Pittman Jr. (3.6) over Jaxon Smith-Njigba (17.7),14.1,Jaxon Smith-Njigba,17.7,Michael Pittman Jr.,3.6,WR,175.52,W,174.38,W
+2,Maybe F is for Fox,Stroud Boys Stand By,121.3,89.6,W,130.4,9.1,93.0,0,8,3,4,Started Brandon Aiyuk (6.3) over Brian Thomas Jr. (10.4),4.1,Brian Thomas Jr.,10.4,Brandon Aiyuk,6.3,WR,130.4,W,93.4,W
+2,McCaffeinated Purdy Boys,Dylan's Definitive Team,98.26,88.08,W,101.86,3.6,96.5,0,6,5,6,Started Allen Lazard (2.1) over Terry McLaurin (5.2),3.1,Terry McLaurin,5.2,Allen Lazard,2.1,W/R/T,101.86,W,101.18,W
+2,Morning Chuba,Cookin' with Coleman,70.36,66.02,W,74.04,3.68,95.0,0,2,9,10,Started Josh Allen (9.76) over Jayden Daniels (13.44),3.68,Jayden Daniels,13.44,Josh Allen,9.76,QB,74.04,W,92.42,L
+2,Pablo Sanchez Fan Club,Charles's Cool Team,69.96,130.04,L,75.56,5.6,92.6,0,1,10,11,Started Jakobi Meyers (4.9) over Romeo Doubs (7.7),2.8,Romeo Doubs,7.7,Jakobi Meyers,4.9,WR,75.56,L,149.74,L
+2,Stroud Boys Stand By,Maybe F is for Fox,89.6,121.3,L,93.4,3.8,95.9,0,4,7,8,Started Tank Dell (1.8) over Rome Odunze (4.3),2.5,Rome Odunze,4.3,Tank Dell,1.8,WR,93.4,L,130.4,L
+2,THE CRAZY EYES,Crème de la Cream Club,107.78,94.7,W,112.68,4.9,95.7,0,7,4,5,Started Xavier Worthy (3.2) over Tyler Allgeier (7),3.8,Tyler Allgeier,7.0,Xavier Worthy,3.2,W/R/T,112.68,W,121.2,L
+2,U Lack’n The Staminaaahh,Hurts to be this good,171.44,160.82,W,174.38,2.94,98.3,0,11,0,1,Started Patrick Mahomes (14.94) over Geno Smith (17.88),2.94,Geno Smith,17.88,Patrick Mahomes,14.94,QB,174.38,W,175.52,L
+3,Charles's Cool Team,Crème de la Cream Club,72.28,93.32,L,82.68,10.4,87.4,0,0,11,12,Started Jameson Williams (0.7) over Ladd McConkey (5.9),5.2,Ladd McConkey,5.9,Jameson Williams,0.7,WR,82.68,L,109.8,L
+3,Cookin' with Coleman,THE CRAZY EYES,87.06,83.38,W,100.66,13.6,86.5,0,2,9,10,Started Tony Pollard (4.4) over Austin Ekeler (12.7),8.3,Austin Ekeler,12.7,Tony Pollard,4.4,RB,100.66,W,104.58,L
+3,Crème de la Cream Club,Charles's Cool Team,93.32,72.28,W,109.8,16.48,85.0,0,3,8,9,Started Baker Mayfield (9.52) over Justin Fields (19.4),9.88,Justin Fields,19.4,Baker Mayfield,9.52,QB,109.8,W,82.68,W
+3,Dylan's Definitive Team,Hurts to be this good,132.96,108.84,W,143.96,11.0,92.4,0,10,1,2,Started Travis Kelce (5) over Dalton Kincaid (11.6),6.6,Dalton Kincaid,11.6,Travis Kelce,5.0,TE,143.96,W,134.62,W
+3,Hurts to be this good,Dylan's Definitive Team,108.84,132.96,L,134.62,25.78,80.8,1,5,6,7,Started Zay Flowers (3.8) over Diontae Johnson (22.2),18.4,Diontae Johnson,22.2,Zay Flowers,3.8,WR,134.62,W,143.96,L
+3,Maybe F is for Fox,U Lack’n The Staminaaahh,109.94,119.58,L,135.04,25.1,81.4,1,6,5,6,Started James Conner (3) over Zach Charbonnet (24.2),21.2,Zach Charbonnet,24.2,James Conner,3.0,RB,135.04,W,134.98,W
+3,McCaffeinated Purdy Boys,Pablo Sanchez Fan Club,138.68,94.68,W,144.98,6.3,95.7,0,11,0,1,Started Davante Adams (6) over Allen Lazard (12.3),6.3,Allen Lazard,12.3,Davante Adams,6.0,WR,144.98,W,115.88,W
+3,Morning Chuba,Stroud Boys Stand By,111.44,117.7,L,111.44,0.0,100.0,0,7,4,5,,,,,,,,111.44,L,132.8,L
+3,Pablo Sanchez Fan Club,McCaffeinated Purdy Boys,94.68,138.68,L,115.88,21.2,81.7,0,4,7,8,Started D'Andre Swift (5.2) over Jakobi Meyers (17.7),12.5,Jakobi Meyers,17.7,D'Andre Swift,5.2,W/R/T,115.88,L,144.98,L
+3,Stroud Boys Stand By,Morning Chuba,117.7,111.44,W,132.8,15.1,88.6,0,8,3,4,Started Jerome Ford (8.5) over Rome Odunze (20.4),11.9,Rome Odunze,20.4,Jerome Ford,8.5,W/R/T,132.8,W,111.44,W
+3,THE CRAZY EYES,Cookin' with Coleman,83.38,87.06,L,104.58,21.2,79.7,1,1,10,11,Started Xavier Worthy (4) over DeAndre Hopkins (16.3),12.3,DeAndre Hopkins,16.3,Xavier Worthy,4.0,W/R/T,104.58,W,100.66,W
+3,U Lack’n The Staminaaahh,Maybe F is for Fox,119.58,109.94,W,134.98,15.4,88.6,0,9,2,3,Started Calvin Ridley (1.4) over Khalil Shakir (16.2),14.8,Khalil Shakir,16.2,Calvin Ridley,1.4,W/R/T,134.98,W,135.04,L
+4,Charles's Cool Team,THE CRAZY EYES,68.28,86.54,L,83.58,15.3,81.7,0,0,11,12,Started Breece Hall (2.8) over Roschon Johnson (8.6),5.8,Roschon Johnson,8.6,Breece Hall,2.8,RB,83.58,L,98.44,L
+4,Cookin' with Coleman,Stroud Boys Stand By,105.48,112.5,L,127.78,22.3,82.5,1,5,6,7,Started A.J. Brown (0) over Josh Downs (18.2),18.2,Josh Downs,18.2,A.J. Brown,0.0,WR,127.78,W,123.0,W
+4,Crème de la Cream Club,McCaffeinated Purdy Boys,123.86,113.42,W,131.26,7.4,94.4,0,10,1,2,Started Mike Gesicki (-0.4) over Noah Fant (3.6),4.0,Noah Fant,3.6,Mike Gesicki,-0.4,TE,131.26,W,121.42,W
+4,Dylan's Definitive Team,Maybe F is for Fox,90.74,118.7,L,106.08,15.34,85.5,0,3,8,9,Started Dak Prescott (16.74) over Jared Goff (26.68),9.94,Jared Goff,26.68,Dak Prescott,16.74,QB,106.08,L,150.6,L
+4,Hurts to be this good,Pablo Sanchez Fan Club,89.62,138.26,L,118.22,28.6,75.8,0,2,9,10,Started Zay Flowers (1.5) over Diontae Johnson (17.8),16.3,Diontae Johnson,17.8,Zay Flowers,1.5,WR,118.22,L,141.76,L
+4,Maybe F is for Fox,Dylan's Definitive Team,118.7,90.74,W,150.6,31.9,78.8,0,8,2,3,Started Rashee Rice (0) over Brian Thomas Jr. (18.9),18.9,Brian Thomas Jr.,18.9,Rashee Rice,0.0,W/R/T,150.6,W,106.08,W
+4,McCaffeinated Purdy Boys,Crème de la Cream Club,113.42,123.86,L,121.42,8.0,93.4,0,7,4,5,Started Amari Cooper (5.5) over Courtland Sutton (13.5),8.0,Courtland Sutton,13.5,Amari Cooper,5.5,W/R/T,121.42,L,131.26,L
+4,Morning Chuba,U Lack’n The Staminaaahh,96.6,118.7,L,121.22,24.62,79.7,1,4,7,8,Started Josh Allen (7.3) over Jayden Daniels (25.02),17.72,Jayden Daniels,25.02,Josh Allen,7.3,QB,121.22,W,149.5,L
+4,Pablo Sanchez Fan Club,Hurts to be this good,138.26,89.62,W,141.76,3.5,97.5,0,11,0,1,Started Jakobi Meyers (7.4) over Tyjae Spears (10.9),3.5,Tyjae Spears,10.9,Jakobi Meyers,7.4,W/R/T,141.76,W,118.22,W
+4,Stroud Boys Stand By,Cookin' with Coleman,112.5,105.48,W,123.0,10.5,91.5,0,6,5,6,Started Rome Odunze (1.5) over Jerome Ford (12),10.5,Jerome Ford,12.0,Rome Odunze,1.5,W/R/T,123.0,W,127.78,L
+4,THE CRAZY EYES,Charles's Cool Team,86.54,68.28,W,98.44,11.9,87.9,0,1,10,11,Started Jake Ferguson (8.4) over Taysom Hill (14.4),6.0,Taysom Hill,14.4,Jake Ferguson,8.4,TE,98.44,W,83.58,W
+4,U Lack’n The Staminaaahh,Morning Chuba,118.7,96.6,W,149.5,30.8,79.4,0,8,2,3,Started De'Von Achane (4.4) over Chase Brown (22.2),17.8,Chase Brown,22.2,De'Von Achane,4.4,RB,149.5,W,121.22,W
+5,Charles's Cool Team,Cookin' with Coleman,93.9,152.58,L,116.2,22.3,80.8,0,3,8,9,Started Deebo Samuel Sr. (2.5) over Rashid Shaheed (16.6),14.1,Rashid Shaheed,16.6,Deebo Samuel Sr.,2.5,WR,116.2,L,162.98,L
+5,Cookin' with Coleman,Charles's Cool Team,152.58,93.9,W,162.98,10.4,93.6,0,11,0,1,Started Keon Coleman (11.4) over Alec Pierce (20.9),9.5,Alec Pierce,20.9,Keon Coleman,11.4,WR,162.98,W,116.2,W
+5,Crème de la Cream Club,Hurts to be this good,109.34,77.56,W,123.0,13.66,88.9,0,7,4,5,Started Justin Fields (15.94) over Baker Mayfield (23.4),7.46,Baker Mayfield,23.4,Justin Fields,15.94,QB,123.0,W,98.86,W
+5,Dylan's Definitive Team,Morning Chuba,77.28,77.14,W,106.38,29.1,72.6,0,1,10,11,Started Chris Olave (2) over Darnell Mooney (27),25.0,Darnell Mooney,27.0,Chris Olave,2.0,WR,106.38,W,94.48,W
+5,Hurts to be this good,Crème de la Cream Club,77.56,109.34,L,98.86,21.3,78.5,0,2,9,10,Started George Pickens (4.1) over Zay Flowers (15.5),11.4,Zay Flowers,15.5,George Pickens,4.1,WR,98.86,L,123.0,L
+5,Maybe F is for Fox,Pablo Sanchez Fan Club,99.36,119.76,L,113.56,14.2,87.5,0,5,6,7,Started Justin Jefferson (12.2) over Brian Thomas Jr. (20.7),8.5,Brian Thomas Jr.,20.7,Justin Jefferson,12.2,WR,113.56,L,127.56,L
+5,McCaffeinated Purdy Boys,THE CRAZY EYES,94.06,143.42,L,111.36,17.3,84.5,0,4,7,8,Started Jauan Jennings (1.8) over Allen Lazard (11.4),9.6,Allen Lazard,11.4,Jauan Jennings,1.8,W/R/T,111.36,L,151.52,L
+5,Morning Chuba,Dylan's Definitive Team,77.14,77.28,L,94.48,17.34,81.6,1,0,11,12,Started Bucky Irving (4.6) over Rashod Bateman (13.8),9.2,Rashod Bateman,13.8,Bucky Irving,4.6,W/R/T,94.48,W,106.38,L
+5,Pablo Sanchez Fan Club,Maybe F is for Fox,119.76,99.36,W,127.56,7.8,93.9,0,9,2,3,Started Aaron Jones Sr. (5.8) over Javonte Williams (13.6),7.8,Javonte Williams,13.6,Aaron Jones Sr.,5.8,RB,127.56,W,113.56,W
+5,Stroud Boys Stand By,U Lack’n The Staminaaahh,119.04,104.94,W,122.14,3.1,97.5,0,8,3,4,,,,,,,,122.14,W,123.76,L
+5,THE CRAZY EYES,McCaffeinated Purdy Boys,143.42,94.06,W,151.52,8.1,94.7,0,10,1,2,Started David Njoku (1.9) over Jake Ferguson (10),8.1,Jake Ferguson,10.0,David Njoku,1.9,TE,151.52,W,111.36,W
+5,U Lack’n The Staminaaahh,Stroud Boys Stand By,104.94,119.04,L,123.76,18.82,84.8,1,6,5,6,Started Patrick Mahomes (14.44) over Geno Smith (22.56),8.12,Geno Smith,22.56,Patrick Mahomes,14.44,QB,123.76,W,122.14,W
+6,Charles's Cool Team,McCaffeinated Purdy Boys,123.06,96.8,W,134.86,11.8,91.3,0,10,1,2,Started Mike Evans (4.4) over Jameson Williams (16.2),11.8,Jameson Williams,16.2,Mike Evans,4.4,W/R/T,134.86,W,112.2,W
+6,Cookin' with Coleman,U Lack’n The Staminaaahh,129.42,91.68,W,135.72,6.3,95.4,0,11,0,1,Started Ja'Marr Chase (9.7) over Josh Downs (16),6.3,Josh Downs,16.0,Ja'Marr Chase,9.7,WR,135.72,W,126.78,W
+6,Crème de la Cream Club,Maybe F is for Fox,91.7,76.3,W,96.9,5.2,94.6,0,2,9,10,Started Justin Fields (23.7) over Baker Mayfield (28.9),5.2,Baker Mayfield,28.9,Justin Fields,23.7,QB,96.9,W,84.9,W
+6,Dylan's Definitive Team,Stroud Boys Stand By,105.72,98.58,W,158.1,52.38,66.9,0,9,2,3,Started Dak Prescott (5.22) over Jared Goff (25.1),19.88,Jared Goff,25.1,Dak Prescott,5.22,QB,158.1,W,116.88,W
+6,Hurts to be this good,THE CRAZY EYES,96.36,99.72,L,135.84,39.48,70.9,1,3,8,9,Started Travis Etienne Jr. (-0.1) over Gabe Davis (19),19.1,Gabe Davis,19.0,Travis Etienne Jr.,-0.1,W/R/T,135.84,W,102.72,W
+6,Maybe F is for Fox,Crème de la Cream Club,76.3,91.7,L,84.9,8.6,89.9,0,0,11,12,Started James Conner (4.6) over Kimani Vidal (12.1),7.5,Kimani Vidal,12.1,James Conner,4.6,RB,84.9,L,96.9,L
+6,McCaffeinated Purdy Boys,Charles's Cool Team,96.8,123.06,L,112.2,15.4,86.3,0,4,7,8,Started Amari Cooper (6.2) over Allen Lazard (20.4),14.2,Allen Lazard,20.4,Amari Cooper,6.2,W/R/T,112.2,L,134.86,L
+6,Morning Chuba,Pablo Sanchez Fan Club,99.0,103.02,L,123.4,24.4,80.2,1,6,5,6,Started Braelon Allen (0.8) over Bucky Irving (17.5),16.7,Bucky Irving,17.5,Braelon Allen,0.8,W/R/T,123.4,W,114.62,W
+6,Pablo Sanchez Fan Club,Morning Chuba,103.02,99.0,W,114.62,11.6,89.9,0,8,3,4,Started Tyjae Spears (2.7) over Christian Watson (14.3),11.6,Christian Watson,14.3,Tyjae Spears,2.7,W/R/T,114.62,W,123.4,L
+6,Stroud Boys Stand By,Dylan's Definitive Team,98.58,105.72,L,116.88,18.3,84.3,1,5,6,7,Started Jerome Ford (1.4) over Tyrone Tracy Jr. (19.7),18.3,Tyrone Tracy Jr.,19.7,Jerome Ford,1.4,W/R/T,116.88,W,158.1,L
+6,THE CRAZY EYES,Hurts to be this good,99.72,96.36,W,102.72,3.0,97.1,0,7,4,5,Started Jake Ferguson (2.6) over David Njoku (5.6),3.0,David Njoku,5.6,Jake Ferguson,2.6,TE,102.72,W,135.84,L
+6,U Lack’n The Staminaaahh,Cookin' with Coleman,91.68,129.42,L,126.78,35.1,72.3,0,1,10,11,Started Calvin Ridley (0.9) over Cole Kmet (21.5),20.6,Cole Kmet,21.5,Calvin Ridley,0.9,W/R/T,126.78,L,135.72,L
+7,Charles's Cool Team,Hurts to be this good,107.5,117.96,L,122.7,15.2,87.6,1,5,6,7,Started Raheem Mostert (3) over Tyler Goodson (11.1),8.1,Tyler Goodson,11.1,Raheem Mostert,3.0,RB,122.7,W,122.26,W
+7,Cookin' with Coleman,McCaffeinated Purdy Boys,127.24,88.38,W,134.24,7.0,94.8,0,9,2,3,Started Tony Pollard (7.5) over Keon Coleman (14.5),7.0,Keon Coleman,14.5,Tony Pollard,7.5,W/R/T,134.24,W,106.28,W
+7,Crème de la Cream Club,Morning Chuba,128.6,91.44,W,152.7,24.1,84.2,0,10,1,2,Started Jayden Reed (2) over Rachaad White (26.1),24.1,Rachaad White,26.1,Jayden Reed,2.0,W/R/T,152.7,W,118.32,W
+7,Dylan's Definitive Team,U Lack’n The Staminaaahh,86.3,79.68,W,90.4,4.1,95.5,0,1,10,11,Started Devin Singletary (2.6) over Dalton Kincaid (6.7),4.1,Dalton Kincaid,6.7,Devin Singletary,2.6,W/R/T,90.4,W,84.38,W
+7,Hurts to be this good,Charles's Cool Team,117.96,107.5,W,122.26,4.3,96.5,0,8,3,4,Started Zay Flowers (3.5) over Michael Pittman Jr. (7.8),4.3,Michael Pittman Jr.,7.8,Zay Flowers,3.5,WR,122.26,W,122.7,L
+7,Maybe F is for Fox,THE CRAZY EYES,135.36,100.54,W,135.66,0.3,99.8,0,11,0,1,Started Brian Robinson Jr. (13.1) over Romeo Doubs (13.4),0.3,Romeo Doubs,13.4,Brian Robinson Jr.,13.1,W/R/T,135.66,W,109.24,W
+7,McCaffeinated Purdy Boys,Cookin' with Coleman,88.38,127.24,L,106.28,17.9,83.2,0,2,9,10,Started Courtland Sutton (0) over Amari Cooper (14.6),14.6,Amari Cooper,14.6,Courtland Sutton,0.0,WR,106.28,L,134.24,L
+7,Morning Chuba,Crème de la Cream Club,91.44,128.6,L,118.32,26.88,77.3,0,3,8,9,Started Jayden Daniels (5.24) over Josh Allen (21.02),15.78,Josh Allen,21.02,Jayden Daniels,5.24,QB,118.32,L,152.7,L
+7,Pablo Sanchez Fan Club,Stroud Boys Stand By,111.3,112.24,L,111.3,0.0,100.0,0,6,5,6,,,,,,,,111.3,L,114.54,L
+7,Stroud Boys Stand By,Pablo Sanchez Fan Club,112.24,111.3,W,114.54,2.3,98.0,0,7,4,5,Started Tank Dell (0) over Jerry Jeudy (2.3),2.3,Jerry Jeudy,2.3,Tank Dell,0.0,WR,114.54,W,111.3,W
+7,THE CRAZY EYES,Maybe F is for Fox,100.54,135.36,L,109.24,8.7,92.0,0,4,7,8,Started DeVonta Smith (0.3) over Ty Johnson (6.9),6.6,Ty Johnson,6.9,DeVonta Smith,0.3,W/R/T,109.24,L,135.66,L
+7,U Lack’n The Staminaaahh,Dylan's Definitive Team,79.68,86.3,L,84.38,4.7,94.4,0,0,11,12,Started Wan'Dale Robinson (5.3) over Khalil Shakir (10),4.7,Khalil Shakir,10.0,Wan'Dale Robinson,5.3,WR,84.38,L,90.4,L
+8,Charles's Cool Team,Maybe F is for Fox,126.58,110.8,W,129.08,2.5,98.1,0,9,2,3,Started Jalen McMillan (7.2) over Ricky Pearsall (9.7),2.5,Ricky Pearsall,9.7,Jalen McMillan,7.2,WR,129.08,W,113.9,W
+8,Cookin' with Coleman,Dylan's Definitive Team,119.66,131.4,L,152.76,33.1,78.3,1,6,5,6,Started Brock Bowers (8.3) over Kyle Pitts Sr. (23.1),14.8,Kyle Pitts Sr.,23.1,Brock Bowers,8.3,TE,152.76,W,134.32,W
+8,Crème de la Cream Club,Stroud Boys Stand By,94.76,116.1,L,99.86,5.1,94.9,0,0,11,12,Started Jordan Mason (1.8) over Alexander Mattison (6.9),5.1,Alexander Mattison,6.9,Jordan Mason,1.8,RB,99.86,L,126.5,L
+8,Dylan's Definitive Team,Cookin' with Coleman,131.4,119.66,W,134.32,2.92,97.8,0,10,1,2,Started Garrett Wilson (13.8) over Darnell Mooney (16.6),2.8,Darnell Mooney,16.6,Garrett Wilson,13.8,WR,134.32,W,152.76,L
+8,Hurts to be this good,McCaffeinated Purdy Boys,122.34,99.4,W,122.84,0.5,99.6,0,8,3,4,Started George Pickens (9.4) over Jaxon Smith-Njigba (9.9),0.5,Jaxon Smith-Njigba,9.9,George Pickens,9.4,WR,122.84,W,115.42,W
+8,Maybe F is for Fox,Charles's Cool Team,110.8,126.58,L,113.9,3.1,97.3,0,4,7,8,Started Brian Robinson Jr. (8.1) over Zach Ertz (11.2),3.1,Zach Ertz,11.2,Brian Robinson Jr.,8.1,W/R/T,113.9,L,129.08,L
+8,McCaffeinated Purdy Boys,Hurts to be this good,99.4,122.34,L,115.42,16.02,86.1,0,1,10,11,Started Amari Cooper (0.8) over Courtland Sutton (13.12),12.32,Courtland Sutton,13.12,Amari Cooper,0.8,W/R/T,115.42,L,122.84,L
+8,Morning Chuba,THE CRAZY EYES,102.72,119.86,L,113.94,11.22,90.2,0,2,9,10,Started Jordan Addison (3.2) over Bucky Irving (11.9),8.7,Bucky Irving,11.9,Jordan Addison,3.2,W/R/T,113.94,L,136.96,L
+8,Pablo Sanchez Fan Club,U Lack’n The Staminaaahh,106.84,138.2,L,151.74,44.9,70.4,1,3,8,9,Started Jordan Love (6.74) over Kirk Cousins (28.64),21.9,Kirk Cousins,28.64,Jordan Love,6.74,QB,151.74,W,146.2,W
+8,Stroud Boys Stand By,Crème de la Cream Club,116.1,94.76,W,126.5,10.4,91.8,0,5,6,7,Started Saquon Barkley (11.6) over Tyrone Tracy Jr. (22),10.4,Tyrone Tracy Jr.,22.0,Saquon Barkley,11.6,RB,126.5,W,99.86,W
+8,THE CRAZY EYES,Morning Chuba,119.86,102.72,W,136.96,17.1,87.5,0,7,4,5,Started Jake Ferguson (5.3) over David Njoku (14.6),9.3,David Njoku,14.6,Jake Ferguson,5.3,TE,136.96,W,113.94,W
+8,U Lack’n The Staminaaahh,Pablo Sanchez Fan Club,138.2,106.84,W,146.2,8.0,94.5,0,11,0,1,Started Malik Nabers (10.6) over Calvin Ridley (17.6),7.0,Calvin Ridley,17.6,Malik Nabers,10.6,WR,146.2,W,151.74,L
+9,Charles's Cool Team,Morning Chuba,71.86,106.7,L,76.16,4.3,94.4,0,0,11,12,Started Jalen Coker (4.6) over Sterling Shepard (8.9),4.3,Sterling Shepard,8.9,Jalen Coker,4.6,W/R/T,76.16,L,110.6,L
+9,Cookin' with Coleman,Hurts to be this good,118.44,157.1,L,130.94,12.5,90.5,0,7,4,5,Started A.J. Brown (4.6) over Xavier Legette (11.9),7.3,Xavier Legette,11.9,A.J. Brown,4.6,WR,130.94,L,159.2,L
+9,Crème de la Cream Club,U Lack’n The Staminaaahh,87.52,97.12,L,88.92,1.4,98.4,0,2,9,10,Started T.J. Hockenson (4.2) over Tucker Kraft (5.6),1.4,Tucker Kraft,5.6,T.J. Hockenson,4.2,TE,88.92,L,128.82,L
+9,Dylan's Definitive Team,Pablo Sanchez Fan Club,123.12,79.48,W,138.62,15.5,88.8,0,8,3,4,Started Chris Olave (1.8) over Darnell Mooney (17.3),15.5,Darnell Mooney,17.3,Chris Olave,1.8,WR,138.62,W,107.98,W
+9,Hurts to be this good,Cookin' with Coleman,157.1,118.44,W,159.2,2.1,98.7,0,11,0,1,,,,,,,,159.2,W,130.94,W
+9,Maybe F is for Fox,McCaffeinated Purdy Boys,97.3,97.54,L,97.3,0.0,100.0,0,4,7,8,,,,,,,,97.3,L,116.96,L
+9,McCaffeinated Purdy Boys,Maybe F is for Fox,97.54,97.3,W,116.96,19.42,83.4,0,5,6,7,Started Joe Flacco (4.06) over Justin Herbert (19.48),15.42,Justin Herbert,19.48,Joe Flacco,4.06,QB,116.96,W,97.3,W
+9,Morning Chuba,Charles's Cool Team,106.7,71.86,W,110.6,3.9,96.5,0,6,5,6,Started Jalen Tolbert (9.4) over Joshua Palmer (13.3),3.9,Joshua Palmer,13.3,Jalen Tolbert,9.4,WR,110.6,W,76.16,W
+9,Pablo Sanchez Fan Club,Dylan's Definitive Team,79.48,123.12,L,107.98,28.5,73.6,0,1,10,11,Started Puka Nacua (1.6) over Quentin Johnston (20),18.4,Quentin Johnston,20.0,Puka Nacua,1.6,W/R/T,107.98,L,138.62,L
+9,Stroud Boys Stand By,THE CRAZY EYES,136.14,128.6,W,136.14,0.0,100.0,0,10,1,2,,,,,,,,136.14,W,133.8,W
+9,THE CRAZY EYES,Stroud Boys Stand By,128.6,136.14,L,133.8,5.2,96.1,0,9,2,3,Started David Njoku (5.4) over Jake Ferguson (10.6),5.2,Jake Ferguson,10.6,David Njoku,5.4,TE,133.8,L,136.14,L
+9,U Lack’n The Staminaaahh,Crème de la Cream Club,97.12,87.52,W,128.82,31.7,75.4,0,3,8,9,Started Khalil Shakir (8) over Chase Brown (24.2),16.2,Chase Brown,24.2,Khalil Shakir,8.0,W/R/T,128.82,W,88.92,W
+10,Charles's Cool Team,Stroud Boys Stand By,101.54,80.0,W,110.64,9.1,91.8,0,6,5,6,Started Ladd McConkey (6.2) over Ricky Pearsall (15.3),9.1,Ricky Pearsall,15.3,Ladd McConkey,6.2,WR,110.64,W,90.0,W
+10,Cookin' with Coleman,Pablo Sanchez Fan Club,153.12,98.84,W,158.52,5.4,96.6,0,11,0,1,Started Josh Downs (10.7) over Alec Pierce (16.1),5.4,Alec Pierce,16.1,Josh Downs,10.7,W/R/T,158.52,W,102.84,W
+10,Crème de la Cream Club,Dylan's Definitive Team,99.54,100.1,L,106.7,7.16,93.3,1,4,7,8,Started Baker Mayfield (8.94) over Bo Nix (16.1),7.16,Bo Nix,16.1,Baker Mayfield,8.94,QB,106.7,W,100.5,W
+10,Dylan's Definitive Team,Crème de la Cream Club,100.1,99.54,W,100.5,0.4,99.6,0,5,6,7,Started Garrett Wilson (6.6) over DeMario Douglas (7),0.4,DeMario Douglas,7.0,Garrett Wilson,6.6,WR,100.5,W,106.7,L
+10,Hurts to be this good,Maybe F is for Fox,125.78,104.62,W,134.88,9.1,93.3,0,10,1,2,Started Tank Bigsby (0.4) over Dallas Goedert (9.5),9.1,Dallas Goedert,9.5,Tank Bigsby,0.4,W/R/T,134.88,W,107.52,W
+10,Maybe F is for Fox,Hurts to be this good,104.62,125.78,L,107.52,2.9,97.3,0,7,4,5,Started DJ Moore (4.2) over Zach Ertz (5.1),0.9,Zach Ertz,5.1,DJ Moore,4.2,W/R/T,107.52,L,134.88,L
+10,McCaffeinated Purdy Boys,Morning Chuba,109.22,108.1,W,109.22,0.0,100.0,0,9,2,3,,,,,,,,109.22,W,118.6,L
+10,Morning Chuba,McCaffeinated Purdy Boys,108.1,109.22,L,118.6,10.5,91.1,1,8,3,4,Started Jordan Addison (3.9) over Rashod Bateman (14.4),10.5,Rashod Bateman,14.4,Jordan Addison,3.9,WR,118.6,W,109.22,W
+10,Pablo Sanchez Fan Club,Cookin' with Coleman,98.84,153.12,L,102.84,4.0,96.1,0,3,8,9,Started CeeDee Lamb (5.4) over Quentin Johnston (9.4),4.0,Quentin Johnston,9.4,CeeDee Lamb,5.4,WR,102.84,L,158.52,L
+10,Stroud Boys Stand By,Charles's Cool Team,80.0,101.54,L,90.0,10.0,88.9,0,0,11,12,Started Saquon Barkley (8.3) over Kareem Hunt (13.5),5.2,Kareem Hunt,13.5,Saquon Barkley,8.3,RB,90.0,L,110.64,L
+10,THE CRAZY EYES,U Lack’n The Staminaaahh,85.7,94.04,L,89.2,3.5,96.1,0,1,10,11,Started DeVonta Smith (2.4) over Tyler Allgeier (5.9),3.5,Tyler Allgeier,5.9,DeVonta Smith,2.4,W/R/T,89.2,L,115.34,L
+10,U Lack’n The Staminaaahh,THE CRAZY EYES,94.04,85.7,W,115.34,21.3,81.5,0,2,9,10,Started Malik Nabers (7.8) over Calvin Ridley (22.9),15.1,Calvin Ridley,22.9,Malik Nabers,7.8,WR,115.34,W,89.2,W
+11,Charles's Cool Team,U Lack’n The Staminaaahh,133.72,112.84,W,165.92,32.2,80.6,0,10,1,2,Started Ricky Pearsall (0) over Jameson Williams (20.6),20.6,Jameson Williams,20.6,Ricky Pearsall,0.0,WR,165.92,W,119.64,W
+11,Cookin' with Coleman,Maybe F is for Fox,151.04,92.6,W,168.64,17.6,89.6,0,11,0,1,Started Tony Pollard (3.9) over Josh Downs (16.9),13.0,Josh Downs,16.9,Tony Pollard,3.9,W/R/T,168.64,W,110.5,W
+11,Crème de la Cream Club,Pablo Sanchez Fan Club,122.08,103.94,W,129.08,7.0,94.6,0,9,2,3,Started Tyjae Spears (1.8) over Jaylen Warren (8.8),7.0,Jaylen Warren,8.8,Tyjae Spears,1.8,RB,129.08,W,133.04,L
+11,Dylan's Definitive Team,THE CRAZY EYES,111.08,114.38,L,117.58,6.5,94.5,1,5,6,7,Started Darnell Mooney (3.7) over DeMario Douglas (7.9),4.2,DeMario Douglas,7.9,Darnell Mooney,3.7,WR,117.58,W,132.04,L
+11,Hurts to be this good,Morning Chuba,119.64,97.78,W,119.64,0.0,100.0,0,8,3,4,,,,,,,,119.64,W,97.78,W
+11,Maybe F is for Fox,Cookin' with Coleman,92.6,151.04,L,110.5,17.9,83.8,0,1,10,11,Started Mark Andrews (3.2) over Zach Ertz (15.7),12.5,Zach Ertz,15.7,Mark Andrews,3.2,TE,110.5,L,168.64,L
+11,McCaffeinated Purdy Boys,Stroud Boys Stand By,85.56,107.38,L,95.58,10.02,89.5,0,0,11,12,Started Brock Purdy (19.36) over Justin Herbert (24.38),5.02,Justin Herbert,24.38,Brock Purdy,19.36,QB,95.58,L,138.98,L
+11,Morning Chuba,Hurts to be this good,97.78,119.64,L,97.78,0.0,100.0,0,2,9,10,,,,,,,,97.78,L,119.64,L
+11,Pablo Sanchez Fan Club,Crème de la Cream Club,103.94,122.08,L,133.04,29.1,78.1,1,3,8,9,Started Aaron Jones Sr. (4.8) over Javonte Williams (16.7),11.9,Javonte Williams,16.7,Aaron Jones Sr.,4.8,RB,133.04,W,129.08,W
+11,Stroud Boys Stand By,McCaffeinated Purdy Boys,107.38,85.56,W,138.98,31.6,77.3,0,4,7,8,Started Kareem Hunt (6) over Jerry Jeudy (23.2),17.2,Jerry Jeudy,23.2,Kareem Hunt,6.0,W/R/T,138.98,W,95.58,W
+11,THE CRAZY EYES,Dylan's Definitive Team,114.38,111.08,W,132.04,17.66,86.6,0,7,4,5,Started DeVonta Smith (4.9) over Xavier Worthy (14.8),9.9,Xavier Worthy,14.8,DeVonta Smith,4.9,WR,132.04,W,117.58,W
+11,U Lack’n The Staminaaahh,Charles's Cool Team,112.84,133.72,L,119.64,6.8,94.3,0,6,5,6,Started George Kittle (0) over Cole Kmet (5.7),5.7,Cole Kmet,5.7,George Kittle,0.0,TE,119.64,L,165.92,L
+12,Charles's Cool Team,Dylan's Definitive Team,97.9,95.48,W,102.4,4.5,95.6,0,3,8,9,Started Jerome Ford (3.2) over Roschon Johnson (7.7),4.5,Roschon Johnson,7.7,Jerome Ford,3.2,RB,102.4,W,99.98,W
+12,Cookin' with Coleman,Crème de la Cream Club,111.18,105.32,W,114.58,3.4,97.0,0,7,4,5,Started Josh Downs (4.2) over Xavier Legette (7.6),3.4,Xavier Legette,7.6,Josh Downs,4.2,WR,114.58,W,108.32,W
+12,Crème de la Cream Club,Cookin' with Coleman,105.32,111.18,L,108.32,3.0,97.2,0,5,6,7,Started Lions (8) over Cardinals (11),3.0,Cardinals,11.0,Lions,8.0,DEF,108.32,L,114.58,L
+12,Dylan's Definitive Team,Charles's Cool Team,95.48,97.9,L,99.98,4.5,95.5,1,2,9,10,Started Jonathan Taylor (3.5) over Devin Singletary (8),4.5,Devin Singletary,8.0,Jonathan Taylor,3.5,W/R/T,99.98,W,102.4,L
+12,Hurts to be this good,Stroud Boys Stand By,66.46,146.58,L,99.8,33.34,66.6,0,0,11,12,Started George Pickens (6.8) over Jaylen Waddle (24.4),17.6,Jaylen Waddle,24.4,George Pickens,6.8,WR,99.8,L,149.38,L
+12,Maybe F is for Fox,Morning Chuba,105.22,149.7,L,118.82,13.6,88.6,0,4,7,8,Started Brian Robinson Jr. (2.9) over James Conner (7.4),4.5,James Conner,7.4,Brian Robinson Jr.,2.9,RB,118.82,L,154.6,L
+12,McCaffeinated Purdy Boys,U Lack’n The Staminaaahh,130.32,111.36,W,132.52,2.2,98.3,0,9,2,3,,,,,,,,132.52,W,136.26,L
+12,Morning Chuba,Maybe F is for Fox,149.7,105.22,W,154.6,4.9,96.8,0,11,0,1,,,,,,,,154.6,W,118.82,W
+12,Pablo Sanchez Fan Club,THE CRAZY EYES,105.62,77.68,W,119.12,13.5,88.7,0,6,5,6,Started Commanders (4) over Packers (14),10.0,Packers,14.0,Commanders,4.0,DEF,119.12,W,77.68,W
+12,Stroud Boys Stand By,Hurts to be this good,146.58,66.46,W,149.38,2.8,98.1,0,10,1,2,Started Tank Dell (8.7) over Jerry Jeudy (11.5),2.8,Jerry Jeudy,11.5,Tank Dell,8.7,WR,149.38,W,99.8,W
+12,THE CRAZY EYES,Pablo Sanchez Fan Club,77.68,105.62,L,77.68,0.0,100.0,0,1,10,11,,,,,,,,77.68,L,119.12,L
+12,U Lack’n The Staminaaahh,McCaffeinated Purdy Boys,111.36,130.32,L,136.26,24.9,81.7,1,8,3,4,Started Geno Smith (13.36) over Patrick Mahomes (28.76),15.4,Patrick Mahomes,28.76,Geno Smith,13.36,QB,136.26,W,132.52,W
+13,Charles's Cool Team,Pablo Sanchez Fan Club,95.9,93.26,W,97.2,1.3,98.7,0,2,9,10,Started Isiah Pacheco (5.4) over Jerome Ford (6.7),1.3,Jerome Ford,6.7,Isiah Pacheco,5.4,RB,97.2,W,103.06,L
+13,Cookin' with Coleman,Morning Chuba,141.26,108.82,W,147.16,5.9,96.0,0,11,0,1,Started Joe Burrow (20.26) over Anthony Richardson Sr. (23.16),2.9,Anthony Richardson Sr.,23.16,Joe Burrow,20.26,QB,147.16,W,131.04,W
+13,Crème de la Cream Club,THE CRAZY EYES,89.2,132.18,L,106.76,17.56,83.6,0,0,11,12,Started DK Metcalf (8.6) over Nick Westbrook-Ikhine (19.6),11.0,Nick Westbrook-Ikhine,19.6,DK Metcalf,8.6,W/R/T,106.76,L,132.18,L
+13,Dylan's Definitive Team,McCaffeinated Purdy Boys,118.1,111.08,W,118.6,0.5,99.6,0,8,3,4,Started Darnell Mooney (3.5) over DeMario Douglas (4),0.5,DeMario Douglas,4.0,Darnell Mooney,3.5,WR,118.6,W,118.48,W
+13,Hurts to be this good,U Lack’n The Staminaaahh,123.72,112.04,W,134.64,10.92,91.9,0,9,2,3,Started Jalen Hurts (17.62) over Caleb Williams (26.14),8.52,Caleb Williams,26.14,Jalen Hurts,17.62,QB,134.64,W,136.54,L
+13,Maybe F is for Fox,Stroud Boys Stand By,111.22,102.28,W,123.12,11.9,90.3,0,6,5,6,Started James Conner (9.6) over DJ Moore (19.7),10.1,DJ Moore,19.7,James Conner,9.6,W/R/T,123.12,W,148.7,L
+13,McCaffeinated Purdy Boys,Dylan's Definitive Team,111.08,118.1,L,118.48,7.4,93.8,1,5,6,7,Started Nick Chubb (11.5) over Davante Adams (15.1),3.6,Davante Adams,15.1,Nick Chubb,11.5,W/R/T,118.48,W,118.6,L
+13,Morning Chuba,Cookin' with Coleman,108.82,141.26,L,131.04,22.22,83.0,0,4,7,8,Started Chuba Hubbard (2.3) over Adam Thielen (19.9),17.6,Adam Thielen,19.9,Chuba Hubbard,2.3,W/R/T,131.04,L,147.16,L
+13,Pablo Sanchez Fan Club,Charles's Cool Team,93.26,95.9,L,103.06,9.8,90.5,1,1,10,11,Started CeeDee Lamb (4.9) over Jakobi Meyers (12.7),7.8,Jakobi Meyers,12.7,CeeDee Lamb,4.9,WR,103.06,W,97.2,W
+13,Stroud Boys Stand By,Maybe F is for Fox,102.28,111.22,L,148.7,46.42,68.8,1,3,8,9,Started Tank Dell (2.8) over Jerry Jeudy (36),33.2,Jerry Jeudy,36.0,Tank Dell,2.8,WR,148.7,W,123.12,W
+13,THE CRAZY EYES,Crème de la Cream Club,132.18,89.2,W,132.18,0.0,100.0,0,10,1,2,,,,,,,,132.18,W,106.76,W
+13,U Lack’n The Staminaaahh,Hurts to be this good,112.04,123.72,L,136.54,24.5,82.1,1,7,4,5,Started George Kittle (1.2) over Tucker Kraft (10.8),9.6,Tucker Kraft,10.8,George Kittle,1.2,TE,136.54,W,134.64,W
+14,Charles's Cool Team,Crème de la Cream Club,90.66,94.9,L,92.96,2.3,97.5,0,2,9,10,Started Deebo Samuel Sr. (4.5) over Brandin Cooks (6.8),2.3,Brandin Cooks,6.8,Deebo Samuel Sr.,4.5,W/R/T,92.96,L,107.8,L
+14,Cookin' with Coleman,THE CRAZY EYES,129.66,89.76,W,134.56,4.9,96.4,0,7,4,5,,,,,,,,134.56,W,98.16,W
+14,Crème de la Cream Club,Charles's Cool Team,94.9,90.66,W,107.8,12.9,88.0,0,3,8,9,Started Jayden Reed (0) over Joshua Palmer (10.8),10.8,Joshua Palmer,10.8,Jayden Reed,0.0,WR,107.8,W,92.96,W
+14,Dylan's Definitive Team,Hurts to be this good,78.94,111.12,L,78.94,0.0,100.0,0,0,11,12,,,,,,,,78.94,L,114.82,L
+14,Hurts to be this good,Dylan's Definitive Team,111.12,78.94,W,114.82,3.7,96.8,0,4,7,8,Started Travis Etienne Jr. (9) over Tank Bigsby (12.7),3.7,Tank Bigsby,12.7,Travis Etienne Jr.,9.0,W/R/T,114.82,W,78.94,W
+14,Maybe F is for Fox,U Lack’n The Staminaaahh,147.1,129.8,W,147.1,0.0,100.0,0,11,0,1,,,,,,,,147.1,W,132.8,W
+14,McCaffeinated Purdy Boys,Pablo Sanchez Fan Club,127.42,126.84,W,139.1,11.68,91.6,0,6,5,6,Started Justin Herbert (13.72) over Brock Purdy (22.1),8.38,Brock Purdy,22.1,Justin Herbert,13.72,QB,139.1,W,138.84,W
+14,Morning Chuba,Stroud Boys Stand By,144.48,137.48,W,156.88,12.4,92.1,0,10,1,2,Started Bucky Irving (2.3) over Braelon Allen (10.1),7.8,Braelon Allen,10.1,Bucky Irving,2.3,RB,156.88,W,137.48,W
+14,Pablo Sanchez Fan Club,McCaffeinated Purdy Boys,126.84,127.42,L,138.84,12.0,91.4,1,5,6,7,Started Drake London (9.5) over CeeDee Lamb (18.4),8.9,CeeDee Lamb,18.4,Drake London,9.5,WR,138.84,W,139.1,L
+14,Stroud Boys Stand By,Morning Chuba,137.48,144.48,L,137.48,0.0,100.0,0,9,2,3,,,,,,,,137.48,L,156.88,L
+14,THE CRAZY EYES,Cookin' with Coleman,89.76,129.66,L,98.16,8.4,91.4,0,1,10,11,Started Tee Higgins (3.3) over DeVonta Smith (11.7),8.4,DeVonta Smith,11.7,Tee Higgins,3.3,WR,98.16,L,134.56,L
+14,U Lack’n The Staminaaahh,Maybe F is for Fox,129.8,147.1,L,132.8,3.0,97.7,0,8,3,4,Started Calvin Ridley (9.4) over Malik Nabers (12.4),3.0,Malik Nabers,12.4,Calvin Ridley,9.4,WR,132.8,L,147.1,L

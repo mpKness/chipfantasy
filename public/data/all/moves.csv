@@ -1,0 +1,35 @@
+kind,rank,manager,team_name,year,description,value
+Draft steal,1,Sam,Henry’s Chuba & Skatty’s Fatty,2026,"Chuba Hubbard, round 7 (pick 80), 308 pts",175.3
+Draft steal,2,Dylan,Injured Reserve,2026,"Matthew Golden, round 10 (pick 116), 204 pts",78.4
+Draft steal,3,Alex,Maybe F is for Fox,2026,"Bucky Irving, round 4 (pick 48), 221 pts",76.5
+Draft steal,4,Colter,Burrows and Warrens,2026,"Tony Pollard, round 8 (pick 91), 202 pts",73.6
+Draft steal,5,Alex,Maybe F is for Fox,2026,"Isaiah Likely, round 10 (pick 120), 171 pts",66.0
+Draft steal,6,Dylan,Injured Reserve,2026,"Christian McCaffrey, round 1 (pick 5), 282 pts",64.5
+Draft steal,7,Michael,Brown Marks,2026,"Brock Purdy, round 12 (pick 136), 297 pts",63.6
+Draft steal,8,Paul,Skoolisforfoolsloookaammeeee,2026,"George Kittle, round 8 (pick 93), 170 pts",61.7
+Draft steal,9,Colter,Burrows and Warrens,2026,"Joe Burrow, round 5 (pick 54), 312 pts",60.1
+Draft steal,10,Dylan,Injured Reserve,2026,"Jordan Love, round 15 (pick 173), 285 pts",57.2
+Draft bust,1,Cody,Trash Cans,2026,"Saquon Barkley, round 1 (pick 3), 105 pts",-104.7
+Draft bust,2,Michael,Brown Marks,2026,"Omarion Hampton, round 1 (pick 9), 132 pts",-85.1
+Draft bust,3,Charles,Everyone is Dead,2026,"De'Von Achane, round 2 (pick 14), 21 pts",-54.6
+Draft bust,4,Michael,Brown Marks,2026,"A.J. Brown, round 2 (pick 16), 18 pts",-54.6
+Draft bust,5,AJ,Giving Zay his Flowers,2026,"Jeremiyah Love, round 2 (pick 23), 48 pts",-54.6
+Draft bust,6,Paul,Skoolisforfoolsloookaammeeee,2026,"Jaylen Waddle, round 3 (pick 28), 107 pts",-54.6
+Draft bust,7,Dylan,Injured Reserve,2026,"Rashee Rice, round 3 (pick 29), 87 pts",-54.6
+Draft bust,8,Emiliano,You Lil Nix Can See Me,2026,"Breece Hall, round 3 (pick 31), 93 pts",-54.6
+Draft bust,9,Charles,Everyone is Dead,2026,"Colston Loveland, round 3 (pick 35), 74 pts",-54.6
+Draft bust,10,Charles,Everyone is Dead,2026,"Lamar Jackson, round 4 (pick 38), 79 pts",-54.6
+Pickup,1,Paul,U Lack’n The Staminaaahh,2024,"Chase Brown, week 2, started 9 times for 143 pts",49.3
+Pickup,2,Alex,Maybe F is for Fox,2025,"Matthew Stafford, week 4, started 12 times for 269 pts",48.8
+Pickup,3,Parker,TreVeyon My Wayward Son,2025,"Rico Dowdle, week 5, started 6 times for 104 pts",43.7
+Pickup,4,Parker,Ken You Digg It?,2026,"Emmett Johnson, week 2, started 3 times for 72 pts",41.7
+Pickup,5,Charles,Charles's Cool Team,2025,"Michael Wilson, week 11, started 5 times for 92 pts",41.6
+Pickup,6,Colter,Cookin' with Coleman,2024,"Chris Boswell, week 3, started 11 times for 130 pts",40.5
+Pickup,7,Alex,Maybe F is for Fox,2024,"Mark Andrews, week 7, started 10 times for 117 pts",40.5
+Pickup,8,AJ,Hurts to be this good,2024,"Jonnu Smith, week 9, started 6 times for 86 pts",39.8
+Pickup,9,Parker,Ken You Digg It?,2026,"Jonah Coleman, week 8, started 5 times for 87 pts",36.6
+Pickup,10,Charles,Charles's Cool Team,2025,"Trevor Lawrence, week 12, started 4 times for 108 pts",34.4
+Trade,1,Parker,TreVeyon My Wayward Son,2025,Got Quinshon Judkins from Michael for Elic Ayomanor,34.2
+Trade,2,AJ,Hurts to be this good,2024,Got Dallas Goedert from Sam for Travis Kelce,13.2
+Trade,3,Cody,Nacua Matata,2025,Got Zach Charbonnet from Parker for Alvin Kamara,7.0
+Trade,4,Michael,Brown Marks,2026,Got Tucker Kraft from Eric for Trevor Lawrence,1.5

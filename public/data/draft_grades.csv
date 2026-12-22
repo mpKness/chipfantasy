@@ -1,0 +1,13 @@
+rank,team,grade,draft_score,z,picks_graded,steals,busts,season_points_drafted,top9_value,keepers,keeper_surplus,best_pick,worst_pick
+1,Burrows and Warrens,A+,219.2,1.51,15,0,0,2086.5,613.7,1,-7.5,"Tony Pollard (R8.07, 202.4 pts, +74)","Kyle Monangai (R9.06, 109.4 pts, -13)"
+2,Maybe F is for Fox,A,212.4,1.47,15,1,0,2061.5,603.7,1,-19.5,"Bucky Irving (R4.12, 221.4 pts, +76)","Josh Jacobs (R9.01, 81.1 pts, -13)"
+3,Henry’s Chuba & Skatty’s Fatty,A,161.7,1.16,15,1,0,2028.6,495.9,1,136.9,"Chuba Hubbard (R7.08, 307.5 pts, +175)","Caleb Williams (R5.08, 220.06 pts, -19)"
+4,Injured Reserve,A-,75.8,0.65,16,1,0,2002.2,477.8,0,0,"Matthew Golden (R10.08, 204.5 pts, +78)","Rashee Rice (R3.05, 86.8 pts, -55)"
+5,Ken You Digg It?,B+,52.6,0.51,14,0,0,1811.1,394.1,2,-13.1,"Christian Watson (R3.12, 218.8 pts, +51)","Chris Godwin Jr. (R6.01, 56 pts, -19)"
+6,Skoolisforfoolsloookaammeeee,B,-64.1,-0.19,15,0,0,1895.3,283.2,1,-14.2,"George Kittle (R8.09, 169.7 pts, +62)","Jaylen Waddle (R3.04, 107.1 pts, -55)"
+7,Olave To See It,B,-69.9,-0.23,15,0,0,1545.8,233.4,1,136.7,"D'Andre Swift (R4.03, 196.4 pts, +29)","Nico Collins (R2.03, 145 pts, -23)"
+8,Brown Marks,B-,-124.4,-0.55,15,0,1,1833.6,228.9,1,82.0,"Brock Purdy (R12.04, 296.54 pts, +64)","Omarion Hampton (R1.09, 132.3 pts, -85)"
+9,Giving Zay his Flowers,B-,-127.1,-0.57,14,0,0,1266.4,229.8,2,91.3,"Tee Higgins (R3.02, 180.9 pts, +13)","Jeremiyah Love (R2.11, 47.9 pts, -55)"
+10,You Lil Nix Can See Me,C,-204.5,-1.03,16,0,0,1778.9,197.5,0,0,"Jameson Williams (R5.07, 169.2 pts, +24)","Breece Hall (R3.07, 92.8 pts, -55)"
+11,Everyone is Dead,C,-237.3,-1.23,15,0,0,1109.2,64.2,1,23.2,"Rome Odunze (R6.02, 151.4 pts, +19)","De'Von Achane (R2.02, 21.1 pts, -55)"
+12,Trash Cans,C,-280.9,-1.49,15,0,1,1600.4,66.4,1,-29.2,"Jared Goff (R13.03, 251.7 pts, +24)","Saquon Barkley (R1.03, 104.9 pts, -105)"

@@ -1,0 +1,4 @@
+severity,check,week,team,detail
+warning,lineup_size,10,Dylan's Definitive Team,8 starters; most lineups have 9 (empty slot?).
+info,playoffs,,,"Weeks 15, 16, 17 are playoff weeks, so they're left out of the regular-season standings."
+info,summary,,,Checked 98 matchups over 17 weeks and 3120 player rows for 12 teams.

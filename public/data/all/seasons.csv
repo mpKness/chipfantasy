@@ -1,0 +1,37 @@
+year,manager,team_name,team_id,yahoo_name,matched_by,check,seed,wins,losses,ties,points,made_playoffs,result,last_place,luck,wins_left_on_bench,worst_manager_rank,draft_grade
+2026,Parker,Ken You Digg It?,11,Parker,yahoo,,1,11,3,0,1562.86,1,Still alive,0,3.0,2.0,8.0,B+
+2026,Sam,Henry’s Chuba & Skatty’s Fatty,9,Sam,yahoo,,2,11,3,0,1714.44,1,Still alive,0,0.45,0.0,12.0,A
+2026,AJ,Giving Zay his Flowers,5,AJ,yahoo,,3,10,4,0,1434.4,1,Lost in quarterfinal,0,3.09,0.0,11.0,B-
+2026,Colter,Burrows and Warrens,2,Colter,yahoo,,4,9,5,0,1644.46,1,Still alive,0,-0.27,4.0,1.0,A+
+2026,Michael,Brown Marks,8,Michael,yahoo,,5,7,7,0,1406.1,1,Still alive,0,0.91,1.0,10.0,B-
+2026,Eric,Olave To See It,4,Eric,yahoo,,6,7,7,0,1570.74,1,Still alive,0,-0.09,2.0,6.0,B
+2026,Dylan,Injured Reserve,3,Dylan,yahoo,,7,7,7,0,1534.78,0,Missed playoffs,0,-0.55,3.0,4.0,A-
+2026,Alex,Maybe F is for Fox,7,Alex,yahoo,,8,7,7,0,1675.4,0,Missed playoffs,0,-2.73,2.0,9.0,A
+2026,Paul,Skoolisforfoolsloookaammeeee,12,Paul,yahoo,,9,5,9,0,1412.4,0,Missed playoffs,0,-1.64,3.0,3.0,B
+2026,Cody,Trash Cans,10,Cody,yahoo,,10,5,9,0,1250.74,0,Missed playoffs,0,0.82,2.0,5.0,C
+2026,Charles,Everyone is Dead,1,Charles,yahoo,,11,3,11,0,1290.86,0,Missed playoffs,0,-1.09,4.0,2.0,C
+2026,Emiliano,You Lil Nix Can See Me,6,Emiliano,yahoo,,12,2,12,0,1313.64,0,Missed playoffs,1,-1.91,2.0,7.0,C
+2025,Parker,TreVeyon My Wayward Son,4,Parker,yahoo,,1,10,4,0,1717.34,1,Runner-up,0,0.36,0.0,12.0,B
+2025,Sam,Morning Chubb,7,Sam,yahoo,,2,10,4,0,1601.34,1,3rd,0,1.09,1.0,10.0,B
+2025,Dylan,Dylan's Definitive Team,2,Dylan,yahoo,,3,10,4,0,1527.94,1,5th,0,2.0,0.0,11.0,B
+2025,Emiliano,Little Skeet-on-urboo,10,Emiliano,yahoo,,4,9,5,0,1428.8,1,6th,0,2.82,5.0,1.0,B
+2025,Charles,Charles's Cool Team,1,Charles,yahoo,,5,8,6,0,1583.52,1,Champion,0,-0.09,4.0,2.0,B
+2025,Michael,Micah Parsons Green Bay Packer,5,Michael,yahoo,,6,7,7,0,1455.6,1,4th,0,-0.18,4.0,4.0,B
+2025,Paul,U Lack’n The Staminaaahh,8,Paul,yahoo,,7,7,7,0,1351.74,0,Missed playoffs,0,1.55,1.0,9.0,B
+2025,Colter,Cookin' with Coleman,11,Colter,yahoo,,8,6,8,0,1318.84,0,Missed playoffs,0,0.82,2.0,6.0,B
+2025,Eric,Farfanugin,3,Eric,yahoo,,9,6,8,0,1504.96,0,Missed playoffs,0,-1.27,4.0,5.0,B
+2025,Alex,Maybe F is for Fox,9,Alex,yahoo,,10,5,9,0,1362.32,0,Missed playoffs,0,0.09,2.0,8.0,B
+2025,Cody,Nacua Matata,6,Cody,yahoo,,11,3,11,0,1458.02,0,Missed playoffs,0,-3.82,4.0,3.0,B
+2025,AJ,Hurts to be this good,12,AJ,yahoo,,12,3,11,0,1424.58,0,Missed playoffs,1,-3.36,2.0,7.0,B
+2024,Colter,Cookin' with Coleman,11,Colter,yahoo,,1,10,4,0,1715.12,1,3rd,0,0.18,3.0,7.0,B
+2024,Eric,Stroud Boys Stand By,3,Eric,yahoo,,2,9,5,0,1595.88,1,Runner-up,0,1.0,2.0,8.0,B
+2024,Emiliano,THE CRAZY EYES,10,Emiliano,yahoo,,3,8,6,0,1497.76,1,6th,0,1.0,1.0,12.0,B
+2024,Charles,Charles's Cool Team,1,Charles,yahoo,,4,8,6,0,1429.6,1,4th,0,2.0,1.0,10.0,B
+2024,Dylan,Dylan's Definitive Team,2,Dylan,yahoo,,5,8,6,0,1425.7,1,5th,0,1.91,3.0,6.0,B
+2024,Paul,U Lack’n The Staminaaahh,8,Paul,yahoo,,6,7,7,0,1582.86,1,Champion,0,-0.77,3.0,3.0,B
+2024,Parker,Crème de la Cream Club,4,Parker,yahoo,,7,7,7,0,1418.8,0,Missed playoffs,0,1.45,3.0,4.0,B
+2024,AJ,Hurts to be this good,12,AJ,yahoo,,8,7,7,0,1570.04,0,Missed playoffs,0,-0.55,3.0,5.0,B
+2024,Cody,McCaffeinated Purdy Boys,6,Cody,yahoo,,9,6,8,0,1441.58,0,Missed playoffs,0,-0.27,1.0,9.0,B
+2024,Sam,Morning Chuba,7,Sam,yahoo,,10,5,9,0,1480.86,0,Missed playoffs,0,-1.64,4.0,2.0,B
+2024,Alex,Maybe F is for Fox,9,Alex,yahoo,,11,5,9,0,1526.14,0,Missed playoffs,0,-2.23,1.0,11.0,B
+2024,Michael,Pablo Sanchez Fan Club,5,Michael,yahoo,,12,4,10,0,1461.08,0,Missed playoffs,1,-2.09,4.0,1.0,B

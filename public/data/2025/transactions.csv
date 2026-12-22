@@ -1,0 +1,584 @@
+txn_id,date,week,team,type,player_name,position,nfl_team,source,other_team,first_week,last_week,weeks_on_team,weeks_started,started_points,bench_points,value,value_for_team,player_id
+1,2025-08-31 03:13,1,Charles's Cool Team,add,Jake Elliott,K,Phi,Waiver,,1,2,2,2,20.0,0,3.6,3.6,30266
+1,2025-08-31 03:13,1,Charles's Cool Team,drop,Jalen Royals,WR,KC,To Waivers,,,,0,0,0,0,0,-0.0,41891
+2,2025-09-01 12:37,1,TreVeyon My Wayward Son,add,Packers,DEF,GB,Free Agent,,,,0,0,0,0,0,0,
+2,2025-09-01 12:37,1,TreVeyon My Wayward Son,drop,Joshua Palmer,WR,Buf,To Waivers,Morning Chubb,1,9,9,0,0,30.4,0,-0.0,33465
+3,2025-09-02 23:44,1,TreVeyon My Wayward Son,add,Chig Okonkwo,TE,Was,Free Agent,,1,2,2,1,3.4,5.5,-4.87,-4.87,34099
+3,2025-09-02 23:44,1,TreVeyon My Wayward Son,drop,Dalton Kincaid,TE,Buf,To Waivers,Cookin' with Coleman,2,2,1,0,0,5.7,0,-0.0,40048
+4,2025-09-03 12:18,1,TreVeyon My Wayward Son,add,Rams,DEF,LAR,Free Agent,,,,0,0,0,0,0,0,
+4,2025-09-03 12:18,1,TreVeyon My Wayward Son,drop,Packers,DEF,GB,To Waivers,,,,0,0,0,0,0,-0.0,
+5,2025-09-03 14:37,1,U Lack’n The Staminaaahh,add,Hollywood Brown,WR,Phi,Free Agent,,1,14,14,3,11.7,88.7,-18.51,-18.51,31857
+5,2025-09-03 14:37,1,U Lack’n The Staminaaahh,drop,Trey Benson,RB,Ari,To Waivers,Farfanugin,1,14,14,1,7.9,21.0,-2.14,-0.0,40958
+6,2025-09-05 19:59,1,Dylan's Definitive Team,add,Evan McPherson,K,Cin,Free Agent,,1,16,16,11,97.0,30.0,6.8,6.8,33537
+6,2025-09-05 19:59,1,Dylan's Definitive Team,drop,Brandon Aiyuk,WR,Was,To Waivers,Farfanugin,3,10,8,0,0,0.0,0,-0.0,32695
+7,2025-09-06 19:13,1,Farfanugin,add,Trey Benson,RB,Ari,Free Agent,,1,14,14,1,7.9,21.0,-2.14,-2.14,40958
+7,2025-09-06 19:13,1,Farfanugin,drop,Joe Mixon,RB,Sea,To Waivers,Dylan's Definitive Team,7,9,3,0,0,0.0,0,-0.0,30161
+8,2025-09-07 19:36,1,Morning Chubb,add,Joshua Palmer,WR,Buf,Free Agent,,1,9,9,0,0,30.4,0,0,33465
+8,2025-09-07 19:36,1,Morning Chubb,drop,Tyjae Spears,RB,Ten,To Waivers,Maybe F is for Fox,8,16,9,1,15.7,52.8,5.66,-5.66,40119
+9,2025-09-09 15:29,2,Cookin' with Coleman,drop,Jaydon Blue,RB,NO,To Waivers,,,,0,0,0,0,0,-0.0,41935
+10,2025-09-09 15:29,2,Cookin' with Coleman,drop,Shedeur Sanders,QB,Cle,To Waivers,U Lack’n The Staminaaahh,12,14,3,0,0,56.28,0,-0.0,41930
+11,2025-09-10 04:41,2,Maybe F is for Fox,add,Mike Gesicki,TE,Cin,Waiver,,2,2,1,1,3.3,0,-4.97,-4.97,31012
+11,2025-09-10 04:41,2,Maybe F is for Fox,drop,Jarquez Hunter,RB,NO,To Waivers,,,,0,0,0,0,0,-0.0,41919
+12,2025-09-10 04:41,2,Nacua Matata,add,Juwan Johnson,TE,NO,Waiver,,2,5,4,2,12.4,16.1,-4.14,-4.14,33113
+12,2025-09-10 04:41,2,Nacua Matata,drop,Blake Corum,RB,LAR,To Waivers,Farfanugin,4,4,1,0,0,2.6,0,-0.0,40962
+13,2025-09-10 04:41,2,Cookin' with Coleman,add,Quentin Johnston,WR,LAC,Waiver,,2,16,15,12,84.7,26.3,-36.14,-36.14,40051
+14,2025-09-10 04:41,2,Cookin' with Coleman,add,Calvin Austin III,WR,NYG,Waiver,,2,4,3,0,0,15.9,0,0,34094
+15,2025-09-10 04:41,2,Cookin' with Coleman,add,Kenny Gainwell,RB,TB,Waiver,,2,2,1,0,0,5.1,0,0,33538
+15,2025-09-10 04:41,2,Cookin' with Coleman,drop,Tank Bigsby,RB,Phi,To Waivers,Farfanugin,2,2,1,0,0,0.0,0,-0.0,40095
+16,2025-09-10 10:16,2,TreVeyon My Wayward Son,drop,Chase McLaughlin,K,TB,To Waivers,U Lack’n The Staminaaahh,8,8,1,0,0,17.0,0,-0.0,32417
+17,2025-09-10 10:17,2,TreVeyon My Wayward Son,drop,Marvin Mims Jr.,WR,Den,To Waivers,U Lack’n The Staminaaahh,2,3,2,0,0,10.3,0,-0.0,40090
+18,2025-09-10 10:22,2,TreVeyon My Wayward Son,add,Chris Boswell,K,Pit,Free Agent,,2,3,2,2,15.0,0,-1.4,-1.4,28188
+19,2025-09-10 10:24,2,TreVeyon My Wayward Son,add,Kayshon Boutte,WR,Hou,Free Agent,,2,3,2,0,0,11.9,0,0,40224
+20,2025-09-10 10:37,2,TreVeyon My Wayward Son,add,Harold Fannin Jr.,TE,Cle,Free Agent,,2,5,4,4,24.1,0,-8.98,-8.98,41877
+20,2025-09-10 10:37,2,TreVeyon My Wayward Son,drop,Mason Taylor,TE,NYJ,To Waivers,Nacua Matata,6,11,6,0,0,23.1,0,-0.0,41827
+21,2025-09-10 11:51,2,Farfanugin,add,Cowboys,DEF,Dal,Free Agent,,,,0,0,0,0,0,0,
+21,2025-09-10 11:51,2,Farfanugin,drop,Commanders,DEF,Was,To Waivers,,,,0,0,0,0,0,-0.0,
+22,2025-09-10 11:53,2,Farfanugin,add,Chad Ryland,K,Ari,Free Agent,,,,0,0,0,0,0,0,40159
+22,2025-09-10 11:53,2,Farfanugin,drop,Matt Gay,K,LV,To Waivers,Charles's Cool Team,6,7,2,2,10.0,0,-6.4,-0.0,31977
+23,2025-09-10 11:58,2,Farfanugin,add,Matt Prater,K,Buf,Free Agent,,2,6,5,5,40.0,0,-1.0,-1.0,8565
+23,2025-09-10 11:58,2,Farfanugin,drop,Chad Ryland,K,Ari,To Free Agent,,,,0,0,0,0,0,-0.0,40159
+24,2025-09-10 16:43,2,Cookin' with Coleman,add,Dalton Kincaid,TE,Buf,Free Agent,,2,2,1,0,0,5.7,0,0,40048
+24,2025-09-10 16:43,2,Cookin' with Coleman,drop,C.J. Stroud,QB,Hou,To Waivers,Dylan's Definitive Team,16,16,1,1,11.48,0,-6.89,-0.0,40030
+25,2025-09-13 03:20,2,U Lack’n The Staminaaahh,add,Marvin Mims Jr.,WR,Den,Waiver,,2,3,2,0,0,10.3,0,0,40090
+25,2025-09-13 03:20,2,U Lack’n The Staminaaahh,drop,DeMario Douglas,WR,NE,To Waivers,,,,0,0,0,0,0,-0.0,40222
+26,2025-09-13 10:07,2,U Lack’n The Staminaaahh,add,Pat Freiermuth,TE,Pit,Free Agent,,2,2,1,0,0,4.6,0,0,33443
+26,2025-09-13 10:07,2,U Lack’n The Staminaaahh,drop,Jake Ferguson,TE,Dal,To Waivers,Little Skeet-on-urboo,3,16,14,12,119.3,2.6,20.06,-20.06,34085
+27,2025-09-13 18:14,2,Farfanugin,add,Tank Bigsby,RB,Phi,Free Agent,,2,2,1,0,0,0.0,0,0,40095
+27,2025-09-13 18:14,2,Farfanugin,drop,Austin Ekeler,RB,Was,To Waivers,,,,0,0,0,0,0,-0.0,30423
+28,2025-09-14 17:03,2,Micah Parsons Green Bay Packer,add,Dalton Schultz,TE,Hou,Free Agent,,2,10,9,1,3.4,64.6,-4.87,-4.87,31107
+28,2025-09-14 17:03,2,Micah Parsons Green Bay Packer,drop,DJ Giddens,RB,Ind,To Waivers,,,,0,0,0,0,0,-0.0,41937
+29,2025-09-14 18:26,2,Morning Chubb,add,Cade Otton,TE,TB,Free Agent,,2,14,13,3,11.3,54.7,-13.51,-13.51,34062
+29,2025-09-14 18:26,2,Morning Chubb,drop,Evan Engram,TE,Den,To Waivers,Maybe F is for Fox,3,3,1,1,0.0,0,-8.27,-0.0,30136
+30,2025-09-17 00:40,3,TreVeyon My Wayward Son,drop,Rams,DEF,LAR,To Waivers,,,,0,0,0,0,0,-0.0,
+31,2025-09-17 04:37,3,Little Skeet-on-urboo,add,Jake Ferguson,TE,Dal,Waiver,,3,16,14,12,119.3,2.6,20.06,20.06,34085
+31,2025-09-17 04:37,3,Little Skeet-on-urboo,drop,Jonnu Smith,TE,GB,To Waivers,,,,0,0,0,0,0,-0.0,30213
+32,2025-09-17 04:37,3,Charles's Cool Team,add,Romeo Doubs,WR,NE,Waiver,,3,15,13,5,38.8,56.4,-11.55,-11.55,34088
+32,2025-09-17 04:37,3,Charles's Cool Team,drop,Dallas Goedert,TE,Phi,To Waivers,Farfanugin,3,3,1,0,0,9.8,0,-0.0,31019
+33,2025-09-17 04:37,3,Cookin' with Coleman,add,Daniel Jones,QB,Atl,Waiver,,3,14,12,6,86.76,95.36,-23.46,-23.46,31838
+33,2025-09-17 04:37,3,Cookin' with Coleman,drop,Dalton Kincaid,TE,Buf,To Waivers,Hurts to be this good,4,17,14,9,66.7,0.0,-7.73,-0.0,40048
+34,2025-09-17 04:37,3,U Lack’n The Staminaaahh,add,Seahawks,DEF,Sea,Waiver,,,,0,0,0,0,0,0,
+34,2025-09-17 04:37,3,U Lack’n The Staminaaahh,drop,Rico Dowdle,RB,Pit,To Waivers,TreVeyon My Wayward Son,5,14,10,6,103.9,46.1,43.66,-43.66,33100
+35,2025-09-17 04:37,3,Cookin' with Coleman,add,Troy Franklin,WR,Den,Waiver,,3,5,3,1,7.0,9.3,-3.07,-3.07,41009
+35,2025-09-17 04:37,3,Cookin' with Coleman,drop,Kenny Gainwell,RB,TB,To Waivers,,,,0,0,0,0,0,-0.0,33538
+36,2025-09-17 11:02,3,TreVeyon My Wayward Son,add,Ja'Tavion Sanders,TE,Car,Free Agent,,,,0,0,0,0,0,0,40995
+37,2025-09-17 11:04,3,TreVeyon My Wayward Son,add,Elic Ayomanor,WR,Ten,Free Agent,,3,6,4,0,0,24.2,0,0,41904
+37,2025-09-17 11:04,3,TreVeyon My Wayward Son,drop,Chig Okonkwo,TE,Was,To Waivers,Maybe F is for Fox,4,7,4,4,15.3,0,-17.78,-0.0,34099
+38,2025-09-17 12:07,3,Charles's Cool Team,add,Packers,DEF,GB,Free Agent,,,,0,0,0,0,0,0,
+38,2025-09-17 12:07,3,Charles's Cool Team,drop,49ers,DEF,SF,To Waivers,,,,0,0,0,0,0,-0.0,
+39,2025-09-17 12:08,3,Charles's Cool Team,add,Jason Myers,K,Sea,Free Agent,,3,5,3,3,36.0,0,11.4,11.4,28378
+39,2025-09-17 12:08,3,Charles's Cool Team,drop,Jake Elliott,K,Phi,To Waivers,,,,0,0,0,0,0,-0.0,30266
+40,2025-09-17 15:16,3,Farfanugin,add,Dyami Brown,WR,Was,Free Agent,,3,3,1,0,0,1.7,0,0,33470
+40,2025-09-17 15:16,3,Farfanugin,drop,Tank Bigsby,RB,Phi,To Waivers,Little Skeet-on-urboo,9,9,1,0,0,0.0,0,-0.0,40095
+41,2025-09-17 15:29,3,Farfanugin,add,Falcons,DEF,Atl,Free Agent,,,,0,0,0,0,0,0,
+41,2025-09-17 15:29,3,Farfanugin,drop,Cowboys,DEF,Dal,To Waivers,,,,0,0,0,0,0,-0.0,
+42,2025-09-18 12:35,3,Maybe F is for Fox,add,Jake Browning,QB,LAC,Free Agent,,3,3,1,1,7.9,0,-10.47,-10.47,32138
+42,2025-09-18 12:35,3,Maybe F is for Fox,drop,Brock Purdy,QB,SF,To Waivers,Little Skeet-on-urboo,4,16,13,4,88.08,36.42,14.6,-14.6,34218
+43,2025-09-18 12:36,3,Maybe F is for Fox,add,Najee Harris,RB,NYG,Free Agent,,3,3,1,0,0,2.8,0,0,33412
+43,2025-09-18 12:36,3,Maybe F is for Fox,drop,Jayden Reed,WR,GB,To Waivers,Micah Parsons Green Bay Packer,15,17,3,0,0,19.7,0,-0.0,40063
+44,2025-09-18 12:37,3,Maybe F is for Fox,add,Evan Engram,TE,Den,Free Agent,,3,3,1,1,0.0,0,-8.27,-8.27,30136
+44,2025-09-18 12:37,3,Maybe F is for Fox,drop,Mike Gesicki,TE,Cin,To Waivers,,,,0,0,0,0,0,-0.0,31012
+45,2025-09-19 08:11,3,U Lack’n The Staminaaahh,add,Kareem Hunt,RB,KC,Free Agent,,3,14,12,2,17.5,99.9,-2.58,-2.58,30199
+45,2025-09-19 08:11,3,U Lack’n The Staminaaahh,drop,Pat Freiermuth,TE,Pit,To Waivers,Farfanugin,11,11,1,1,2.4,0,-5.87,-0.0,33443
+46,2025-09-20 02:04,3,TreVeyon My Wayward Son,add,Isaiah Likely,TE,NYG,Free Agent,,3,4,2,0,0,0.0,0,0,34095
+46,2025-09-20 02:04,3,TreVeyon My Wayward Son,drop,Ja'Tavion Sanders,TE,Car,To Waivers,,,,0,0,0,0,0,-0.0,40995
+47,2025-09-21 12:30,3,Farfanugin,add,Brandon Aiyuk,WR,Was,Free Agent,,3,10,8,0,0,0.0,0,0,32695
+47,2025-09-21 12:30,3,Farfanugin,drop,Michael Penix Jr.,QB,Atl,To Waivers,,,,0,0,0,0,0,-0.0,40889
+48,2025-09-21 12:32,3,Farfanugin,add,Dallas Goedert,TE,Phi,Free Agent,,3,3,1,0,0,9.8,0,0,31019
+48,2025-09-21 12:32,3,Farfanugin,drop,Brenton Strange,TE,Jax,To Waivers,Little Skeet-on-urboo,13,16,4,1,3.1,28.6,-5.17,-0.0,40078
+49,2025-09-24 04:29,4,Hurts to be this good,add,Dalton Kincaid,TE,Buf,Waiver,,4,17,14,9,66.7,0.0,-7.73,-7.73,40048
+49,2025-09-24 04:29,4,Hurts to be this good,drop,Woody Marks,RB,Hou,To Waivers,Farfanugin,5,14,10,6,38.4,40.7,-21.84,-0.0,41902
+50,2025-09-24 04:29,4,Charles's Cool Team,add,Texans,DEF,Hou,Waiver,,,,0,0,0,0,0,0,
+50,2025-09-24 04:29,4,Charles's Cool Team,drop,Packers,DEF,GB,To Waivers,,,,0,0,0,0,0,-0.0,
+51,2025-09-24 10:55,4,TreVeyon My Wayward Son,drop,Chris Boswell,K,Pit,To Waivers,Little Skeet-on-urboo,7,13,7,7,59.0,0,1.6,-1.6,28188
+52,2025-09-24 10:55,4,TreVeyon My Wayward Son,add,Spencer Shrader,K,Ind,Free Agent,,4,5,2,2,12.0,0,-4.4,-4.4,41499
+53,2025-09-24 11:58,4,Farfanugin,add,Chargers,DEF,LAC,Free Agent,,,,0,0,0,0,0,0,
+53,2025-09-24 11:58,4,Farfanugin,drop,Falcons,DEF,Atl,To Waivers,,,,0,0,0,0,0,-0.0,
+54,2025-09-24 11:59,4,Farfanugin,add,Brenton Strange,TE,Jax,Free Agent,,4,5,2,1,2.7,7.5,-5.57,-5.57,40078
+54,2025-09-24 11:59,4,Farfanugin,drop,James Conner,RB,Ari,To Waivers,,,,0,0,0,0,0,-0.0,30218
+55,2025-09-24 13:16,4,U Lack’n The Staminaaahh,add,Tre Tucker,WR,LV,Free Agent,,4,14,11,5,31.0,30.3,-19.35,-19.35,40114
+55,2025-09-24 13:16,4,U Lack’n The Staminaaahh,drop,Marvin Mims Jr.,WR,Den,To Waivers,,,,0,0,0,0,0,-0.0,40090
+56,2025-09-24 21:21,4,Maybe F is for Fox,add,Tory Horton,WR,Sea,Free Agent,,4,9,6,0,0,31.7,0,0,41952
+56,2025-09-24 21:21,4,Maybe F is for Fox,drop,Najee Harris,RB,NYG,To Waivers,,,,0,0,0,0,0,-0.0,33412
+57,2025-09-24 21:21,4,Maybe F is for Fox,add,Chig Okonkwo,TE,Was,Free Agent,,4,7,4,4,15.3,0,-17.78,-17.78,34099
+57,2025-09-24 21:21,4,Maybe F is for Fox,drop,Evan Engram,TE,Den,To Waivers,TreVeyon My Wayward Son,6,8,3,3,19.7,0,-5.11,-0.0,30136
+58,2025-09-24 21:21,4,Maybe F is for Fox,add,Matthew Stafford,QB,LAR,Free Agent,,4,16,13,12,269.2,0.0,48.76,48.76,9265
+58,2025-09-24 21:21,4,Maybe F is for Fox,drop,Jake Browning,QB,LAC,To Waivers,,,,0,0,0,0,0,-0.0,32138
+59,2025-09-24 21:22,4,Maybe F is for Fox,add,Patriots,DEF,NE,Free Agent,,,,0,0,0,0,0,0,
+59,2025-09-24 21:22,4,Maybe F is for Fox,drop,Bengals,DEF,Cin,To Waivers,,,,0,0,0,0,0,-0.0,
+60,2025-09-25 19:48,4,Farfanugin,add,Ollie Gordon II,RB,Mia,Free Agent,,4,4,1,0,0,1.0,0,0,41969
+60,2025-09-25 19:48,4,Farfanugin,drop,Dallas Goedert,TE,Phi,To Waivers,Cookin' with Coleman,5,16,12,5,38.3,73.1,-3.05,-0.0,31019
+61,2025-09-25 20:15,4,Farfanugin,add,Blake Corum,RB,LAR,Free Agent,,4,4,1,0,0,2.6,0,0,40962
+61,2025-09-25 20:15,4,Farfanugin,drop,Dyami Brown,WR,Was,To Waivers,,,,0,0,0,0,0,-0.0,33470
+62,2025-09-25 21:14,4,Little Skeet-on-urboo,add,Tyquan Thornton,WR,KC,Free Agent,,4,4,1,0,0,7.6,0,0,34005
+62,2025-09-25 21:14,4,Little Skeet-on-urboo,drop,Jayden Higgins,WR,Hou,To Waivers,Cookin' with Coleman,13,16,4,2,5.8,11.2,-14.34,-0.0,41819
+63,2025-09-26 23:12,4,Little Skeet-on-urboo,add,Brock Purdy,QB,SF,Free Agent,,4,16,13,4,88.08,36.42,14.6,14.6,34218
+63,2025-09-26 23:12,4,Little Skeet-on-urboo,drop,Adam Thielen,WR,Pit,To Waivers,,,,0,0,0,0,0,-0.0,27277
+64,2025-09-27 10:22,4,TreVeyon My Wayward Son,add,Packers,DEF,GB,Free Agent,,,,0,0,0,0,0,0,
+64,2025-09-27 10:22,4,TreVeyon My Wayward Son,drop,Bills,DEF,Buf,To Waivers,,,,0,0,0,0,0,-0.0,
+65,2025-09-28 23:31,4,TreVeyon My Wayward Son,drop,Kayshon Boutte,WR,Hou,To Waivers,Cookin' with Coleman,7,16,10,1,0.0,47.1,-10.07,-0.0,40224
+66,2025-09-30 10:49,5,TreVeyon My Wayward Son,drop,Packers,DEF,GB,To Waivers,,,,0,0,0,0,0,-0.0,
+67,2025-10-01 03:29,5,Farfanugin,add,Colts,DEF,Ind,Free Agent,,,,0,0,0,0,0,0,
+67,2025-10-01 03:29,5,Farfanugin,drop,Chargers,DEF,LAC,To Waivers,,,,0,0,0,0,0,-0.0,
+68,2025-10-01 04:45,5,Micah Parsons Green Bay Packer,add,Darius Slayton,WR,Ind,Waiver,,5,17,13,5,36.7,18.2,-13.65,-13.65,32003
+68,2025-10-01 04:45,5,Micah Parsons Green Bay Packer,drop,Colston Loveland,TE,Chi,To Waivers,TreVeyon My Wayward Son,6,14,9,3,43.2,36.0,18.39,-18.39,41795
+69,2025-10-01 04:45,5,Farfanugin,add,Woody Marks,RB,Hou,Waiver,,5,14,10,6,38.4,40.7,-21.84,-21.84,41902
+69,2025-10-01 04:45,5,Farfanugin,drop,Blake Corum,RB,LAR,To Waivers,Maybe F is for Fox,10,16,7,0,0,74.4,0,-0.0,40962
+70,2025-10-01 04:45,5,Little Skeet-on-urboo,add,Giants,DEF,NYG,Waiver,,,,0,0,0,0,0,0,
+70,2025-10-01 04:45,5,Little Skeet-on-urboo,drop,Tyquan Thornton,WR,KC,To Waivers,,,,0,0,0,0,0,-0.0,34005
+71,2025-10-01 04:45,5,Cookin' with Coleman,add,Kenny Gainwell,RB,TB,Waiver,,5,16,12,5,61.5,54.2,11.3,11.3,33538
+71,2025-10-01 04:45,5,Cookin' with Coleman,drop,Dylan Sampson,RB,Cle,To Waivers,Charles's Cool Team,17,17,1,0,0,4.2,0,-0.0,41907
+72,2025-10-01 04:45,5,Charles's Cool Team,add,Kendre Miller,RB,Dal,Waiver,,5,6,2,0,0,9.1,0,0,40108
+72,2025-10-01 04:45,5,Charles's Cool Team,drop,Darnell Mooney,WR,NYG,To Waivers,Little Skeet-on-urboo,12,13,2,1,14.9,3.5,4.83,-4.83,32843
+73,2025-10-01 04:45,5,Charles's Cool Team,add,Browns,DEF,Cle,Waiver,,,,0,0,0,0,0,0,
+73,2025-10-01 04:45,5,Charles's Cool Team,drop,Texans,DEF,Hou,To Waivers,,,,0,0,0,0,0,-0.0,
+74,2025-10-01 08:54,5,Micah Parsons Green Bay Packer,add,Jaxson Dart,QB,NYG,Free Agent,,5,6,2,1,17.58,23.6,-0.79,-0.79,41810
+74,2025-10-01 08:54,5,Micah Parsons Green Bay Packer,drop,Caleb Williams,QB,Chi,To Waivers,U Lack’n The Staminaaahh,6,8,3,3,38.36,0,-16.75,-0.0,40900
+75,2025-10-01 08:56,5,Micah Parsons Green Bay Packer,add,Rams,DEF,LAR,Free Agent,,,,0,0,0,0,0,0,
+75,2025-10-01 08:56,5,Micah Parsons Green Bay Packer,drop,Braelon Allen,RB,NYJ,To Waivers,,,,0,0,0,0,0,-0.0,40981
+76,2025-10-01 11:54,5,TreVeyon My Wayward Son,add,Michael Carter,RB,Ten,Free Agent,,,,0,0,0,0,0,0,33495
+77,2025-10-01 13:05,5,TreVeyon My Wayward Son,add,Bills,DEF,Buf,Free Agent,,,,0,0,0,0,0,0,
+78,2025-10-01 14:07,5,Farfanugin,add,Emari Demercado,RB,Hou,Free Agent,,5,5,1,0,0,6.1,0,0,40430
+78,2025-10-01 14:07,5,Farfanugin,drop,Ollie Gordon II,RB,Mia,To Waivers,Hurts to be this good,5,7,3,1,-0.2,2.5,-10.24,-0.0,41969
+79,2025-10-02 23:51,5,Cookin' with Coleman,add,Brashard Smith,RB,KC,Free Agent,,5,5,1,0,0,5.1,0,0,42012
+79,2025-10-02 23:51,5,Cookin' with Coleman,drop,Tyreek Hill,WR,Mia,To Waivers,,,,0,0,0,0,0,-0.0,29399
+80,2025-10-03 00:34,5,Charles's Cool Team,add,Darren Waller,TE,Car,Free Agent,,5,7,3,0,0,24.5,0,0,28592
+80,2025-10-03 00:34,5,Charles's Cool Team,drop,Cam Ward,QB,Ten,To Waivers,,,,0,0,0,0,0,-0.0,41786
+81,2025-10-03 11:26,5,TreVeyon My Wayward Son,drop,Michael Carter,RB,Ten,To Waivers,Farfanugin,6,7,2,0,0,12.0,0,-0.0,33495
+82,2025-10-03 11:26,5,TreVeyon My Wayward Son,add,Rico Dowdle,RB,Pit,Free Agent,,5,14,10,6,103.9,46.1,43.66,43.66,33100
+83,2025-10-04 03:24,5,Hurts to be this good,add,Ollie Gordon II,RB,Mia,Waiver,,5,7,3,1,-0.2,2.5,-10.24,-10.24,41969
+83,2025-10-04 03:24,5,Hurts to be this good,drop,Cedric Tillman,WR,NO,To Waivers,,,,0,0,0,0,0,-0.0,40093
+84,2025-10-04 10:45,5,TreVeyon My Wayward Son,add,Texans,DEF,Hou,Free Agent,,,,0,0,0,0,0,0,
+84,2025-10-04 10:45,5,TreVeyon My Wayward Son,drop,Bills,DEF,Buf,To Waivers,,,,0,0,0,0,0,-0.0,
+85,2025-10-05 09:36,5,Cookin' with Coleman,add,Dallas Goedert,TE,Phi,Free Agent,,5,16,12,5,38.3,73.1,-3.05,-3.05,31019
+85,2025-10-05 09:36,5,Cookin' with Coleman,drop,Calvin Austin III,WR,NYG,To Waivers,Micah Parsons Green Bay Packer,10,11,2,1,2.4,1.0,-7.67,-0.0,34094
+86,2025-10-06 01:12,5,TreVeyon My Wayward Son,add,Colston Loveland,TE,Chi,Free Agent,,6,14,9,3,43.2,36.0,18.39,18.39,41795
+86,2025-10-06 01:12,5,TreVeyon My Wayward Son,drop,Isaiah Likely,TE,NYG,To Waivers,Little Skeet-on-urboo,10,10,1,0,0,2.7,0,-0.0,34095
+87,2025-10-06 18:46,5,TreVeyon My Wayward Son,add,Packers,DEF,GB,Free Agent,,,,0,0,0,0,0,0,
+87,2025-10-06 18:46,5,TreVeyon My Wayward Son,drop,Colston Loveland,TE,Chi,To Waivers,,,,0,0,0,0,0,-0.0,41795
+88,2025-10-07 10:24,6,TreVeyon My Wayward Son,drop,Spencer Shrader,K,Ind,To Waivers,,,,0,0,0,0,0,-0.0,41499
+89,2025-10-07 10:24,6,TreVeyon My Wayward Son,drop,Texans,DEF,Hou,To Waivers,,,,0,0,0,0,0,-0.0,
+90,2025-10-07 13:48,6,Little Skeet-on-urboo,drop,Giants,DEF,NYG,To Waivers,,,,0,0,0,0,0,-0.0,
+91,2025-10-08 04:33,6,U Lack’n The Staminaaahh,add,Jaguars,DEF,Jax,Waiver,,,,0,0,0,0,0,0,
+91,2025-10-08 04:33,6,U Lack’n The Staminaaahh,drop,Ravens,DEF,Bal,To Waivers,,,,0,0,0,0,0,-0.0,
+92,2025-10-08 04:33,6,Farfanugin,add,Michael Carter,RB,Ten,Waiver,,6,7,2,0,0,12.0,0,0,33495
+92,2025-10-08 04:33,6,Farfanugin,drop,Brenton Strange,TE,Jax,To Waivers,Little Skeet-on-urboo,13,16,4,1,3.1,28.6,-5.17,-0.0,40078
+93,2025-10-08 04:33,6,Charles's Cool Team,add,Kimani Vidal,RB,LAC,Waiver,,6,16,11,6,67.4,38.6,7.16,7.16,41052
+93,2025-10-08 04:33,6,Charles's Cool Team,drop,Aaron Jones Sr.,RB,Min,To Waivers,Farfanugin,6,14,9,1,14.4,41.7,4.36,-4.36,30295
+94,2025-10-08 04:33,6,U Lack’n The Staminaaahh,add,Tua Tagovailoa,QB,Atl,Waiver,,,,0,0,0,0,0,0,32675
+94,2025-10-08 04:33,6,U Lack’n The Staminaaahh,drop,Geno Smith,QB,NYJ,To Waivers,,,,0,0,0,0,0,-0.0,26662
+95,2025-10-08 04:33,6,Farfanugin,add,Tyquan Thornton,WR,KC,Waiver,,,,0,0,0,0,0,0,34005
+95,2025-10-08 04:33,6,Farfanugin,drop,Emari Demercado,RB,Hou,To Waivers,Charles's Cool Team,10,11,2,0,0,14.9,0,-0.0,40430
+96,2025-10-08 04:33,6,Charles's Cool Team,add,Matt Gay,K,LV,Waiver,,6,7,2,2,10.0,0,-6.4,-6.4,31977
+96,2025-10-08 04:33,6,Charles's Cool Team,drop,Jason Myers,K,Sea,To Waivers,Morning Chubb,10,14,5,4,61.0,15.0,28.2,-28.2,28378
+97,2025-10-08 04:33,6,Charles's Cool Team,add,Raiders,DEF,LV,Waiver,,,,0,0,0,0,0,0,
+97,2025-10-08 04:33,6,Charles's Cool Team,drop,Browns,DEF,Cle,To Waivers,,,,0,0,0,0,0,-0.0,
+98,2025-10-08 11:11,6,Dylan's Definitive Team,add,Hassan Haskins,RB,Cle,Free Agent,,6,6,1,1,2.8,0,-7.24,-7.24,34087
+98,2025-10-08 11:11,6,Dylan's Definitive Team,drop,Tyler Bass,K,Buf,To Waivers,,,,0,0,0,0,0,-0.0,32858
+99,2025-10-08 11:17,6,TreVeyon My Wayward Son,add,Chase McLaughlin,K,TB,Free Agent,,6,6,1,1,7.0,0,-1.2,-1.2,32417
+100,2025-10-08 13:24,6,TreVeyon My Wayward Son,add,Theo Johnson,TE,NYG,Free Agent,,,,0,0,0,0,0,0,41003
+101,2025-10-08 14:50,6,Cookin' with Coleman,add,Chargers,DEF,LAC,Free Agent,,,,0,0,0,0,0,0,
+101,2025-10-08 14:50,6,Cookin' with Coleman,drop,Brashard Smith,RB,KC,To Waivers,TreVeyon My Wayward Son,8,9,2,0,0,1.5,0,-0.0,42012
+102,2025-10-08 20:03,6,U Lack’n The Staminaaahh,add,Sam Darnold,QB,Sea,Free Agent,,,,0,0,0,0,0,0,30973
+102,2025-10-08 20:03,6,U Lack’n The Staminaaahh,drop,Tua Tagovailoa,QB,Atl,To Waivers,,,,0,0,0,0,0,-0.0,32675
+103,2025-10-08 20:09,6,U Lack’n The Staminaaahh,add,Caleb Williams,QB,Chi,Free Agent,,6,8,3,3,38.36,0,-16.75,-16.75,40900
+103,2025-10-08 20:09,6,U Lack’n The Staminaaahh,drop,Sam Darnold,QB,Sea,To Free Agent,Little Skeet-on-urboo,7,7,1,1,9.62,0,-8.75,-0.0,30973
+104,2025-10-09 08:35,6,TreVeyon My Wayward Son,add,Colston Loveland,TE,Chi,Free Agent,,6,14,9,3,43.2,36.0,18.39,18.39,41795
+104,2025-10-09 08:35,6,TreVeyon My Wayward Son,drop,Theo Johnson,TE,NYG,To Waivers,Hurts to be this good,7,17,11,5,32.8,33.4,-8.55,-0.0,41003
+105,2025-10-09 11:27,6,Micah Parsons Green Bay Packer,add,Eddy Pineiro,K,SF,Free Agent,,6,11,6,6,55.0,0,5.8,5.8,31482
+105,2025-10-09 11:27,6,Micah Parsons Green Bay Packer,drop,Malik Nabers,WR,NYG,To Waivers,Farfanugin,17,17,1,0,0,0.0,0,-0.0,40899
+106,2025-10-09 13:24,6,Nacua Matata,add,Commanders,DEF,Was,Free Agent,,,,0,0,0,0,0,0,
+106,2025-10-09 13:24,6,Nacua Matata,drop,Jerome Ford,RB,Ari,To Waivers,,,,0,0,0,0,0,-0.0,34112
+107,2025-10-09 13:31,6,Nacua Matata,add,Mason Taylor,TE,NYJ,Free Agent,,6,11,6,0,0,23.1,0,0,41827
+107,2025-10-09 13:31,6,Nacua Matata,drop,Juwan Johnson,TE,NO,To Waivers,Cookin' with Coleman,6,6,1,1,0.5,0,-7.77,-0.0,33113
+108,2025-10-09 23:28,6,Farfanugin,add,Kendrick Bourne,WR,Ari,Free Agent,,6,7,2,2,19.1,0,-1.04,-1.04,30551
+108,2025-10-09 23:28,6,Farfanugin,drop,Jerry Jeudy,WR,Cle,To Waivers,Cookin' with Coleman,7,7,1,1,2.7,0,-7.37,-0.0,32685
+109,2025-10-10 19:39,6,TreVeyon My Wayward Son,add,Evan Engram,TE,Den,Free Agent,,6,8,3,3,19.7,0,-5.11,-5.11,30136
+109,2025-10-10 19:39,6,TreVeyon My Wayward Son,drop,Harold Fannin Jr.,TE,Cle,To Waivers,Farfanugin,7,8,2,1,15.4,5.6,7.13,-7.13,41877
+110,2025-10-11 07:12,6,Farfanugin,add,Aaron Jones Sr.,RB,Min,Free Agent,,6,14,9,1,14.4,41.7,4.36,4.36,30295
+110,2025-10-11 07:12,6,Farfanugin,drop,Tyquan Thornton,WR,KC,To Waivers,,,,0,0,0,0,0,-0.0,34005
+111,2025-10-12 09:56,6,Cookin' with Coleman,add,Juwan Johnson,TE,NO,Free Agent,,6,6,1,1,0.5,0,-7.77,-7.77,33113
+111,2025-10-12 09:56,6,Cookin' with Coleman,drop,Troy Franklin,WR,Den,To Waivers,Charles's Cool Team,8,8,1,0,0,23.9,0,-0.0,41009
+112,2025-10-14 09:02,7,Cookin' with Coleman,drop,Juwan Johnson,TE,NO,To Waivers,Farfanugin,10,14,5,4,37.0,0.0,3.92,-3.92,33113
+113,2025-10-14 09:05,7,Cookin' with Coleman,drop,Chargers,DEF,LAC,To Waivers,,,,0,0,0,0,0,-0.0,
+114,2025-10-15 03:16,7,Farfanugin,add,Michael Badgley,K,Pit,Free Agent,,7,10,4,4,33.0,0,0.2,0.2,31366
+114,2025-10-15 03:16,7,Farfanugin,drop,Matt Prater,K,Buf,To Waivers,Charles's Cool Team,11,11,1,1,8.0,0,-0.2,-0.0,8565
+115,2025-10-15 03:20,7,Farfanugin,add,Falcons,DEF,Atl,Free Agent,,,,0,0,0,0,0,0,
+115,2025-10-15 03:20,7,Farfanugin,drop,Colts,DEF,Ind,To Waivers,,,,0,0,0,0,0,-0.0,
+116,2025-10-15 03:54,7,Little Skeet-on-urboo,add,Sam Darnold,QB,Sea,Waiver,,7,7,1,1,9.62,0,-8.75,-8.75,30973
+116,2025-10-15 03:54,7,Little Skeet-on-urboo,drop,Brian Robinson Jr.,RB,Atl,To Waivers,,,,0,0,0,0,0,-0.0,34054
+117,2025-10-15 03:54,7,Charles's Cool Team,add,Browns,DEF,Cle,Waiver,,,,0,0,0,0,0,0,
+117,2025-10-15 03:54,7,Charles's Cool Team,drop,Raiders,DEF,LV,To Waivers,,,,0,0,0,0,0,-0.0,
+118,2025-10-15 03:54,7,Little Skeet-on-urboo,add,Chris Boswell,K,Pit,Waiver,,7,13,7,7,59.0,0,1.6,1.6,28188
+118,2025-10-15 03:54,7,Little Skeet-on-urboo,drop,Cam Little,K,Jax,To Waivers,Farfanugin,11,14,4,4,35.0,0,2.2,-2.2,41062
+119,2025-10-15 03:59,7,Farfanugin,add,Harold Fannin Jr.,TE,Cle,Free Agent,,7,8,2,1,15.4,5.6,7.13,7.13,41877
+119,2025-10-15 03:59,7,Farfanugin,drop,Travis Hunter,WR,Jax,To Waivers,Dylan's Definitive Team,8,8,1,0,0,0.0,0,-0.0,41787
+120,2025-10-15 11:44,7,TreVeyon My Wayward Son,add,Will Reichard,K,Min,Free Agent,,7,7,1,1,18.0,0,9.8,9.8,41093
+120,2025-10-15 11:44,7,TreVeyon My Wayward Son,drop,Chase McLaughlin,K,TB,To Waivers,U Lack’n The Staminaaahh,8,8,1,0,0,17.0,0,-0.0,32417
+121,2025-10-15 14:08,7,Cookin' with Coleman,add,Jerry Jeudy,WR,Cle,Free Agent,,7,7,1,1,2.7,0,-7.37,-7.37,32685
+122,2025-10-15 14:08,7,Cookin' with Coleman,add,Kayshon Boutte,WR,Hou,Free Agent,,7,16,10,1,0.0,47.1,-10.07,-10.07,40224
+123,2025-10-15 16:17,7,TreVeyon My Wayward Son,add,Ryan Fitzgerald,K,Car,Free Agent,,10,10,1,1,1.0,0,-7.2,-7.2,42262
+123,2025-10-15 16:17,7,TreVeyon My Wayward Son,drop,Will Reichard,K,Min,To Free Agent,Little Skeet-on-urboo,14,16,3,3,31.0,0,6.4,-6.4,41093
+124,2025-10-16 03:34,7,Micah Parsons Green Bay Packer,trade_in,Elic Ayomanor,WR,Ten,Trade,TreVeyon My Wayward Son,7,17,11,4,25.1,24.3,-15.18,-15.18,41904
+124,2025-10-16 03:34,7,TreVeyon My Wayward Son,trade_out,Elic Ayomanor,WR,Ten,Trade,Micah Parsons Green Bay Packer,7,17,11,4,25.1,24.3,-15.18,15.18,41904
+124,2025-10-16 03:34,7,TreVeyon My Wayward Son,trade_in,Quinshon Judkins,RB,Cle,Trade,Micah Parsons Green Bay Packer,7,14,8,4,59.2,25.8,19.04,19.04,41821
+124,2025-10-16 03:34,7,Micah Parsons Green Bay Packer,trade_out,Quinshon Judkins,RB,Cle,Trade,TreVeyon My Wayward Son,7,14,8,4,59.2,25.8,19.04,-19.04,41821
+125,2025-10-16 03:34,7,Micah Parsons Green Bay Packer,drop,Ka'imi Fairbairn,K,Hou,To Waivers,TreVeyon My Wayward Son,8,9,2,2,32.0,0,15.6,-15.6,29792
+126,2025-10-16 09:11,7,TreVeyon My Wayward Son,add,C.J. Stroud,QB,Hou,Free Agent,,,,0,0,0,0,0,0,40030
+127,2025-10-16 16:46,7,Maybe F is for Fox,add,Joshua Karty,K,LAR,Free Agent,,7,7,1,1,5.0,0,-3.2,-3.2,41081
+127,2025-10-16 16:46,7,Maybe F is for Fox,drop,Tyler Loop,K,Bal,To Waivers,,,,0,0,0,0,0,-0.0,41988
+128,2025-10-17 09:56,7,U Lack’n The Staminaaahh,add,Texans,DEF,Hou,Free Agent,,,,0,0,0,0,0,0,
+128,2025-10-17 09:56,7,U Lack’n The Staminaaahh,drop,Jaguars,DEF,Jax,To Waivers,,,,0,0,0,0,0,-0.0,
+129,2025-10-17 11:52,7,Charles's Cool Team,add,Jordan Whittington,WR,LAR,Free Agent,,,,0,0,0,0,0,0,41083
+129,2025-10-17 11:52,7,Charles's Cool Team,drop,Kendre Miller,RB,Dal,To Waivers,,,,0,0,0,0,0,-0.0,40108
+130,2025-10-18 03:26,7,Dylan's Definitive Team,add,Travis Hunter,WR,Jax,Waiver,,8,8,1,0,0,0.0,0,0,41787
+130,2025-10-18 03:26,7,Dylan's Definitive Team,drop,Hassan Haskins,RB,Cle,To Waivers,,,,0,0,0,0,0,-0.0,34087
+131,2025-10-18 22:53,7,TreVeyon My Wayward Son,add,Will Reichard,K,Min,Free Agent,,7,7,1,1,18.0,0,9.8,9.8,41093
+131,2025-10-18 22:53,7,TreVeyon My Wayward Son,drop,Ryan Fitzgerald,K,Car,To Waivers,,,,0,0,0,0,0,-0.0,42262
+132,2025-10-18 22:54,7,TreVeyon My Wayward Son,add,Colts,DEF,Ind,Free Agent,,,,0,0,0,0,0,0,
+132,2025-10-18 22:54,7,TreVeyon My Wayward Son,drop,C.J. Stroud,QB,Hou,To Waivers,Dylan's Definitive Team,16,16,1,1,11.48,0,-6.89,-0.0,40030
+133,2025-10-19 01:51,7,Micah Parsons Green Bay Packer,add,Emanuel Wilson,RB,Sea,Free Agent,,7,9,3,0,0,14.4,0,0,40707
+133,2025-10-19 01:51,7,Micah Parsons Green Bay Packer,drop,Jaxson Dart,QB,NYG,To Waivers,Farfanugin,9,14,6,2,53.52,13.56,16.78,-16.78,41810
+134,2025-10-19 11:06,7,Charles's Cool Team,add,Luke McCaffrey,WR,Was,Free Agent,,7,7,1,0,0,0.0,0,0,40964
+134,2025-10-19 11:06,7,Charles's Cool Team,drop,Jordan Whittington,WR,LAR,To Waivers,,,,0,0,0,0,0,-0.0,41083
+135,2025-10-19 11:37,7,Hurts to be this good,add,Theo Johnson,TE,NYG,Free Agent,,7,17,11,5,32.8,33.4,-8.55,-8.55,41003
+135,2025-10-19 11:37,7,Hurts to be this good,drop,David Njoku,TE,LAC,To Waivers,TreVeyon My Wayward Son,9,10,2,1,9.1,0.0,0.83,-0.83,30142
+136,2025-10-19 11:50,7,Nacua Matata,add,Dolphins,DEF,Mia,Free Agent,,,,0,0,0,0,0,0,
+136,2025-10-19 11:50,7,Nacua Matata,drop,Commanders,DEF,Was,To Waivers,,,,0,0,0,0,0,-0.0,
+137,2025-10-19 17:00,7,Dylan's Definitive Team,add,Joe Mixon,RB,Sea,Free Agent,,7,9,3,0,0,0.0,0,0,30161
+137,2025-10-19 17:00,7,Dylan's Definitive Team,drop,J.J. McCarthy,QB,NYG,To Waivers,,,,0,0,0,0,0,-0.0,40905
+138,2025-10-21 10:48,8,TreVeyon My Wayward Son,drop,Packers,DEF,GB,To Waivers,,,,0,0,0,0,0,-0.0,
+139,2025-10-22 03:53,8,U Lack’n The Staminaaahh,add,Chase McLaughlin,K,TB,Waiver,,8,8,1,0,0,17.0,0,0,32417
+139,2025-10-22 03:53,8,U Lack’n The Staminaaahh,drop,Rashod Bateman,WR,Bal,To Waivers,,,,0,0,0,0,0,-0.0,33415
+140,2025-10-22 03:53,8,Charles's Cool Team,add,Juwan Johnson,TE,NO,Waiver,,,,0,0,0,0,0,0,33113
+140,2025-10-22 03:53,8,Charles's Cool Team,drop,Luke McCaffrey,WR,Was,To Waivers,,,,0,0,0,0,0,-0.0,40964
+141,2025-10-22 03:53,8,Little Skeet-on-urboo,add,Jaxson Dart,QB,NYG,Waiver,,,,0,0,0,0,0,0,41810
+141,2025-10-22 03:53,8,Little Skeet-on-urboo,drop,Sam Darnold,QB,Sea,To Waivers,,,,0,0,0,0,0,-0.0,30973
+142,2025-10-22 03:53,8,Charles's Cool Team,add,Chargers,DEF,LAC,Waiver,,,,0,0,0,0,0,0,
+142,2025-10-22 03:53,8,Charles's Cool Team,drop,Browns,DEF,Cle,To Waivers,,,,0,0,0,0,0,-0.0,
+143,2025-10-22 03:53,8,Little Skeet-on-urboo,add,Alec Pierce,WR,Ind,Waiver,,8,16,9,4,23.6,69.3,-16.68,-16.68,34008
+143,2025-10-22 03:53,8,Little Skeet-on-urboo,drop,Mark Andrews,TE,Bal,To Waivers,U Lack’n The Staminaaahh,9,14,6,1,8.9,39.5,0.63,-0.63,31056
+144,2025-10-22 03:53,8,Charles's Cool Team,add,Oronde Gadsden,TE,LAC,Waiver,,8,10,3,1,16.2,12.1,7.93,7.93,41951
+144,2025-10-22 03:53,8,Charles's Cool Team,drop,Darren Waller,TE,Car,To Waivers,Farfanugin,16,16,1,1,5.5,0,-2.77,-0.0,28592
+145,2025-10-22 03:53,8,Little Skeet-on-urboo,add,Buccaneers,DEF,TB,Waiver,,,,0,0,0,0,0,0,
+145,2025-10-22 03:53,8,Little Skeet-on-urboo,drop,Trevor Lawrence,QB,Jax,To Waivers,Charles's Cool Team,12,17,6,4,107.92,52.82,34.44,-34.44,33389
+146,2025-10-22 09:45,8,Charles's Cool Team,add,Jake Elliott,K,Phi,Free Agent,,8,8,1,1,9.0,0,0.8,0.8,30266
+146,2025-10-22 09:45,8,Charles's Cool Team,drop,Matt Gay,K,LV,To Waivers,,,,0,0,0,0,0,-0.0,31977
+147,2025-10-22 10:52,8,TreVeyon My Wayward Son,add,Jerome Ford,RB,Ari,Free Agent,,,,0,0,0,0,0,0,34112
+148,2025-10-22 15:49,8,Cookin' with Coleman,add,Kyle Monangai,RB,Chi,Free Agent,,8,16,9,1,21.3,73.5,11.26,11.26,42025
+148,2025-10-22 15:49,8,Cookin' with Coleman,drop,Jerry Jeudy,WR,Cle,To Waivers,Hurts to be this good,8,17,10,3,6.5,49.3,-23.71,-0.0,32685
+149,2025-10-22 17:22,8,Farfanugin,add,Tez Johnson,WR,TB,Free Agent,,8,8,1,1,6.8,0,-3.27,-3.27,42030
+149,2025-10-22 17:22,8,Farfanugin,drop,Kendrick Bourne,WR,Ari,To Waivers,,,,0,0,0,0,0,-0.0,30551
+150,2025-10-22 17:24,8,Little Skeet-on-urboo,add,Xavier Legette,WR,Car,Free Agent,,8,8,1,0,0,2.7,0,0,40890
+151,2025-10-22 17:27,8,Farfanugin,add,Justice Hill,RB,Bal,Free Agent,,8,8,1,1,0.2,0,-9.84,-9.84,31945
+151,2025-10-22 17:27,8,Farfanugin,drop,Michael Carter,RB,Ten,To Waivers,Little Skeet-on-urboo,9,9,1,0,0,0.0,0,-0.0,33495
+152,2025-10-23 08:49,8,Nacua Matata,add,Bills,DEF,Buf,Free Agent,,,,0,0,0,0,0,0,
+152,2025-10-23 08:49,8,Nacua Matata,drop,Dolphins,DEF,Mia,To Waivers,,,,0,0,0,0,0,-0.0,
+153,2025-10-23 08:51,8,Nacua Matata,add,Bears,DEF,Chi,Free Agent,,,,0,0,0,0,0,0,
+153,2025-10-23 08:51,8,Nacua Matata,drop,Bills,DEF,Buf,To Free Agent,,,,0,0,0,0,0,-0.0,
+154,2025-10-23 11:50,8,Maybe F is for Fox,add,Tyler Loop,K,Bal,Free Agent,,8,16,9,9,77.0,0,3.2,3.2,41988
+154,2025-10-23 11:50,8,Maybe F is for Fox,drop,Joshua Karty,K,LAR,To Waivers,Charles's Cool Team,9,9,1,1,3.0,0,-5.2,-0.0,41081
+155,2025-10-23 11:51,8,Maybe F is for Fox,add,Tyjae Spears,RB,Ten,Free Agent,,8,16,9,1,15.7,52.8,5.66,5.66,40119
+155,2025-10-23 11:51,8,Maybe F is for Fox,drop,Chig Okonkwo,TE,Was,To Waivers,,,,0,0,0,0,0,-0.0,34099
+156,2025-10-23 11:52,8,Maybe F is for Fox,add,Michael Penix Jr.,QB,Atl,Free Agent,,,,0,0,0,0,0,0,40889
+156,2025-10-23 11:52,8,Maybe F is for Fox,drop,Justin Fields,QB,KC,To Waivers,,,,0,0,0,0,0,-0.0,33399
+157,2025-10-23 18:05,8,TreVeyon My Wayward Son,add,Brashard Smith,RB,KC,Free Agent,,8,9,2,0,0,1.5,0,0,42012
+157,2025-10-23 18:05,8,TreVeyon My Wayward Son,drop,Jerome Ford,RB,Ari,To Waivers,,,,0,0,0,0,0,-0.0,34112
+158,2025-10-23 19:10,8,TreVeyon My Wayward Son,add,Ka'imi Fairbairn,K,Hou,Free Agent,,8,9,2,2,32.0,0,15.6,15.6,29792
+158,2025-10-23 19:10,8,TreVeyon My Wayward Son,drop,Will Reichard,K,Min,To Waivers,Little Skeet-on-urboo,14,16,3,3,31.0,0,6.4,-6.4,41093
+159,2025-10-24 13:50,8,Charles's Cool Team,add,Troy Franklin,WR,Den,Free Agent,,8,8,1,0,0,23.9,0,0,41009
+159,2025-10-24 13:50,8,Charles's Cool Team,drop,Juwan Johnson,TE,NO,To Waivers,Farfanugin,10,14,5,4,37.0,0.0,3.92,-3.92,33113
+160,2025-10-25 15:11,8,Little Skeet-on-urboo,add,Joe Flacco,QB,Cin,Free Agent,,8,8,1,1,24.32,0,5.95,5.95,8795
+160,2025-10-25 15:11,8,Little Skeet-on-urboo,drop,Jaxson Dart,QB,NYG,To Waivers,Farfanugin,9,14,6,2,53.52,13.56,16.78,-16.78,41810
+161,2025-10-26 08:19,8,Maybe F is for Fox,add,Aaron Rodgers,QB,Pit,Free Agent,,8,9,2,1,16.76,12.12,-1.61,-1.61,7200
+161,2025-10-26 08:19,8,Maybe F is for Fox,drop,Michael Penix Jr.,QB,Atl,To Waivers,,,,0,0,0,0,0,-0.0,40889
+162,2025-10-26 11:43,8,Hurts to be this good,add,Jerry Jeudy,WR,Cle,Free Agent,,8,17,10,3,6.5,49.3,-23.71,-23.71,32685
+162,2025-10-26 11:43,8,Hurts to be this good,drop,Ollie Gordon II,RB,Mia,To Waivers,,,,0,0,0,0,0,-0.0,41969
+163,2025-10-26 11:53,8,Hurts to be this good,add,Parker Romo,K,Atl,Free Agent,,8,8,1,1,5.0,0,-3.2,-3.2,34657
+163,2025-10-26 11:53,8,Hurts to be this good,drop,Jake Bates,K,Det,To Waivers,,,,0,0,0,0,0,-0.0,40835
+164,2025-10-26 11:55,8,Hurts to be this good,add,Browns,DEF,Cle,Free Agent,,,,0,0,0,0,0,0,
+164,2025-10-26 11:55,8,Hurts to be this good,drop,Lions,DEF,Det,To Waivers,,,,0,0,0,0,0,-0.0,
+165,2025-10-29 04:01,9,Morning Chubb,add,Lions,DEF,Det,Waiver,,,,0,0,0,0,0,0,
+165,2025-10-29 04:01,9,Morning Chubb,drop,Ray Davis,RB,Buf,To Waivers,Maybe F is for Fox,10,13,4,0,0,12.5,0,-0.0,40980
+166,2025-10-29 04:01,9,Farfanugin,add,Jaxson Dart,QB,NYG,Waiver,,9,14,6,2,53.52,13.56,16.78,16.78,41810
+166,2025-10-29 04:01,9,Farfanugin,drop,Justice Hill,RB,Bal,To Waivers,,,,0,0,0,0,0,-0.0,31945
+167,2025-10-29 04:01,9,U Lack’n The Staminaaahh,add,Mark Andrews,TE,Bal,Waiver,,9,14,6,1,8.9,39.5,0.63,0.63,31056
+167,2025-10-29 04:01,9,U Lack’n The Staminaaahh,drop,Chase McLaughlin,K,TB,To Waivers,Dylan's Definitive Team,10,16,7,5,35.0,19.0,-6.0,-0.0,32417
+168,2025-10-29 04:01,9,Charles's Cool Team,add,Bam Knight,RB,Ari,Waiver,,9,9,1,0,0,5.7,0,0,34357
+168,2025-10-29 04:01,9,Charles's Cool Team,drop,Troy Franklin,WR,Den,To Waivers,Farfanugin,9,14,6,3,16.1,18.8,-14.11,-0.0,41009
+169,2025-10-29 04:01,9,Little Skeet-on-urboo,add,Devin Singletary,RB,NYG,Waiver,,9,16,8,5,35.5,26.0,-14.7,-14.7,31906
+169,2025-10-29 04:01,9,Little Skeet-on-urboo,drop,Xavier Legette,WR,Car,To Waivers,,,,0,0,0,0,0,-0.0,40890
+170,2025-10-29 04:01,9,Charles's Cool Team,add,Joshua Karty,K,LAR,Waiver,,9,9,1,1,3.0,0,-5.2,-5.2,41081
+170,2025-10-29 04:01,9,Charles's Cool Team,drop,Jake Elliott,K,Phi,To Waivers,,,,0,0,0,0,0,-0.0,30266
+171,2025-10-29 04:01,9,Little Skeet-on-urboo,add,Sam Darnold,QB,Sea,Waiver,,9,11,3,2,34.12,8.26,-2.62,-2.62,30973
+171,2025-10-29 04:01,9,Little Skeet-on-urboo,drop,Joe Flacco,QB,Cin,To Waivers,U Lack’n The Staminaaahh,9,12,4,1,10.86,43.32,-7.51,-0.0,8795
+172,2025-10-29 09:58,9,Hurts to be this good,add,Jake Bates,K,Det,Free Agent,,9,17,9,9,79.0,0,5.2,5.2,40835
+172,2025-10-29 09:58,9,Hurts to be this good,drop,Parker Romo,K,Atl,To Waivers,,,,0,0,0,0,0,-0.0,34657
+173,2025-10-29 10:00,9,Hurts to be this good,add,Jaguars,DEF,Jax,Free Agent,,,,0,0,0,0,0,0,
+173,2025-10-29 10:00,9,Hurts to be this good,drop,Browns,DEF,Cle,To Waivers,,,,0,0,0,0,0,-0.0,
+174,2025-10-29 10:49,9,U Lack’n The Staminaaahh,add,Cairo Santos,K,Chi,Free Agent,,9,10,2,1,6.0,11.0,-2.2,-2.2,28227
+174,2025-10-29 10:49,9,U Lack’n The Staminaaahh,drop,Texans,DEF,Hou,To Waivers,,,,0,0,0,0,0,-0.0,
+175,2025-10-29 11:03,9,TreVeyon My Wayward Son,add,Juwan Johnson,TE,NO,Free Agent,,,,0,0,0,0,0,0,33113
+175,2025-10-29 11:03,9,TreVeyon My Wayward Son,drop,Evan Engram,TE,Den,To Waivers,Little Skeet-on-urboo,10,10,1,1,2.2,0,-6.07,-0.0,30136
+176,2025-10-29 11:17,9,TreVeyon My Wayward Son,add,Ravens,DEF,Bal,Free Agent,,,,0,0,0,0,0,0,
+176,2025-10-29 11:17,9,TreVeyon My Wayward Son,drop,Colts,DEF,Ind,To Waivers,,,,0,0,0,0,0,-0.0,
+177,2025-10-29 12:18,9,Cookin' with Coleman,add,Packers,DEF,GB,Free Agent,,,,0,0,0,0,0,0,
+177,2025-10-29 12:18,9,Cookin' with Coleman,drop,Vikings,DEF,Min,To Waivers,,,,0,0,0,0,0,-0.0,
+178,2025-10-29 18:30,9,Little Skeet-on-urboo,drop,Cam Skattebo,RB,NYG,To Waivers,Farfanugin,17,17,1,0,0,0.0,0,-0.0,41922
+179,2025-10-29 18:31,9,Little Skeet-on-urboo,drop,Buccaneers,DEF,TB,To Waivers,,,,0,0,0,0,0,-0.0,
+180,2025-10-29 18:33,9,Little Skeet-on-urboo,drop,Joe Burrow,QB,Cin,To Waivers,TreVeyon My Wayward Son,10,14,5,1,25.36,19.24,6.99,-6.99,32671
+181,2025-10-29 18:42,9,Little Skeet-on-urboo,add,Tank Bigsby,RB,Phi,Free Agent,,9,9,1,0,0,0.0,0,0,40095
+182,2025-10-29 18:44,9,Little Skeet-on-urboo,add,Michael Carter,RB,Ten,Free Agent,,9,9,1,0,0,0.0,0,0,33495
+183,2025-10-30 17:07,9,Maybe F is for Fox,add,Jalen Coker,WR,Car,Free Agent,,9,16,8,0,0,52.5,0,0,41293
+183,2025-10-30 17:07,9,Maybe F is for Fox,drop,Luther Burden III,WR,Chi,To Waivers,,,,0,0,0,0,0,-0.0,41824
+184,2025-10-31 22:20,9,TreVeyon My Wayward Son,add,David Njoku,TE,LAC,Free Agent,,9,10,2,1,9.1,0.0,0.83,0.83,30142
+184,2025-10-31 22:20,9,TreVeyon My Wayward Son,drop,Juwan Johnson,TE,NO,To Waivers,Farfanugin,10,14,5,4,37.0,0.0,3.92,-3.92,33113
+185,2025-11-01 03:36,9,Farfanugin,add,Troy Franklin,WR,Den,Waiver,,9,14,6,3,16.1,18.8,-14.11,-14.11,41009
+185,2025-11-01 03:36,9,Farfanugin,drop,Tez Johnson,WR,TB,To Waivers,,,,0,0,0,0,0,-0.0,42030
+186,2025-11-01 03:36,9,U Lack’n The Staminaaahh,add,Joe Flacco,QB,Cin,Waiver,,9,12,4,1,10.86,43.32,-7.51,-7.51,8795
+186,2025-11-01 03:36,9,U Lack’n The Staminaaahh,drop,Caleb Williams,QB,Chi,To Waivers,Little Skeet-on-urboo,10,16,7,2,20.78,102.68,-15.96,-0.0,40900
+187,2025-11-02 02:45,9,Farfanugin,add,Texans,DEF,Hou,Free Agent,,,,0,0,0,0,0,0,
+187,2025-11-02 02:45,9,Farfanugin,drop,Falcons,DEF,Atl,To Waivers,,,,0,0,0,0,0,-0.0,
+188,2025-11-02 12:31,9,Farfanugin,add,Christian Watson,WR,GB,Free Agent,,9,14,6,3,35.8,41.7,5.59,5.59,33989
+188,2025-11-02 12:31,9,Farfanugin,drop,Harold Fannin Jr.,TE,Cle,To Waivers,TreVeyon My Wayward Son,11,14,4,2,16.2,25.0,-0.34,-0.0,41877
+189,2025-11-04 21:10,10,Farfanugin,drop,Tucker Kraft,TE,GB,To Waivers,,,,0,0,0,0,0,-0.0,40102
+190,2025-11-05 04:05,10,Morning Chubb,add,Jason Myers,K,Sea,Waiver,,10,14,5,4,61.0,15.0,28.2,28.2,28378
+190,2025-11-05 04:05,10,Morning Chubb,drop,Joshua Palmer,WR,Buf,To Waivers,,,,0,0,0,0,0,-0.0,33465
+191,2025-11-05 04:05,10,Charles's Cool Team,add,Browns,DEF,Cle,Waiver,,,,0,0,0,0,0,0,
+191,2025-11-05 04:05,10,Charles's Cool Team,drop,Chargers,DEF,LAC,To Waivers,,,,0,0,0,0,0,-0.0,
+192,2025-11-05 04:05,10,Little Skeet-on-urboo,add,Caleb Williams,QB,Chi,Waiver,,10,16,7,2,20.78,102.68,-15.96,-15.96,40900
+193,2025-11-05 04:05,10,Charles's Cool Team,add,Brandon McManus,K,LAR,Waiver,,10,10,1,1,1.0,0,-7.2,-7.2,27120
+193,2025-11-05 04:05,10,Charles's Cool Team,drop,Joshua Karty,K,LAR,To Waivers,,,,0,0,0,0,0,-0.0,41081
+194,2025-11-05 04:05,10,Little Skeet-on-urboo,add,Evan Engram,TE,Den,Waiver,,10,10,1,1,2.2,0,-6.07,-6.07,30136
+194,2025-11-05 04:05,10,Little Skeet-on-urboo,drop,Michael Carter,RB,Ten,To Waivers,Farfanugin,16,17,2,1,5.3,6.5,-4.74,-0.0,33495
+195,2025-11-05 04:05,10,Charles's Cool Team,add,Emari Demercado,RB,Hou,Waiver,,10,11,2,0,0,14.9,0,0,40430
+195,2025-11-05 04:05,10,Charles's Cool Team,drop,Bam Knight,RB,Ari,To Waivers,Dylan's Definitive Team,12,16,5,1,11.2,20.0,1.16,-1.16,34357
+196,2025-11-05 04:05,10,Little Skeet-on-urboo,add,Isaiah Likely,TE,NYG,Waiver,,10,10,1,0,0,2.7,0,0,34095
+196,2025-11-05 04:05,10,Little Skeet-on-urboo,drop,Tank Bigsby,RB,Phi,To Waivers,,,,0,0,0,0,0,-0.0,40095
+197,2025-11-05 09:38,10,TreVeyon My Wayward Son,add,Harold Fannin Jr.,TE,Cle,Free Agent,,11,14,4,2,16.2,25.0,-0.34,-0.34,41877
+197,2025-11-05 09:38,10,TreVeyon My Wayward Son,drop,Brashard Smith,RB,KC,To Waivers,,,,0,0,0,0,0,-0.0,42012
+198,2025-11-05 12:20,10,Cookin' with Coleman,add,Panthers,DEF,Car,Free Agent,,,,0,0,0,0,0,0,
+198,2025-11-05 12:20,10,Cookin' with Coleman,drop,Packers,DEF,GB,To Waivers,,,,0,0,0,0,0,-0.0,
+199,2025-11-05 12:51,10,Farfanugin,add,Juwan Johnson,TE,NO,Free Agent,,10,14,5,4,37.0,0.0,3.92,3.92,33113
+200,2025-11-05 16:14,10,Charles's Cool Team,add,Parker Washington,WR,Jax,Free Agent,,10,11,2,0,0,19.4,0,0,40234
+200,2025-11-05 16:14,10,Charles's Cool Team,drop,Kyler Murray,QB,Min,To Waivers,,,,0,0,0,0,0,-0.0,31833
+201,2025-11-05 18:55,10,TreVeyon My Wayward Son,add,Will Reichard,K,Min,Free Agent,,11,11,1,1,5.0,0,-3.2,-3.2,41093
+201,2025-11-05 18:55,10,TreVeyon My Wayward Son,drop,Ka'imi Fairbairn,K,Hou,To Waivers,Cookin' with Coleman,12,12,1,1,12.0,0,3.8,-3.8,29792
+202,2025-11-05 22:40,10,Micah Parsons Green Bay Packer,add,Calvin Austin III,WR,NYG,Free Agent,,10,11,2,1,2.4,1.0,-7.67,-7.67,34094
+202,2025-11-05 22:40,10,Micah Parsons Green Bay Packer,drop,Emanuel Wilson,RB,Sea,To Waivers,Charles's Cool Team,12,12,1,1,25.5,0,15.46,-15.46,40707
+203,2025-11-06 11:36,10,Dylan's Definitive Team,add,J.J. McCarthy,QB,NYG,Free Agent,,10,11,2,1,16.72,8.0,-1.65,-1.65,40905
+203,2025-11-06 11:36,10,Dylan's Definitive Team,drop,Joe Mixon,RB,Sea,To Waivers,,,,0,0,0,0,0,-0.0,30161
+204,2025-11-06 11:38,10,Dylan's Definitive Team,add,Chase McLaughlin,K,TB,Free Agent,,10,16,7,5,35.0,19.0,-6.0,-6.0,32417
+204,2025-11-06 11:38,10,Dylan's Definitive Team,drop,Kaleb Johnson,RB,GB,To Waivers,,,,0,0,0,0,0,-0.0,41881
+205,2025-11-06 13:51,10,Maybe F is for Fox,add,Blake Corum,RB,LAR,Free Agent,,10,16,7,0,0,74.4,0,0,40962
+205,2025-11-06 13:51,10,Maybe F is for Fox,drop,Aaron Rodgers,QB,Pit,To Waivers,,,,0,0,0,0,0,-0.0,7200
+206,2025-11-06 13:52,10,Maybe F is for Fox,add,Ray Davis,RB,Buf,Free Agent,,10,13,4,0,0,12.5,0,0,40980
+206,2025-11-06 13:52,10,Maybe F is for Fox,drop,Tory Horton,WR,Sea,To Waivers,,,,0,0,0,0,0,-0.0,41952
+207,2025-11-07 20:35,10,TreVeyon My Wayward Son,add,Bills,DEF,Buf,Free Agent,,,,0,0,0,0,0,0,
+207,2025-11-07 20:35,10,TreVeyon My Wayward Son,drop,Harold Fannin Jr.,TE,Cle,To Waivers,,,,0,0,0,0,0,-0.0,41877
+208,2025-11-07 22:37,10,TreVeyon My Wayward Son,add,Adonai Mitchell,WR,NYJ,Free Agent,,,,0,0,0,0,0,0,40915
+208,2025-11-07 22:37,10,TreVeyon My Wayward Son,drop,Bills,DEF,Buf,To Free Agent,,,,0,0,0,0,0,-0.0,
+209,2025-11-08 20:03,10,TreVeyon My Wayward Son,add,Bills,DEF,Buf,Free Agent,,,,0,0,0,0,0,0,
+209,2025-11-08 20:03,10,TreVeyon My Wayward Son,drop,Adonai Mitchell,WR,NYJ,To Waivers,,,,0,0,0,0,0,-0.0,40915
+210,2025-11-09 01:56,10,TreVeyon My Wayward Son,add,Ryan Fitzgerald,K,Car,Free Agent,,10,10,1,1,1.0,0,-7.2,-7.2,42262
+210,2025-11-09 01:56,10,TreVeyon My Wayward Son,drop,Will Reichard,K,Min,To Waivers,Little Skeet-on-urboo,14,16,3,3,31.0,0,6.4,-6.4,41093
+211,2025-11-09 11:28,10,TreVeyon My Wayward Son,drop,Bills,DEF,Buf,To Waivers,,,,0,0,0,0,0,-0.0,
+212,2025-11-10 15:09,10,TreVeyon My Wayward Son,add,Joe Burrow,QB,Cin,Free Agent,,10,14,5,1,25.36,19.24,6.99,6.99,32671
+213,2025-11-11 12:51,11,TreVeyon My Wayward Son,drop,Ryan Fitzgerald,K,Car,To Waivers,,,,0,0,0,0,0,-0.0,42262
+214,2025-11-12 04:15,11,Cookin' with Coleman,add,Packers,DEF,GB,Waiver,,,,0,0,0,0,0,0,
+214,2025-11-12 04:15,11,Cookin' with Coleman,drop,Panthers,DEF,Car,To Waivers,,,,0,0,0,0,0,-0.0,
+215,2025-11-12 04:15,11,Farfanugin,add,Cam Little,K,Jax,Waiver,,11,14,4,4,35.0,0,2.2,2.2,41062
+215,2025-11-12 04:15,11,Farfanugin,drop,Michael Badgley,K,Pit,To Waivers,,,,0,0,0,0,0,-0.0,31366
+216,2025-11-12 04:15,11,Charles's Cool Team,add,Falcons,DEF,Atl,Waiver,,,,0,0,0,0,0,0,
+216,2025-11-12 04:15,11,Charles's Cool Team,drop,Browns,DEF,Cle,To Waivers,,,,0,0,0,0,0,-0.0,
+217,2025-11-12 04:15,11,Little Skeet-on-urboo,add,Jalen Nailor,WR,LV,Waiver,,11,11,1,1,2.1,0,-7.97,-7.97,34147
+217,2025-11-12 04:15,11,Little Skeet-on-urboo,drop,Evan Engram,TE,Den,To Waivers,,,,0,0,0,0,0,-0.0,30136
+218,2025-11-12 04:15,11,Cookin' with Coleman,add,Mac Jones,QB,SF,Waiver,,,,0,0,0,0,0,0,33403
+218,2025-11-12 04:15,11,Cookin' with Coleman,drop,Jayden Daniels,QB,Was,To Waivers,Farfanugin,14,14,1,0,0,3.72,0,-0.0,40896
+219,2025-11-12 04:15,11,Little Skeet-on-urboo,add,Cowboys,DEF,Dal,Waiver,,,,0,0,0,0,0,0,
+219,2025-11-12 04:15,11,Little Skeet-on-urboo,drop,Isaiah Likely,TE,NYG,To Waivers,,,,0,0,0,0,0,-0.0,34095
+220,2025-11-12 10:35,11,TreVeyon My Wayward Son,add,Will Reichard,K,Min,Free Agent,,11,11,1,1,5.0,0,-3.2,-3.2,41093
+221,2025-11-12 11:48,11,Farfanugin,add,Pat Freiermuth,TE,Pit,Free Agent,,11,11,1,1,2.4,0,-5.87,-5.87,33443
+221,2025-11-12 11:48,11,Farfanugin,drop,Brandon Aiyuk,WR,Was,To Waivers,,,,0,0,0,0,0,-0.0,32695
+222,2025-11-12 11:52,11,TreVeyon My Wayward Son,add,Harold Fannin Jr.,TE,Cle,Free Agent,,11,14,4,2,16.2,25.0,-0.34,-0.34,41877
+222,2025-11-12 11:52,11,TreVeyon My Wayward Son,drop,David Njoku,TE,LAC,To Waivers,,,,0,0,0,0,0,-0.0,30142
+223,2025-11-12 17:20,11,U Lack’n The Staminaaahh,add,Chargers,DEF,LAC,Free Agent,,,,0,0,0,0,0,0,
+223,2025-11-12 17:20,11,U Lack’n The Staminaaahh,drop,Cairo Santos,K,Chi,To Waivers,TreVeyon My Wayward Son,12,12,1,1,8.0,0,-0.2,-0.0,28227
+224,2025-11-13 18:54,11,Charles's Cool Team,add,Michael Wilson,WR,Ari,Free Agent,,11,17,7,5,92.0,31.1,41.65,41.65,40121
+224,2025-11-13 18:54,11,Charles's Cool Team,drop,Oronde Gadsden,TE,LAC,To Waivers,Micah Parsons Green Bay Packer,11,17,7,3,9.5,20.0,-15.31,-0.0,41951
+225,2025-11-14 14:03,11,Cookin' with Coleman,add,Jacoby Brissett,QB,Bal,Free Agent,,11,16,6,5,96.38,20.04,4.53,4.53,29325
+225,2025-11-14 14:03,11,Cookin' with Coleman,drop,Mac Jones,QB,SF,To Waivers,,,,0,0,0,0,0,-0.0,33403
+226,2025-11-14 15:23,11,Nacua Matata,trade_in,Zach Charbonnet,RB,Sea,Trade,TreVeyon My Wayward Son,11,17,7,1,9.5,68.2,-0.54,-0.54,40075
+226,2025-11-14 15:23,11,TreVeyon My Wayward Son,trade_out,Zach Charbonnet,RB,Sea,Trade,Nacua Matata,11,17,7,1,9.5,68.2,-0.54,0.54,40075
+226,2025-11-14 15:23,11,TreVeyon My Wayward Son,trade_in,Alvin Kamara,RB,NO,Trade,Nacua Matata,11,13,3,1,2.5,0.0,-7.54,-7.54,30180
+226,2025-11-14 15:23,11,Nacua Matata,trade_out,Alvin Kamara,RB,NO,Trade,TreVeyon My Wayward Son,11,13,3,1,2.5,0.0,-7.54,7.54,30180
+227,2025-11-14 15:23,11,Nacua Matata,drop,Cardinals,DEF,Ari,To Waivers,,,,0,0,0,0,0,-0.0,
+228,2025-11-14 20:02,11,TreVeyon My Wayward Son,add,Buccaneers,DEF,TB,Free Agent,,,,0,0,0,0,0,0,
+229,2025-11-15 14:25,11,Charles's Cool Team,add,Matt Prater,K,Buf,Free Agent,,11,11,1,1,8.0,0,-0.2,-0.2,8565
+229,2025-11-15 14:25,11,Charles's Cool Team,drop,Brandon McManus,K,LAR,To Waivers,,,,0,0,0,0,0,-0.0,27120
+230,2025-11-16 02:09,11,Nacua Matata,add,Sean Tucker,RB,TB,Free Agent,,11,17,7,0,0,60.8,0,0,40742
+230,2025-11-16 02:09,11,Nacua Matata,drop,J.K. Dobbins,RB,Jax,To Waivers,,,,0,0,0,0,0,-0.0,32725
+231,2025-11-16 03:22,11,Micah Parsons Green Bay Packer,add,Oronde Gadsden,TE,LAC,Waiver,,11,17,7,3,9.5,20.0,-15.31,-15.31,41951
+231,2025-11-16 03:22,11,Micah Parsons Green Bay Packer,drop,Dalton Schultz,TE,Hou,To Waivers,,,,0,0,0,0,0,-0.0,31107
+232,2025-11-19 04:20,12,Morning Chubb,add,Malik Washington,WR,Mia,Waiver,,12,13,2,0,0,5.0,0,0,41058
+232,2025-11-19 04:20,12,Morning Chubb,drop,Isiah Pacheco,RB,Det,To Waivers,Micah Parsons Green Bay Packer,12,14,3,0,0,7.3,0,-0.0,34207
+233,2025-11-19 04:20,12,Charles's Cool Team,add,Emanuel Wilson,RB,Sea,Waiver,,12,12,1,1,25.5,0,15.46,15.46,40707
+233,2025-11-19 04:20,12,Charles's Cool Team,drop,Emari Demercado,RB,Hou,To Waivers,,,,0,0,0,0,0,-0.0,40430
+234,2025-11-19 04:20,12,Little Skeet-on-urboo,add,Browns,DEF,Cle,Waiver,,,,0,0,0,0,0,0,
+234,2025-11-19 04:20,12,Little Skeet-on-urboo,drop,Cowboys,DEF,Dal,To Waivers,,,,0,0,0,0,0,-0.0,
+235,2025-11-19 04:20,12,Charles's Cool Team,add,Trevor Lawrence,QB,Jax,Waiver,,12,17,6,4,107.92,52.82,34.44,34.44,33389
+235,2025-11-19 04:20,12,Charles's Cool Team,drop,Parker Washington,WR,Jax,To Waivers,Farfanugin,12,13,2,1,15.6,3.1,5.53,-5.53,40234
+236,2025-11-19 04:20,12,Charles's Cool Team,add,Jake Elliott,K,Phi,Waiver,,12,13,2,2,6.0,0,-10.4,-10.4,30266
+236,2025-11-19 04:20,12,Charles's Cool Team,drop,Matt Prater,K,Buf,To Waivers,,,,0,0,0,0,0,-0.0,8565
+237,2025-11-19 04:20,12,Charles's Cool Team,add,Bills,DEF,Buf,Waiver,,,,0,0,0,0,0,0,
+237,2025-11-19 04:20,12,Charles's Cool Team,drop,Falcons,DEF,Atl,To Waivers,,,,0,0,0,0,0,-0.0,
+238,2025-11-19 10:09,12,TreVeyon My Wayward Son,add,Ka'imi Fairbairn,K,Hou,Free Agent,,13,14,2,2,17.0,0,0.6,0.6,29792
+238,2025-11-19 10:09,12,TreVeyon My Wayward Son,drop,Will Reichard,K,Min,To Waivers,Little Skeet-on-urboo,14,16,3,3,31.0,0,6.4,-6.4,41093
+239,2025-11-19 10:52,12,TreVeyon My Wayward Son,add,Cairo Santos,K,Chi,Free Agent,,12,12,1,1,8.0,0,-0.2,-0.2,28227
+239,2025-11-19 10:52,12,TreVeyon My Wayward Son,drop,Ka'imi Fairbairn,K,Hou,To Free Agent,Cookin' with Coleman,12,12,1,1,12.0,0,3.8,-3.8,29792
+240,2025-11-19 11:34,12,Little Skeet-on-urboo,add,Bam Knight,RB,Ari,Free Agent,,,,0,0,0,0,0,0,34357
+240,2025-11-19 11:34,12,Little Skeet-on-urboo,drop,Jalen Nailor,WR,LV,To Waivers,,,,0,0,0,0,0,-0.0,34147
+241,2025-11-19 23:57,12,U Lack’n The Staminaaahh,add,Shedeur Sanders,QB,Cle,Free Agent,,12,14,3,0,0,56.28,0,0,41930
+241,2025-11-19 23:57,12,U Lack’n The Staminaaahh,drop,Chargers,DEF,LAC,To Waivers,,,,0,0,0,0,0,-0.0,
+242,2025-11-20 08:50,12,Cookin' with Coleman,add,Ka'imi Fairbairn,K,Hou,Free Agent,,12,12,1,1,12.0,0,3.8,3.8,29792
+242,2025-11-20 08:50,12,Cookin' with Coleman,drop,Matthew Golden,WR,GB,To Waivers,Charles's Cool Team,16,16,1,0,0,0.4,0,-0.0,41808
+243,2025-11-20 11:18,12,Little Skeet-on-urboo,add,Darnell Mooney,WR,NYG,Free Agent,,12,13,2,1,14.9,3.5,4.83,4.83,32843
+243,2025-11-20 11:18,12,Little Skeet-on-urboo,drop,Bam Knight,RB,Ari,To Waivers,Dylan's Definitive Team,12,16,5,1,11.2,20.0,1.16,-1.16,34357
+244,2025-11-20 18:30,12,Little Skeet-on-urboo,add,Noah Fant,TE,NO,Free Agent,,12,12,1,0,0,1.4,0,0,31852
+244,2025-11-20 18:30,12,Little Skeet-on-urboo,drop,Sam Darnold,QB,Sea,To Waivers,,,,0,0,0,0,0,-0.0,30973
+245,2025-11-20 19:56,12,Micah Parsons Green Bay Packer,add,Dalton Schultz,TE,Hou,Free Agent,,12,17,6,4,34.3,12.7,1.22,1.22,31107
+245,2025-11-20 19:56,12,Micah Parsons Green Bay Packer,drop,Calvin Austin III,WR,NYG,To Waivers,,,,0,0,0,0,0,-0.0,34094
+246,2025-11-20 20:12,12,Nacua Matata,add,Andy Borregales,K,NE,Free Agent,,12,17,6,1,18.0,38.0,9.8,9.8,41980
+246,2025-11-20 20:12,12,Nacua Matata,drop,Mason Taylor,TE,NYJ,To Waivers,,,,0,0,0,0,0,-0.0,41827
+247,2025-11-21 12:59,12,Micah Parsons Green Bay Packer,add,Andrei Iosivas,WR,Cin,Free Agent,,12,14,3,1,9.4,11.3,-0.67,-0.67,40211
+247,2025-11-21 12:59,12,Micah Parsons Green Bay Packer,drop,Sam LaPorta,TE,Det,To Waivers,,,,0,0,0,0,0,-0.0,40064
+248,2025-11-22 03:44,12,Micah Parsons Green Bay Packer,add,Isiah Pacheco,RB,Det,Waiver,,12,14,3,0,0,7.3,0,0,34207
+248,2025-11-22 03:44,12,Micah Parsons Green Bay Packer,drop,Calvin Ridley,WR,Ten,To Waivers,,,,0,0,0,0,0,-0.0,30996
+249,2025-11-22 06:50,12,Farfanugin,add,Parker Washington,WR,Jax,Free Agent,,12,13,2,1,15.6,3.1,5.53,5.53,40234
+249,2025-11-22 06:50,12,Farfanugin,drop,Pat Freiermuth,TE,Pit,To Waivers,,,,0,0,0,0,0,-0.0,33443
+250,2025-11-23 03:06,12,Micah Parsons Green Bay Packer,add,Daniel Carlson,K,Mia,Free Agent,,12,15,4,4,13.0,0,-19.8,-19.8,31137
+250,2025-11-23 03:06,12,Micah Parsons Green Bay Packer,drop,Eddy Pineiro,K,SF,To Waivers,Charles's Cool Team,16,17,2,2,18.0,0,1.6,-1.6,31482
+251,2025-11-23 03:16,12,Dylan's Definitive Team,add,Bam Knight,RB,Ari,Waiver,,12,16,5,1,11.2,20.0,1.16,1.16,34357
+251,2025-11-23 03:16,12,Dylan's Definitive Team,drop,J.J. McCarthy,QB,NYG,To Waivers,,,,0,0,0,0,0,-0.0,40905
+252,2025-11-26 00:04,13,U Lack’n The Staminaaahh,drop,Joe Flacco,QB,Cin,To Waivers,,,,0,0,0,0,0,-0.0,8795
+253,2025-11-26 04:16,13,Cookin' with Coleman,add,Jayden Higgins,WR,Hou,Waiver,,13,16,4,2,5.8,11.2,-14.34,-14.34,41819
+253,2025-11-26 04:16,13,Cookin' with Coleman,drop,Ka'imi Fairbairn,K,Hou,To Waivers,TreVeyon My Wayward Son,13,14,2,2,17.0,0,0.6,-0.6,29792
+254,2025-11-26 04:16,13,Little Skeet-on-urboo,add,Chargers,DEF,LAC,Waiver,,,,0,0,0,0,0,0,
+254,2025-11-26 04:16,13,Little Skeet-on-urboo,drop,Browns,DEF,Cle,To Waivers,,,,0,0,0,0,0,-0.0,
+255,2025-11-26 04:16,13,Charles's Cool Team,add,Devin Neal,RB,Was,Waiver,,13,15,3,0,0,33.0,0,0,41972
+255,2025-11-26 04:16,13,Charles's Cool Team,drop,Emanuel Wilson,RB,Sea,To Waivers,Micah Parsons Green Bay Packer,15,17,3,0,0,11.4,0,-0.0,40707
+256,2025-11-26 04:16,13,Little Skeet-on-urboo,add,Brenton Strange,TE,Jax,Waiver,,13,16,4,1,3.1,28.6,-5.17,-5.17,40078
+256,2025-11-26 04:16,13,Little Skeet-on-urboo,drop,Noah Fant,TE,NO,To Waivers,,,,0,0,0,0,0,-0.0,31852
+257,2025-11-26 04:16,13,Charles's Cool Team,add,Falcons,DEF,Atl,Waiver,,,,0,0,0,0,0,0,
+257,2025-11-26 04:16,13,Charles's Cool Team,drop,Bills,DEF,Buf,To Waivers,,,,0,0,0,0,0,-0.0,
+258,2025-11-26 10:15,13,Farfanugin,add,Tank Bigsby,RB,Phi,Free Agent,,,,0,0,0,0,0,0,40095
+258,2025-11-26 10:15,13,Farfanugin,drop,Chris Godwin Jr.,WR,TB,To Waivers,TreVeyon My Wayward Son,13,14,2,1,8.0,9.3,-2.07,-0.0,30197
+259,2025-11-26 10:33,13,TreVeyon My Wayward Son,add,Riley Patterson,K,Was,Free Agent,,,,0,0,0,0,0,0,33781
+259,2025-11-26 10:33,13,TreVeyon My Wayward Son,drop,Cairo Santos,K,Chi,To Waivers,,,,0,0,0,0,0,-0.0,28227
+260,2025-11-26 10:41,13,TreVeyon My Wayward Son,add,Jayden Reed,WR,GB,Free Agent,,,,0,0,0,0,0,0,40063
+260,2025-11-26 10:41,13,TreVeyon My Wayward Son,drop,Ravens,DEF,Bal,To Waivers,,,,0,0,0,0,0,-0.0,
+261,2025-11-26 12:02,13,Little Skeet-on-urboo,add,Chris Rodriguez Jr.,RB,Jax,Free Agent,,13,16,4,1,5.2,23.5,-4.84,-4.84,40231
+261,2025-11-26 12:02,13,Little Skeet-on-urboo,drop,Jordan Mason,RB,Min,To Waivers,TreVeyon My Wayward Son,14,14,1,0,0,11.2,0,-0.0,34320
+262,2025-11-26 13:20,13,Cookin' with Coleman,add,Colts,DEF,Ind,Free Agent,,,,0,0,0,0,0,0,
+262,2025-11-26 13:20,13,Cookin' with Coleman,drop,Packers,DEF,GB,To Waivers,,,,0,0,0,0,0,-0.0,
+263,2025-11-28 00:15,13,TreVeyon My Wayward Son,add,Taysom Hill,TE,NO,Free Agent,,,,0,0,0,0,0,0,30614
+263,2025-11-28 00:15,13,TreVeyon My Wayward Son,drop,Jayden Reed,WR,GB,To Waivers,Micah Parsons Green Bay Packer,15,17,3,0,0,19.7,0,-0.0,40063
+264,2025-11-29 03:48,13,Farfanugin,add,Browns,DEF,Cle,Waiver,,,,0,0,0,0,0,0,
+264,2025-11-29 03:48,13,Farfanugin,drop,Tank Bigsby,RB,Phi,To Waivers,,,,0,0,0,0,0,-0.0,40095
+265,2025-11-29 11:01,13,TreVeyon My Wayward Son,add,Ka'imi Fairbairn,K,Hou,Free Agent,,13,14,2,2,17.0,0,0.6,0.6,29792
+265,2025-11-29 11:01,13,TreVeyon My Wayward Son,drop,Riley Patterson,K,Was,To Waivers,,,,0,0,0,0,0,-0.0,33781
+266,2025-11-29 11:35,13,TreVeyon My Wayward Son,add,Chris Godwin Jr.,WR,TB,Free Agent,,13,14,2,1,8.0,9.3,-2.07,-2.07,30197
+266,2025-11-29 11:35,13,TreVeyon My Wayward Son,drop,Taysom Hill,TE,NO,To Waivers,Charles's Cool Team,17,17,1,0,0,0.0,0,-0.0,30614
+267,2025-11-30 11:07,13,Dylan's Definitive Team,add,Bills,DEF,Buf,Free Agent,,,,0,0,0,0,0,0,
+267,2025-11-30 11:07,13,Dylan's Definitive Team,drop,Travis Hunter,WR,Jax,To Waivers,,,,0,0,0,0,0,-0.0,41787
+268,2025-12-03 04:41,14,TreVeyon My Wayward Son,add,Jordan Mason,RB,Min,Waiver,,14,14,1,0,0,11.2,0,0,34320
+268,2025-12-03 04:41,14,TreVeyon My Wayward Son,drop,Alvin Kamara,RB,NO,To Waivers,Morning Chubb,14,14,1,0,0,0.0,0,-0.0,30180
+269,2025-12-03 04:41,14,Little Skeet-on-urboo,add,Jake Moody,K,Atl,Waiver,,,,0,0,0,0,0,0,40129
+269,2025-12-03 04:41,14,Little Skeet-on-urboo,drop,Chargers,DEF,LAC,To Waivers,,,,0,0,0,0,0,-0.0,
+270,2025-12-03 04:41,14,Charles's Cool Team,add,Titans,DEF,Ten,Waiver,,,,0,0,0,0,0,0,
+270,2025-12-03 04:41,14,Charles's Cool Team,drop,Falcons,DEF,Atl,To Waivers,,,,0,0,0,0,0,-0.0,
+271,2025-12-03 04:41,14,Charles's Cool Team,add,Harrison Mevis,K,LAR,Waiver,,14,15,2,2,21.0,0,4.6,4.6,41312
+271,2025-12-03 04:41,14,Charles's Cool Team,drop,Jake Elliott,K,Phi,To Waivers,,,,0,0,0,0,0,-0.0,30266
+272,2025-12-03 10:09,14,Morning Chubb,add,Samaje Perine,RB,Cin,Free Agent,,14,14,1,1,4.3,0,-5.74,-5.74,30227
+272,2025-12-03 10:09,14,Morning Chubb,drop,Malik Washington,WR,Mia,To Waivers,,,,0,0,0,0,0,-0.0,41058
+273,2025-12-03 11:53,14,Little Skeet-on-urboo,add,Darren Waller,TE,Car,Free Agent,,,,0,0,0,0,0,0,28592
+273,2025-12-03 11:53,14,Little Skeet-on-urboo,drop,Darnell Mooney,WR,NYG,To Waivers,,,,0,0,0,0,0,-0.0,32843
+274,2025-12-03 13:30,14,Farfanugin,add,Jayden Daniels,QB,Was,Free Agent,,14,14,1,0,0,3.72,0,0,40896
+274,2025-12-03 13:30,14,Farfanugin,drop,Parker Washington,WR,Jax,To Waivers,TreVeyon My Wayward Son,17,17,1,0,0,15.0,0,-0.0,40234
+275,2025-12-03 22:56,14,Little Skeet-on-urboo,add,Sam Darnold,QB,Sea,Free Agent,,14,16,3,1,23.26,32.84,4.89,4.89,30973
+275,2025-12-03 22:56,14,Little Skeet-on-urboo,drop,Chris Boswell,K,Pit,To Waivers,,,,0,0,0,0,0,-0.0,28188
+276,2025-12-04 13:46,14,Little Skeet-on-urboo,add,Isaac TeSlaa,WR,Det,Free Agent,,14,14,1,0,0,9.0,0,0,41865
+276,2025-12-04 13:46,14,Little Skeet-on-urboo,drop,Darren Waller,TE,Car,To Waivers,Farfanugin,16,16,1,1,5.5,0,-2.77,-0.0,28592
+277,2025-12-04 16:58,14,Maybe F is for Fox,add,Dolphins,DEF,Mia,Free Agent,,,,0,0,0,0,0,0,
+277,2025-12-04 16:58,14,Maybe F is for Fox,drop,Patriots,DEF,NE,To Waivers,,,,0,0,0,0,0,-0.0,
+278,2025-12-04 16:58,14,Maybe F is for Fox,add,Mike Gesicki,TE,Cin,Free Agent,,14,16,3,1,17.6,12.6,9.33,9.33,31012
+278,2025-12-04 16:58,14,Maybe F is for Fox,drop,Ray Davis,RB,Buf,To Waivers,,,,0,0,0,0,0,-0.0,40980
+279,2025-12-04 22:51,14,U Lack’n The Staminaaahh,add,Tyrod Taylor,QB,GB,Free Agent,,14,14,1,0,0,-0.76,0,0,24967
+280,2025-12-06 03:54,14,Morning Chubb,add,Alvin Kamara,RB,NO,Waiver,,14,14,1,0,0,0.0,0,0,30180
+280,2025-12-06 03:54,14,Morning Chubb,drop,Christian Kirk,WR,SF,To Waivers,,,,0,0,0,0,0,-0.0,31017
+281,2025-12-06 20:54,14,Little Skeet-on-urboo,add,Will Reichard,K,Min,Free Agent,,14,16,3,3,31.0,0,6.4,6.4,41093
+281,2025-12-06 20:54,14,Little Skeet-on-urboo,drop,Jake Moody,K,Atl,To Waivers,,,,0,0,0,0,0,-0.0,40129
+282,2025-12-09 19:09,15,Cookin' with Coleman,drop,Daniel Jones,QB,Atl,To Waivers,,,,0,0,0,0,0,-0.0,31838
+283,2025-12-10 04:17,15,Micah Parsons Green Bay Packer,add,Jayden Reed,WR,GB,Waiver,,15,17,3,0,0,19.7,0,0,40063
+283,2025-12-10 04:17,15,Micah Parsons Green Bay Packer,drop,Andrei Iosivas,WR,Cin,To Waivers,,,,0,0,0,0,0,-0.0,40211
+284,2025-12-10 04:17,15,Cookin' with Coleman,add,Cowboys,DEF,Dal,Waiver,,,,0,0,0,0,0,0,
+284,2025-12-10 04:17,15,Cookin' with Coleman,drop,Colts,DEF,Ind,To Waivers,,,,0,0,0,0,0,-0.0,
+285,2025-12-10 04:17,15,Little Skeet-on-urboo,add,49ers,DEF,SF,Waiver,,,,0,0,0,0,0,0,
+285,2025-12-10 04:17,15,Little Skeet-on-urboo,drop,Isaac TeSlaa,WR,Det,To Waivers,,,,0,0,0,0,0,-0.0,41865
+286,2025-12-10 09:41,15,Charles's Cool Team,add,Panthers,DEF,Car,Free Agent,,,,0,0,0,0,0,0,
+286,2025-12-10 09:41,15,Charles's Cool Team,drop,Titans,DEF,Ten,To Waivers,,,,0,0,0,0,0,-0.0,
+287,2025-12-10 16:00,15,Farfanugin,add,Jaylen Wright,RB,Mia,Free Agent,,,,0,0,0,0,0,0,41010
+287,2025-12-10 16:00,15,Farfanugin,drop,Browns,DEF,Cle,To Waivers,,,,0,0,0,0,0,-0.0,
+288,2025-12-11 12:44,15,Farfanugin,add,Isaiah Likely,TE,NYG,Free Agent,,,,0,0,0,0,0,0,34095
+288,2025-12-11 12:44,15,Farfanugin,drop,Trey Benson,RB,Ari,To Waivers,,,,0,0,0,0,0,-0.0,40958
+289,2025-12-11 19:22,15,TreVeyon My Wayward Son,add,Saints,DEF,NO,Free Agent,,,,0,0,0,0,0,0,
+289,2025-12-11 19:22,15,TreVeyon My Wayward Son,drop,Buccaneers,DEF,TB,To Waivers,,,,0,0,0,0,0,-0.0,
+290,2025-12-12 18:27,15,Micah Parsons Green Bay Packer,add,Emanuel Wilson,RB,Sea,Free Agent,,15,17,3,0,0,11.4,0,0,40707
+290,2025-12-12 18:27,15,Micah Parsons Green Bay Packer,drop,Isiah Pacheco,RB,Det,To Waivers,Charles's Cool Team,16,17,2,0,0,13.7,0,-0.0,34207
+291,2025-12-13 15:01,15,Farfanugin,add,Darren Waller,TE,Car,Free Agent,,16,16,1,1,5.5,0,-2.77,-2.77,28592
+291,2025-12-13 15:01,15,Farfanugin,drop,Jaylen Wright,RB,Mia,To Waivers,,,,0,0,0,0,0,-0.0,41010
+292,2025-12-13 21:03,15,TreVeyon My Wayward Son,add,Brian Robinson Jr.,RB,Atl,Free Agent,,,,0,0,0,0,0,0,34054
+292,2025-12-13 21:03,15,TreVeyon My Wayward Son,drop,Jordan Mason,RB,Min,To Waivers,,,,0,0,0,0,0,-0.0,34320
+293,2025-12-17 04:12,16,U Lack’n The Staminaaahh,add,Darnell Mooney,WR,NYG,Waiver,,,,0,0,0,0,0,0,32843
+293,2025-12-17 04:12,16,U Lack’n The Staminaaahh,drop,Tyrod Taylor,QB,GB,To Waivers,,,,0,0,0,0,0,-0.0,24967
+294,2025-12-17 04:12,16,Charles's Cool Team,add,Vikings,DEF,Min,Waiver,,,,0,0,0,0,0,0,
+294,2025-12-17 04:12,16,Charles's Cool Team,drop,Panthers,DEF,Car,To Waivers,,,,0,0,0,0,0,-0.0,
+295,2025-12-17 04:12,16,Micah Parsons Green Bay Packer,add,Titans,DEF,Ten,Waiver,,,,0,0,0,0,0,0,
+295,2025-12-17 04:12,16,Micah Parsons Green Bay Packer,drop,Rams,DEF,LAR,To Waivers,,,,0,0,0,0,0,-0.0,
+296,2025-12-17 04:12,16,Charles's Cool Team,add,Eddy Pineiro,K,SF,Waiver,,16,17,2,2,18.0,0,1.6,1.6,31482
+296,2025-12-17 04:12,16,Charles's Cool Team,drop,Harrison Mevis,K,LAR,To Waivers,,,,0,0,0,0,0,-0.0,41312
+297,2025-12-17 04:12,16,Charles's Cool Team,add,Isiah Pacheco,RB,Det,Waiver,,16,17,2,0,0,13.7,0,0,34207
+297,2025-12-17 04:12,16,Charles's Cool Team,drop,Rhamondre Stevenson,RB,NE,To Waivers,TreVeyon My Wayward Son,17,17,1,0,0,24.7,0,-0.0,33508
+298,2025-12-17 04:12,16,Charles's Cool Team,add,Matthew Golden,WR,GB,Waiver,,16,16,1,0,0,0.4,0,0,41808
+298,2025-12-17 04:12,16,Charles's Cool Team,drop,Romeo Doubs,WR,NE,To Waivers,,,,0,0,0,0,0,-0.0,34088
+299,2025-12-17 09:33,16,Micah Parsons Green Bay Packer,add,Zane Gonzalez,K,Mia,Free Agent,,16,17,2,2,22.0,0,5.6,5.6,30337
+299,2025-12-17 09:33,16,Micah Parsons Green Bay Packer,drop,Daniel Carlson,K,Mia,To Waivers,,,,0,0,0,0,0,-0.0,31137
+300,2025-12-17 11:44,16,Farfanugin,add,Michael Carter,RB,Ten,Free Agent,,16,17,2,1,5.3,6.5,-4.74,-4.74,33495
+300,2025-12-17 11:44,16,Farfanugin,drop,Isaiah Likely,TE,NYG,To Waivers,,,,0,0,0,0,0,-0.0,34095
+301,2025-12-17 16:25,16,Charles's Cool Team,add,Giants,DEF,NYG,Free Agent,,,,0,0,0,0,0,0,
+301,2025-12-17 16:25,16,Charles's Cool Team,drop,Devin Neal,RB,Was,To Waivers,,,,0,0,0,0,0,-0.0,41972
+302,2025-12-17 23:32,16,U Lack’n The Staminaaahh,add,Falcons,DEF,Atl,Free Agent,,,,0,0,0,0,0,0,
+302,2025-12-17 23:32,16,U Lack’n The Staminaaahh,drop,Darnell Mooney,WR,NYG,To Waivers,,,,0,0,0,0,0,-0.0,32843
+303,2025-12-18 15:19,16,TreVeyon My Wayward Son,add,Patriots,DEF,NE,Free Agent,,,,0,0,0,0,0,0,
+303,2025-12-18 15:19,16,TreVeyon My Wayward Son,drop,Brian Robinson Jr.,RB,Atl,To Waivers,,,,0,0,0,0,0,-0.0,34054
+304,2025-12-19 13:02,16,Dylan's Definitive Team,add,C.J. Stroud,QB,Hou,Free Agent,,16,16,1,1,11.48,0,-6.89,-6.89,40030
+304,2025-12-19 13:02,16,Dylan's Definitive Team,drop,Patrick Mahomes,QB,KC,To Waivers,,,,0,0,0,0,0,-0.0,30123
+305,2025-12-21 12:22,16,Farfanugin,add,Audric Estime,RB,NO,Free Agent,,16,17,2,1,5.1,16.3,-4.94,-4.94,41019
+305,2025-12-21 12:22,16,Farfanugin,drop,Jayden Daniels,QB,Was,To Waivers,,,,0,0,0,0,0,-0.0,40896
+306,2025-12-24 04:15,17,TreVeyon My Wayward Son,add,Rhamondre Stevenson,RB,NE,Waiver,,17,17,1,0,0,24.7,0,0,33508
+306,2025-12-24 04:15,17,TreVeyon My Wayward Son,drop,Quinshon Judkins,RB,Cle,To Waivers,,,,0,0,0,0,0,-0.0,41821
+307,2025-12-24 04:15,17,Charles's Cool Team,add,Dylan Sampson,RB,Cle,Waiver,,17,17,1,0,0,4.2,0,0,41907
+307,2025-12-24 04:15,17,Charles's Cool Team,drop,Kimani Vidal,RB,LAC,To Waivers,,,,0,0,0,0,0,-0.0,41052
+308,2025-12-24 04:15,17,TreVeyon My Wayward Son,add,Parker Washington,WR,Jax,Waiver,,17,17,1,0,0,15.0,0,0,40234
+308,2025-12-24 04:15,17,TreVeyon My Wayward Son,drop,Rome Odunze,WR,Chi,To Waivers,,,,0,0,0,0,0,-0.0,40901
+309,2025-12-24 04:15,17,Charles's Cool Team,add,Taysom Hill,TE,NO,Waiver,,17,17,1,0,0,0.0,0,0,30614
+309,2025-12-24 04:15,17,Charles's Cool Team,drop,Matthew Golden,WR,GB,To Waivers,,,,0,0,0,0,0,-0.0,41808
+310,2025-12-24 11:27,17,Farfanugin,add,Cam Skattebo,RB,NYG,Free Agent,,17,17,1,0,0,0.0,0,0,41922
+310,2025-12-24 11:27,17,Farfanugin,drop,Troy Franklin,WR,Den,To Waivers,,,,0,0,0,0,0,-0.0,41009
+311,2025-12-24 11:28,17,Farfanugin,add,Malik Nabers,WR,NYG,Free Agent,,17,17,1,0,0,0.0,0,0,40899
+311,2025-12-24 11:28,17,Farfanugin,drop,Darren Waller,TE,Car,To Waivers,,,,0,0,0,0,0,-0.0,28592
+312,2025-12-24 11:33,17,Farfanugin,add,Tucker Kraft,TE,GB,Free Agent,,17,17,1,0,0,0.0,0,0,40102
+312,2025-12-24 11:33,17,Farfanugin,drop,Christian Watson,WR,GB,To Waivers,,,,0,0,0,0,0,-0.0,33989
+313,2025-12-25 14:39,17,Micah Parsons Green Bay Packer,add,Kirk Cousins,QB,Min,Free Agent,,17,17,1,1,9.14,0,-9.23,-9.23,25812
+313,2025-12-25 14:39,17,Micah Parsons Green Bay Packer,drop,Titans,DEF,Ten,To Waivers,,,,0,0,0,0,0,-0.0,
+314,2025-12-26 13:29,17,TreVeyon My Wayward Son,add,Jake Tonges,TE,SF,Free Agent,,17,17,1,0,0,15.5,0,0,34374
+314,2025-12-26 13:29,17,TreVeyon My Wayward Son,drop,Saints,DEF,NO,To Waivers,,,,0,0,0,0,0,-0.0,

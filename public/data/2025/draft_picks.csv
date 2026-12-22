@@ -1,0 +1,193 @@
+overall_pick,round,round_pick,fantasy_team,player_name,position,nfl_team,is_keeper,games,season_points,pos_rank_among_drafted,replacement_points,vor,value,value_rank,expected_value,surplus,picks_gained,verdict,player_id
+1,1,1,U Lack’n The Staminaaahh,Lamar Jackson,,,0,0,0.0,1,0.0,0.0,0.0,1,0.0,0.0,0,fair,31002
+2,1,2,TreVeyon My Wayward Son,Ja'Marr Chase,,,0,0,0.0,2,0.0,0.0,0.0,2,0.0,0.0,0,fair,33393
+3,1,3,Charles's Cool Team,Bijan Robinson,,,0,0,0.0,3,0.0,0.0,0.0,3,0.0,0.0,0,fair,40055
+4,1,4,Cookin' with Coleman,Saquon Barkley,,,0,0,0.0,4,0.0,0.0,0.0,4,0.0,0.0,0,fair,30972
+5,1,5,Farfanugin,Jahmyr Gibbs,,,0,0,0.0,5,0.0,0.0,0.0,5,0.0,0.0,0,fair,40059
+6,1,6,Dylan's Definitive Team,Justin Jefferson,,,0,0,0.0,6,0.0,0.0,0.0,6,0.0,0.0,0,fair,32692
+7,1,7,Little Skeet-on-urboo,Amon-Ra St. Brown,,,0,0,0.0,7,0.0,0.0,0.0,7,0.0,0.0,0,fair,33500
+8,1,8,Nacua Matata,CeeDee Lamb,,,0,0,0.0,8,0.0,0.0,0.0,8,0.0,0.0,0,fair,32687
+9,1,9,Hurts to be this good,Derrick Henry,,,0,0,0.0,9,0.0,0.0,0.0,9,0.0,0.0,0,fair,29279
+10,1,10,Micah Parsons Green Bay Packer,Malik Nabers,,,0,0,0.0,10,0.0,0.0,0.0,10,0.0,0.0,0,fair,40899
+11,1,11,Morning Chubb,Josh Allen,,,0,0,0.0,11,0.0,0.0,0.0,11,0.0,0.0,0,fair,30977
+12,1,12,Maybe F is for Fox,Nico Collins,,,0,0,0.0,12,0.0,0.0,0.0,12,0.0,0.0,0,fair,33477
+13,2,1,Maybe F is for Fox,Ashton Jeanty,,,0,0,0.0,13,0.0,0.0,0.0,13,0.0,0.0,0,fair,41791
+14,2,2,Morning Chubb,Christian McCaffrey,,,0,0,0.0,14,0.0,0.0,0.0,14,0.0,0.0,0,fair,30121
+15,2,3,Micah Parsons Green Bay Packer,Josh Jacobs,,,0,0,0.0,15,0.0,0.0,0.0,15,0.0,0.0,0,fair,31856
+16,2,4,Hurts to be this good,Drake London,,,0,0,0.0,16,0.0,0.0,0.0,16,0.0,0.0,0,fair,33963
+17,2,5,Nacua Matata,Puka Nacua,,,0,0,0.0,17,0.0,0.0,0.0,17,0.0,0.0,0,fair,40168
+18,2,6,Little Skeet-on-urboo,Bucky Irving,,,0,0,0.0,18,0.0,0.0,0.0,18,0.0,0.0,0,fair,40993
+19,2,7,Dylan's Definitive Team,De'Von Achane,,,0,0,0.0,19,0.0,0.0,0.0,19,0.0,0.0,0,fair,40118
+20,2,8,Farfanugin,Brian Thomas Jr.,,,0,0,0.0,20,0.0,0.0,0.0,20,0.0,0.0,0,fair,40883
+21,2,9,Cookin' with Coleman,Brock Bowers,,,0,0,0.0,21,0.0,0.0,0.0,21,0.0,0.0,0,fair,40878
+22,2,10,Charles's Cool Team,Omarion Hampton,,,0,0,0.0,22,0.0,0.0,0.0,22,0.0,0.0,0,fair,41807
+23,2,11,TreVeyon My Wayward Son,Jonathan Taylor,,,0,0,0.0,23,0.0,0.0,0.0,23,0.0,0.0,0,fair,32711
+24,2,12,U Lack’n The Staminaaahh,Chase Brown,,,0,0,0.0,24,0.0,0.0,0.0,24,0.0,0.0,0,fair,40196
+25,3,1,U Lack’n The Staminaaahh,A.J. Brown,,,0,0,0.0,25,0.0,0.0,0.0,25,0.0,0.0,0,fair,31883
+26,3,2,TreVeyon My Wayward Son,TreVeyon Henderson,,,0,0,0.0,26,0.0,0.0,0.0,26,0.0,0.0,0,fair,41823
+27,3,3,Charles's Cool Team,Trey McBride,,,0,0,0.0,27,0.0,0.0,0.0,27,0.0,0.0,0,fair,34010
+28,3,4,Cookin' with Coleman,Jayden Daniels,,,0,0,0.0,28,0.0,0.0,0.0,28,0.0,0.0,0,fair,40896
+29,3,5,Farfanugin,Jalen Hurts,,,0,0,0.0,29,0.0,0.0,0.0,29,0.0,0.0,0,fair,32723
+30,3,6,Dylan's Definitive Team,Ladd McConkey,,,0,0,0.0,30,0.0,0.0,0.0,30,0.0,0.0,0,fair,40908
+31,3,7,Little Skeet-on-urboo,Marvin Harrison Jr.,,,0,0,0.0,31,0.0,0.0,0.0,31,0.0,0.0,0,fair,40893
+32,3,8,Nacua Matata,Kyren Williams,,,0,0,0.0,32,0.0,0.0,0.0,32,0.0,0.0,0,fair,34120
+33,3,9,Hurts to be this good,Chuba Hubbard,,,0,0,0.0,33,0.0,0.0,0.0,33,0.0,0.0,0,fair,33514
+34,3,10,Micah Parsons Green Bay Packer,Tee Higgins,,,0,0,0.0,34,0.0,0.0,0.0,34,0.0,0.0,0,fair,32703
+35,3,11,Morning Chubb,Jaxon Smith-Njigba,,,0,0,0.0,35,0.0,0.0,0.0,35,0.0,0.0,0,fair,40041
+36,3,12,Maybe F is for Fox,George Kittle,,,0,0,0.0,36,0.0,0.0,0.0,36,0.0,0.0,0,fair,30259
+37,4,1,Maybe F is for Fox,Kenneth Walker III,,,0,0,0.0,37,0.0,0.0,0.0,37,0.0,0.0,0,fair,33996
+38,4,2,Morning Chubb,Garrett Wilson,,,0,0,0.0,38,0.0,0.0,0.0,38,0.0,0.0,0,fair,33965
+39,4,3,Micah Parsons Green Bay Packer,James Cook III,,,0,0,0.0,39,0.0,0.0,0.0,39,0.0,0.0,0,fair,34019
+40,4,4,Hurts to be this good,Mike Evans,,,0,0,0.0,40,0.0,0.0,0.0,40,0.0,0.0,0,fair,27535
+41,4,5,Nacua Matata,Alvin Kamara,,,0,0,0.0,41,0.0,0.0,0.0,41,0.0,0.0,0,fair,30180
+42,4,6,Little Skeet-on-urboo,Joe Burrow,,,0,0,0.0,42,0.0,0.0,0.0,42,0.0,0.0,0,fair,32671
+43,4,7,Dylan's Definitive Team,RJ Harvey,,,0,0,0.0,43,0.0,0.0,0.0,43,0.0,0.0,0,fair,41845
+44,4,8,Farfanugin,James Conner,,,0,0,0.0,44,0.0,0.0,0.0,44,0.0,0.0,0,fair,30218
+45,4,9,Cookin' with Coleman,Breece Hall,,,0,0,0.0,45,0.0,0.0,0.0,45,0.0,0.0,0,fair,33991
+46,4,10,Charles's Cool Team,Terry McLaurin,,,0,0,0.0,46,0.0,0.0,0.0,46,0.0,0.0,0,fair,31908
+47,4,11,TreVeyon My Wayward Son,George Pickens,,,0,0,0.0,47,0.0,0.0,0.0,47,0.0,0.0,0,fair,34007
+48,4,12,U Lack’n The Staminaaahh,David Montgomery,,,0,0,0.0,48,0.0,0.0,0.0,48,0.0,0.0,0,fair,31905
+49,5,1,U Lack’n The Staminaaahh,Travis Kelce,,,0,0,0.0,49,0.0,0.0,0.0,49,0.0,0.0,0,fair,26686
+50,5,2,TreVeyon My Wayward Son,Tony Pollard,,,0,0,0.0,50,0.0,0.0,0.0,50,0.0,0.0,0,fair,31960
+51,5,3,Charles's Cool Team,Davante Adams,,,0,0,0.0,51,0.0,0.0,0.0,51,0.0,0.0,0,fair,27581
+52,5,4,Cookin' with Coleman,Tyreek Hill,,,0,0,0.0,52,0.0,0.0,0.0,52,0.0,0.0,0,fair,29399
+53,5,5,Farfanugin,Travis Hunter,,,0,0,0.0,53,0.0,0.0,0.0,53,0.0,0.0,0,fair,41787
+54,5,6,Dylan's Definitive Team,Patrick Mahomes,,,0,0,0.0,54,0.0,0.0,0.0,54,0.0,0.0,0,fair,30123
+55,5,7,Little Skeet-on-urboo,Jaylen Waddle,,,0,0,0.0,55,0.0,0.0,0.0,55,0.0,0.0,0,fair,33394
+56,5,8,Nacua Matata,Bo Nix,,,0,0,0.0,56,0.0,0.0,0.0,56,0.0,0.0,0,fair,40875
+57,5,9,Hurts to be this good,Zay Flowers,,,0,0,0.0,57,0.0,0.0,0.0,57,0.0,0.0,0,fair,40039
+58,5,10,Micah Parsons Green Bay Packer,Tetairoa McMillan,,,0,0,0.0,58,0.0,0.0,0.0,58,0.0,0.0,0,fair,41793
+59,5,11,Morning Chubb,Isiah Pacheco,,,0,0,0.0,59,0.0,0.0,0.0,59,0.0,0.0,0,fair,34207
+60,5,12,Maybe F is for Fox,Xavier Worthy,,,0,0,0.0,60,0.0,0.0,0.0,60,0.0,0.0,0,fair,40877
+61,6,1,Maybe F is for Fox,Jameson Williams,,,0,0,0.0,61,0.0,0.0,0.0,61,0.0,0.0,0,fair,33967
+62,6,2,Morning Chubb,DK Metcalf,,,0,0,0.0,62,0.0,0.0,0.0,62,0.0,0.0,0,fair,31896
+63,6,3,Micah Parsons Green Bay Packer,Sam LaPorta,,,0,0,0.0,63,0.0,0.0,0.0,63,0.0,0.0,0,fair,40064
+64,6,4,Hurts to be this good,D'Andre Swift,,,0,0,0.0,64,0.0,0.0,0.0,64,0.0,0.0,0,fair,32705
+65,6,5,Nacua Matata,T.J. Hockenson,,,0,0,0.0,65,0.0,0.0,0.0,65,0.0,0.0,0,fair,31840
+66,6,6,Little Skeet-on-urboo,Mark Andrews,,,0,0,0.0,66,0.0,0.0,0.0,66,0.0,0.0,0,fair,31056
+67,6,7,Dylan's Definitive Team,Tyler Warren,,,0,0,0.0,67,0.0,0.0,0.0,67,0.0,0.0,0,fair,41799
+68,6,8,Farfanugin,Courtland Sutton,,,0,0,0.0,68,0.0,0.0,0.0,68,0.0,0.0,0,fair,31010
+69,6,9,Cookin' with Coleman,DJ Moore,,,0,0,0.0,69,0.0,0.0,0.0,69,0.0,0.0,0,fair,30994
+70,6,10,Charles's Cool Team,DeVonta Smith,,,0,0,0.0,70,0.0,0.0,0.0,70,0.0,0.0,0,fair,33398
+71,6,11,TreVeyon My Wayward Son,Rome Odunze,,,0,0,0.0,71,0.0,0.0,0.0,71,0.0,0.0,0,fair,40901
+72,6,12,U Lack’n The Staminaaahh,Tyrone Tracy Jr.,,,0,0,0.0,72,0.0,0.0,0.0,72,0.0,0.0,0,fair,41048
+73,7,1,U Lack’n The Staminaaahh,Brandon Aubrey,,,0,0,0.0,73,0.0,0.0,0.0,73,0.0,0.0,0,fair,40819
+74,7,2,TreVeyon My Wayward Son,Zach Charbonnet,,,0,0,0.0,74,0.0,0.0,0.0,74,0.0,0.0,0,fair,40075
+75,7,3,Charles's Cool Team,Aaron Jones Sr.,,,0,0,0.0,75,0.0,0.0,0.0,75,0.0,0.0,0,fair,30295
+76,7,4,Cookin' with Coleman,Ricky Pearsall,,,0,0,0.0,76,0.0,0.0,0.0,76,0.0,0.0,0,fair,40892
+77,7,5,Farfanugin,Tucker Kraft,,,0,0,0.0,77,0.0,0.0,0.0,77,0.0,0.0,0,fair,40102
+78,7,6,Dylan's Definitive Team,Kaleb Johnson,,,0,0,0.0,78,0.0,0.0,0.0,78,0.0,0.0,0,fair,41881
+79,7,7,Little Skeet-on-urboo,Jordan Mason,,,0,0,0.0,79,0.0,0.0,0.0,79,0.0,0.0,0,fair,34320
+80,7,8,Nacua Matata,Chris Olave,,,0,0,0.0,80,0.0,0.0,0.0,80,0.0,0.0,0,fair,33966
+81,7,9,Hurts to be this good,David Njoku,,,0,0,0.0,81,0.0,0.0,0.0,81,0.0,0.0,0,fair,30142
+82,7,10,Micah Parsons Green Bay Packer,Calvin Ridley,,,0,0,0.0,82,0.0,0.0,0.0,82,0.0,0.0,0,fair,30996
+83,7,11,Morning Chubb,Evan Engram,,,0,0,0.0,83,0.0,0.0,0.0,83,0.0,0.0,0,fair,30136
+84,7,12,Maybe F is for Fox,Emeka Egbuka,,,0,0,0.0,84,0.0,0.0,0.0,84,0.0,0.0,0,fair,41804
+85,8,1,Maybe F is for Fox,Brock Purdy,,,0,0,0.0,85,0.0,0.0,0.0,85,0.0,0.0,0,fair,34218
+86,8,2,Morning Chubb,Eagles,,,0,0,0.0,86,0.0,0.0,0.0,86,0.0,0.0,0,fair,
+87,8,3,Micah Parsons Green Bay Packer,Braelon Allen,,,0,0,0.0,87,0.0,0.0,0.0,87,0.0,0.0,0,fair,40981
+88,8,4,Hurts to be this good,Baker Mayfield,,,0,0,0.0,88,0.0,0.0,0.0,88,0.0,0.0,0,fair,30971
+89,8,5,Nacua Matata,Jaylen Warren,,,0,0,0.0,89,0.0,0.0,0.0,89,0.0,0.0,0,fair,34447
+90,8,6,Little Skeet-on-urboo,Cam Skattebo,,,0,0,0.0,90,0.0,0.0,0.0,90,0.0,0.0,0,fair,41922
+91,8,7,Dylan's Definitive Team,Rashee Rice,,,0,0,0.0,91,0.0,0.0,0.0,91,0.0,0.0,0,fair,40084
+92,8,8,Farfanugin,Jerry Jeudy,,,0,0,0.0,92,0.0,0.0,0.0,92,0.0,0.0,0,fair,32685
+93,8,9,Cookin' with Coleman,Matthew Golden,,,0,0,0.0,93,0.0,0.0,0.0,93,0.0,0.0,0,fair,41808
+94,8,10,Charles's Cool Team,Jakobi Meyers,,,0,0,0.0,94,0.0,0.0,0.0,94,0.0,0.0,0,fair,32231
+95,8,11,TreVeyon My Wayward Son,Deebo Samuel Sr.,,,0,0,0.0,95,0.0,0.0,0.0,95,0.0,0.0,0,fair,31868
+96,8,12,U Lack’n The Staminaaahh,Stefon Diggs,,,0,0,0.0,96,0.0,0.0,0.0,96,0.0,0.0,0,fair,28534
+97,9,1,U Lack’n The Staminaaahh,Jauan Jennings,,,0,0,0.0,97,0.0,0.0,0.0,97,0.0,0.0,0,fair,32887
+98,9,2,TreVeyon My Wayward Son,Drake Maye,,,0,0,0.0,98,0.0,0.0,0.0,98,0.0,0.0,0,fair,40881
+99,9,3,Charles's Cool Team,Kyler Murray,,,0,0,0.0,99,0.0,0.0,0.0,99,0.0,0.0,0,fair,31833
+100,9,4,Cookin' with Coleman,Tank Bigsby,,,0,0,0.0,100,0.0,0.0,0.0,100,0.0,0.0,0,fair,40095
+101,9,5,Farfanugin,Travis Etienne Jr.,,,0,0,0.0,101,0.0,0.0,0.0,101,0.0,0.0,0,fair,33413
+102,9,6,Dylan's Definitive Team,Tyler Bass,,,0,0,0.0,102,0.0,0.0,0.0,102,0.0,0.0,0,fair,32858
+103,9,7,Little Skeet-on-urboo,Cam Little,,,0,0,0.0,103,0.0,0.0,0.0,103,0.0,0.0,0,fair,41062
+104,9,8,Nacua Matata,J.K. Dobbins,,,0,0,0.0,104,0.0,0.0,0.0,104,0.0,0.0,0,fair,32725
+105,9,9,Hurts to be this good,Jordan Addison,,,0,0,0.0,105,0.0,0.0,0.0,105,0.0,0.0,0,fair,40042
+106,9,10,Micah Parsons Green Bay Packer,Caleb Williams,,,0,0,0.0,106,0.0,0.0,0.0,106,0.0,0.0,0,fair,40900
+107,9,11,Morning Chubb,Harrison Butker,,,0,0,0.0,107,0.0,0.0,0.0,107,0.0,0.0,0,fair,30346
+108,9,12,Maybe F is for Fox,Justin Fields,,,0,0,0.0,108,0.0,0.0,0.0,108,0.0,0.0,0,fair,33399
+109,10,1,Maybe F is for Fox,Jacory Croskey-Merritt,,,0,0,0.0,109,0.0,0.0,0.0,109,0.0,0.0,0,fair,42010
+110,10,2,Morning Chubb,Michael Pittman Jr.,,,0,0,0.0,110,0.0,0.0,0.0,110,0.0,0.0,0,fair,32704
+111,10,3,Micah Parsons Green Bay Packer,Bhayshul Tuten,,,0,0,0.0,111,0.0,0.0,0.0,111,0.0,0.0,0,fair,41900
+112,10,4,Hurts to be this good,Dak Prescott,,,0,0,0.0,112,0.0,0.0,0.0,112,0.0,0.0,0,fair,29369
+113,10,5,Nacua Matata,Rashid Shaheed,,,0,0,0.0,113,0.0,0.0,0.0,113,0.0,0.0,0,fair,34659
+114,10,6,Little Skeet-on-urboo,Adam Thielen,,,0,0,0.0,114,0.0,0.0,0.0,114,0.0,0.0,0,fair,27277
+115,10,7,Dylan's Definitive Team,Josh Downs,,,0,0,0.0,115,0.0,0.0,0.0,115,0.0,0.0,0,fair,40126
+116,10,8,Farfanugin,Chris Godwin Jr.,,,0,0,0.0,116,0.0,0.0,0.0,116,0.0,0.0,0,fair,30197
+117,10,9,Cookin' with Coleman,Dylan Sampson,,,0,0,0.0,117,0.0,0.0,0.0,117,0.0,0.0,0,fair,41907
+118,10,10,Charles's Cool Team,Rhamondre Stevenson,,,0,0,0.0,118,0.0,0.0,0.0,118,0.0,0.0,0,fair,33508
+119,10,11,TreVeyon My Wayward Son,Dalton Kincaid,,,0,0,0.0,119,0.0,0.0,0.0,119,0.0,0.0,0,fair,40048
+120,10,12,U Lack’n The Staminaaahh,Rashod Bateman,,,0,0,0.0,120,0.0,0.0,0.0,120,0.0,0.0,0,fair,33415
+121,11,1,U Lack’n The Staminaaahh,Jake Ferguson,,,0,0,0.0,121,0.0,0.0,0.0,121,0.0,0.0,0,fair,34085
+122,11,2,TreVeyon My Wayward Son,Marvin Mims Jr.,,,0,0,0.0,122,0.0,0.0,0.0,122,0.0,0.0,0,fair,40090
+123,11,3,Charles's Cool Team,Justin Herbert,,,0,0,0.0,123,0.0,0.0,0.0,123,0.0,0.0,0,fair,32676
+124,11,4,Cookin' with Coleman,Keon Coleman,,,0,0,0.0,124,0.0,0.0,0.0,124,0.0,0.0,0,fair,40911
+125,11,5,Farfanugin,Austin Ekeler,,,0,0,0.0,125,0.0,0.0,0.0,125,0.0,0.0,0,fair,30423
+126,11,6,Dylan's Definitive Team,Javonte Williams,,,0,0,0.0,126,0.0,0.0,0.0,126,0.0,0.0,0,fair,33423
+127,11,7,Little Skeet-on-urboo,Brian Robinson Jr.,,,0,0,0.0,127,0.0,0.0,0.0,127,0.0,0.0,0,fair,34054
+128,11,8,Nacua Matata,Jerome Ford,,,0,0,0.0,128,0.0,0.0,0.0,128,0.0,0.0,0,fair,34112
+129,11,9,Hurts to be this good,Cooper Kupp,,,0,0,0.0,129,0.0,0.0,0.0,129,0.0,0.0,0,fair,30182
+130,11,10,Micah Parsons Green Bay Packer,Jordan Love,,,0,0,0.0,130,0.0,0.0,0.0,130,0.0,0.0,0,fair,32696
+131,11,11,Morning Chubb,Ray Davis,,,0,0,0.0,131,0.0,0.0,0.0,131,0.0,0.0,0,fair,40980
+132,11,12,Maybe F is for Fox,Jayden Reed,,,0,0,0.0,132,0.0,0.0,0.0,132,0.0,0.0,0,fair,40063
+133,12,1,Maybe F is for Fox,Khalil Shakir,,,0,0,0.0,133,0.0,0.0,0.0,133,0.0,0.0,0,fair,34104
+134,12,2,Morning Chubb,Hunter Henry,,,0,0,0.0,134,0.0,0.0,0.0,134,0.0,0.0,0,fair,29269
+135,12,3,Micah Parsons Green Bay Packer,Colston Loveland,,,0,0,0.0,135,0.0,0.0,0.0,135,0.0,0.0,0,fair,41795
+136,12,4,Hurts to be this good,Keenan Allen,,,0,0,0.0,136,0.0,0.0,0.0,136,0.0,0.0,0,fair,26699
+137,12,5,Nacua Matata,Jared Goff,,,0,0,0.0,137,0.0,0.0,0.0,137,0.0,0.0,0,fair,29235
+138,12,6,Little Skeet-on-urboo,Broncos,,,0,0,0.0,138,0.0,0.0,0.0,138,0.0,0.0,0,fair,
+139,12,7,Dylan's Definitive Team,J.J. McCarthy,,,0,0,0.0,139,0.0,0.0,0.0,139,0.0,0.0,0,fair,40905
+140,12,8,Farfanugin,Michael Penix Jr.,,,0,0,0.0,140,0.0,0.0,0.0,140,0.0,0.0,0,fair,40889
+141,12,9,Cookin' with Coleman,C.J. Stroud,,,0,0,0.0,141,0.0,0.0,0.0,141,0.0,0.0,0,fair,40030
+142,12,10,Charles's Cool Team,Dallas Goedert,,,0,0,0.0,142,0.0,0.0,0.0,142,0.0,0.0,0,fair,31019
+143,12,11,TreVeyon My Wayward Son,Tyler Allgeier,,,0,0,0.0,143,0.0,0.0,0.0,143,0.0,0.0,0,fair,34107
+144,12,12,U Lack’n The Staminaaahh,Trey Benson,,,0,0,0.0,144,0.0,0.0,0.0,144,0.0,0.0,0,fair,40958
+145,13,1,U Lack’n The Staminaaahh,Ravens,,,0,0,0.0,145,0.0,0.0,0.0,145,0.0,0.0,0,fair,
+146,13,2,TreVeyon My Wayward Son,Bills,,,0,0,0.0,146,0.0,0.0,0.0,146,0.0,0.0,0,fair,
+147,13,3,Charles's Cool Team,Darnell Mooney,,,0,0,0.0,147,0.0,0.0,0.0,147,0.0,0.0,0,fair,32843
+148,13,4,Cookin' with Coleman,Cameron Dicker,,,0,0,0.0,148,0.0,0.0,0.0,148,0.0,0.0,0,fair,34344
+149,13,5,Farfanugin,Joe Mixon,,,0,0,0.0,149,0.0,0.0,0.0,149,0.0,0.0,0,fair,30161
+150,13,6,Dylan's Definitive Team,Chiefs,,,0,0,0.0,150,0.0,0.0,0.0,150,0.0,0.0,0,fair,
+151,13,7,Little Skeet-on-urboo,Rachaad White,,,0,0,0.0,151,0.0,0.0,0.0,151,0.0,0.0,0,fair,34047
+152,13,8,Nacua Matata,Kyle Pitts Sr.,,,0,0,0.0,152,0.0,0.0,0.0,152,0.0,0.0,0,fair,33392
+153,13,9,Hurts to be this good,Cedric Tillman,,,0,0,0.0,153,0.0,0.0,0.0,153,0.0,0.0,0,fair,40093
+154,13,10,Micah Parsons Green Bay Packer,Steelers,,,0,0,0.0,154,0.0,0.0,0.0,154,0.0,0.0,0,fair,
+155,13,11,Morning Chubb,Nick Chubb,,,0,0,0.0,155,0.0,0.0,0.0,155,0.0,0.0,0,fair,31005
+156,13,12,Maybe F is for Fox,Luther Burden III,,,0,0,0.0,156,0.0,0.0,0.0,156,0.0,0.0,0,fair,41824
+157,14,1,Maybe F is for Fox,Jarquez Hunter,,,0,0,0.0,157,0.0,0.0,0.0,157,0.0,0.0,0,fair,41919
+158,14,2,Morning Chubb,Christian Kirk,,,0,0,0.0,158,0.0,0.0,0.0,158,0.0,0.0,0,fair,31017
+159,14,3,Micah Parsons Green Bay Packer,Ka'imi Fairbairn,,,0,0,0.0,159,0.0,0.0,0.0,159,0.0,0.0,0,fair,29792
+160,14,4,Hurts to be this good,Jake Bates,,,0,0,0.0,160,0.0,0.0,0.0,160,0.0,0.0,0,fair,40835
+161,14,5,Nacua Matata,Blake Corum,,,0,0,0.0,161,0.0,0.0,0.0,161,0.0,0.0,0,fair,40962
+162,14,6,Little Skeet-on-urboo,Jayden Higgins,,,0,0,0.0,162,0.0,0.0,0.0,162,0.0,0.0,0,fair,41819
+163,14,7,Dylan's Definitive Team,Zach Ertz,,,0,0,0.0,163,0.0,0.0,0.0,163,0.0,0.0,0,fair,26658
+164,14,8,Farfanugin,Brenton Strange,,,0,0,0.0,164,0.0,0.0,0.0,164,0.0,0.0,0,fair,40078
+165,14,9,Cookin' with Coleman,Vikings,,,0,0,0.0,165,0.0,0.0,0.0,165,0.0,0.0,0,fair,
+166,14,10,Charles's Cool Team,Cam Ward,,,0,0,0.0,166,0.0,0.0,0.0,166,0.0,0.0,0,fair,41786
+167,14,11,TreVeyon My Wayward Son,Joshua Palmer,,,0,0,0.0,167,0.0,0.0,0.0,167,0.0,0.0,0,fair,33465
+168,14,12,U Lack’n The Staminaaahh,DeMario Douglas,,,0,0,0.0,168,0.0,0.0,0.0,168,0.0,0.0,0,fair,40222
+169,15,1,U Lack’n The Staminaaahh,Rico Dowdle,,,0,0,0.0,169,0.0,0.0,0.0,169,0.0,0.0,0,fair,33100
+170,15,2,TreVeyon My Wayward Son,Mason Taylor,,,0,0,0.0,170,0.0,0.0,0.0,170,0.0,0.0,0,fair,41827
+171,15,3,Charles's Cool Team,Jalen Royals,,,0,0,0.0,171,0.0,0.0,0.0,171,0.0,0.0,0,fair,41891
+172,15,4,Cookin' with Coleman,Jaydon Blue,,,0,0,0.0,172,0.0,0.0,0.0,172,0.0,0.0,0,fair,41935
+173,15,5,Farfanugin,Commanders,,,0,0,0.0,173,0.0,0.0,0.0,173,0.0,0.0,0,fair,
+174,15,6,Dylan's Definitive Team,Wan'Dale Robinson,,,0,0,0.0,174,0.0,0.0,0.0,174,0.0,0.0,0,fair,33998
+175,15,7,Little Skeet-on-urboo,Trevor Lawrence,,,0,0,0.0,175,0.0,0.0,0.0,175,0.0,0.0,0,fair,33389
+176,15,8,Nacua Matata,Wil Lutz,,,0,0,0.0,176,0.0,0.0,0.0,176,0.0,0.0,0,fair,29754
+177,15,9,Hurts to be this good,Lions,,,0,0,0.0,177,0.0,0.0,0.0,177,0.0,0.0,0,fair,
+178,15,10,Micah Parsons Green Bay Packer,Quinshon Judkins,,,0,0,0.0,178,0.0,0.0,0.0,178,0.0,0.0,0,fair,41821
+179,15,11,Morning Chubb,Bryce Young,,,0,0,0.0,179,0.0,0.0,0.0,179,0.0,0.0,0,fair,40029
+180,15,12,Maybe F is for Fox,Bengals,,,0,0,0.0,180,0.0,0.0,0.0,180,0.0,0.0,0,fair,
+181,16,1,Maybe F is for Fox,Tyler Loop,,,0,0,0.0,181,0.0,0.0,0.0,181,0.0,0.0,0,fair,41988
+182,16,2,Morning Chubb,Tyjae Spears,,,0,0,0.0,182,0.0,0.0,0.0,182,0.0,0.0,0,fair,40119
+183,16,3,Micah Parsons Green Bay Packer,DJ Giddens,,,0,0,0.0,183,0.0,0.0,0.0,183,0.0,0.0,0,fair,41937
+184,16,4,Hurts to be this good,Woody Marks,,,0,0,0.0,184,0.0,0.0,0.0,184,0.0,0.0,0,fair,41902
+185,16,5,Nacua Matata,Cardinals,,,0,0,0.0,185,0.0,0.0,0.0,185,0.0,0.0,0,fair,
+186,16,6,Little Skeet-on-urboo,Jonnu Smith,,,0,0,0.0,186,0.0,0.0,0.0,186,0.0,0.0,0,fair,30213
+187,16,7,Dylan's Definitive Team,Brandon Aiyuk,,,0,0,0.0,187,0.0,0.0,0.0,187,0.0,0.0,0,fair,32695
+188,16,8,Farfanugin,Matt Gay,,,0,0,0.0,188,0.0,0.0,0.0,188,0.0,0.0,0,fair,31977
+189,16,9,Cookin' with Coleman,Shedeur Sanders,,,0,0,0.0,189,0.0,0.0,0.0,189,0.0,0.0,0,fair,41930
+190,16,10,Charles's Cool Team,49ers,,,0,0,0.0,190,0.0,0.0,0.0,190,0.0,0.0,0,fair,
+191,16,11,TreVeyon My Wayward Son,Chase McLaughlin,,,0,0,0.0,191,0.0,0.0,0.0,191,0.0,0.0,0,fair,32417
+192,16,12,U Lack’n The Staminaaahh,Geno Smith,,,0,0,0.0,192,0.0,0.0,0.0,192,0.0,0.0,0,fair,26662

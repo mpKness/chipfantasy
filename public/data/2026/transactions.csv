@@ -1,0 +1,531 @@
+txn_id,date,week,team,type,player_name,position,nfl_team,source,other_team,first_week,last_week,weeks_on_team,weeks_started,started_points,bench_points,value,value_for_team,player_id
+1,2026-09-07 04:08,1,Olave To See It,add,Daniel Jones,QB,Atl,Free Agent,,,,0,0,0,0,0,0,31838
+2,2026-09-07 04:18,1,Olave To See It,add,Jacob Saylors,RB,Det,Free Agent,,,,0,0,0,0,0,0,40474
+2,2026-09-07 04:18,1,Olave To See It,drop,Isiah Pacheco,RB,Det,To Waivers,Everyone is Dead,14,14,1,0,0,9.34,0,-0.0,34207
+3,2026-09-07 04:23,1,Olave To See It,add,Eddy Pineiro,K,SF,Free Agent,,2,2,1,1,5.0,0,-3.15,-3.15,31482
+3,2026-09-07 04:23,1,Olave To See It,drop,Evan McPherson,K,Cin,To Waivers,Burrows and Warrens,4,5,2,2,11.5,0,-4.8,-0.0,33537
+4,2026-09-07 09:04,1,Ken You Digg It?,add,Terrance Ferguson,TE,LAR,Free Agent,,1,3,3,1,1.4,14.4,-5.75,-5.75,41831
+4,2026-09-07 09:04,1,Ken You Digg It?,drop,Tyler Shough,QB,NO,To Waivers,Olave To See It,1,12,12,7,114.0,69.12,-4.93,-0.0,41825
+5,2026-09-09 20:08,1,You Lil Nix Can See Me,add,T.J. Hockenson,TE,Min,Free Agent,,1,15,15,8,78.5,42.4,21.3,21.3,31840
+5,2026-09-09 20:08,1,You Lil Nix Can See Me,drop,Najee Harris,RB,NYG,To Waivers,,,,0,0,0,0,0,-0.0,33412
+6,2026-09-10 11:17,1,Olave To See It,add,Tyler Shough,QB,NO,Free Agent,,1,12,12,7,114.0,69.12,-4.93,-4.93,41825
+6,2026-09-10 11:17,1,Olave To See It,drop,Daniel Jones,QB,Atl,To Waivers,,,,0,0,0,0,0,-0.0,31838
+7,2026-09-10 12:27,1,Olave To See It,add,Evan McPherson,K,Cin,Free Agent,,1,1,1,1,19.5,0,11.35,11.35,33537
+7,2026-09-10 12:27,1,Olave To See It,drop,Eddy Pineiro,K,SF,To Waivers,Everyone is Dead,6,7,2,2,5.3,0,-11.0,-0.0,31482
+8,2026-09-10 15:21,1,Olave To See It,add,Chris Bell,WR,Mia,Free Agent,,1,1,1,0,0,3.0,0,0,42716
+8,2026-09-10 15:21,1,Olave To See It,drop,Jacob Saylors,RB,Det,To Waivers,,,,0,0,0,0,0,-0.0,40474
+9,2026-09-16 03:33,2,You Lil Nix Can See Me,add,Buccaneers,DEF,TB,Free Agent,,2,3,2,1,3.0,5.0,-3.81,-3.81,100027
+9,2026-09-16 03:33,2,You Lil Nix Can See Me,drop,Samaje Perine,RB,Cin,To Waivers,Brown Marks,7,14,8,1,7.6,46.12,-2.49,-0.0,30227
+10,2026-09-16 03:41,2,Burrows and Warrens,add,Kalif Raymond,WR,Chi,Waiver,,2,5,4,0,0,29.4,0,0,29631
+10,2026-09-16 03:41,2,Burrows and Warrens,drop,Travis Hunter,WR,Jax,To Waivers,,,,0,0,0,0,0,-0.0,99001
+11,2026-09-16 03:41,2,Skoolisforfoolsloookaammeeee,add,C.J. Stroud,QB,Hou,Waiver,,2,8,7,2,37.46,74.76,3.48,3.48,40030
+11,2026-09-16 03:41,2,Skoolisforfoolsloookaammeeee,drop,Sam Darnold,QB,Sea,To Waivers,Ken You Digg It?,4,4,1,1,13.32,0,-3.67,-0.0,30973
+12,2026-09-16 04:36,2,Olave To See It,add,49ers,DEF,SF,Free Agent,,2,2,1,1,9.0,0,2.19,2.19,100025
+12,2026-09-16 04:36,2,Olave To See It,drop,Chris Bell,WR,Mia,To Waivers,,,,0,0,0,0,0,-0.0,42716
+13,2026-09-16 05:25,2,Olave To See It,add,Eddy Pineiro,K,SF,Free Agent,,2,2,1,1,5.0,0,-3.15,-3.15,31482
+13,2026-09-16 05:25,2,Olave To See It,drop,Evan McPherson,K,Cin,To Waivers,Burrows and Warrens,4,5,2,2,11.5,0,-4.8,-0.0,33537
+14,2026-09-16 09:12,2,Ken You Digg It?,add,Chiefs,DEF,KC,Free Agent,,2,3,2,2,12.0,0,-1.62,-1.62,100012
+14,2026-09-16 09:12,2,Ken You Digg It?,drop,Lions,DEF,Det,To Waivers,Trash Cans,3,3,1,1,7.0,0,0.19,-0.19,100008
+15,2026-09-16 09:13,2,Ken You Digg It?,drop,Jalen Nailor,WR,LV,To Waivers,,,,0,0,0,0,0,-0.0,34147
+16,2026-09-16 09:15,2,Ken You Digg It?,add,Emmett Johnson,RB,KC,Free Agent,,2,14,13,3,72.0,62.4,41.73,41.73,42796
+17,2026-09-16 12:08,2,Maybe F is for Fox,add,Antonio Williams,WR,Was,Free Agent,,2,15,14,1,16.7,62.22,6.86,6.86,42693
+17,2026-09-16 12:08,2,Maybe F is for Fox,drop,Ja'Kobi Lane,WR,Bal,To Waivers,Ken You Digg It?,6,8,3,0,0,11.8,0,-0.0,42702
+18,2026-09-16 18:29,2,Ken You Digg It?,add,Kenyon Sadiq,TE,NYJ,Free Agent,,2,6,5,1,20.0,3.7,12.85,12.85,42638
+19,2026-09-18 01:09,2,Skoolisforfoolsloookaammeeee,add,Steelers,DEF,Pit,Free Agent,,2,13,12,10,72.0,29.0,3.9,3.9,100023
+19,2026-09-18 01:09,2,Skoolisforfoolsloookaammeeee,drop,Vikings,DEF,Min,To Waivers,Olave To See It,3,15,13,6,73.0,46.0,32.14,-32.14,100016
+20,2026-09-18 17:44,2,Olave To See It,add,Devaughn Vele,WR,NO,Free Agent,,2,8,7,2,19.8,33.1,0.12,0.12,41097
+20,2026-09-18 17:44,2,Olave To See It,drop,Jake Ferguson,TE,Dal,To Waivers,Trash Cans,4,6,3,2,6.0,2.3,-8.3,-0.0,34085
+21,2026-09-19 22:41,2,Trash Cans,add,Malachi Fields,WR,NYG,Free Agent,,2,2,1,1,4.0,0,-5.84,-5.84,42696
+21,2026-09-19 22:41,2,Trash Cans,drop,Mike Washington Jr.,RB,LV,To Waivers,Ken You Digg It?,5,5,1,0,0,1.5,0,-0.0,42744
+22,2026-09-23 03:46,3,Everyone is Dead,add,Rashod Bateman,WR,Bal,Waiver,,3,3,1,1,4.7,0,-5.14,-5.14,33415
+23,2026-09-23 03:46,3,Henry’s Chuba & Skatty’s Fatty,add,Baker Mayfield,QB,TB,Waiver,,3,3,1,1,11.28,0,-5.71,-5.71,30971
+23,2026-09-23 03:46,3,Henry’s Chuba & Skatty’s Fatty,drop,Jayden Reed,WR,GB,To Waivers,,,,0,0,0,0,0,-0.0,40063
+24,2026-09-23 10:44,3,Olave To See It,add,Bryce Young,QB,Car,Free Agent,,3,8,6,1,5.42,65.3,-11.57,-11.57,40029
+24,2026-09-23 10:44,3,Olave To See It,drop,Jaguars,DEF,Jax,To Waivers,,,,0,0,0,0,0,-0.0,100030
+25,2026-09-23 17:23,3,Trash Cans,add,Alvin Kamara,RB,NO,Free Agent,,3,15,13,4,37.1,46.2,-3.26,-3.26,30180
+25,2026-09-23 17:23,3,Trash Cans,drop,Malachi Fields,WR,NYG,To Waivers,Ken You Digg It?,9,9,1,0,0,5.5,0,-0.0,42696
+26,2026-09-23 17:48,3,Skoolisforfoolsloookaammeeee,add,Hunter Henry,TE,NE,Free Agent,,3,15,13,1,4.5,88.1,-2.65,-2.65,29269
+26,2026-09-23 17:48,3,Skoolisforfoolsloookaammeeee,drop,Dallas Goedert,TE,Phi,To Waivers,Ken You Digg It?,5,9,5,4,26.8,9.1,-1.8,-0.0,31019
+27,2026-09-23 23:19,3,Trash Cans,add,Lions,DEF,Det,Free Agent,,3,3,1,1,7.0,0,0.19,0.19,100008
+27,2026-09-23 23:19,3,Trash Cans,drop,Chargers,DEF,LAC,To Waivers,,,,0,0,0,0,0,-0.0,100024
+28,2026-09-24 12:46,3,Olave To See It,add,Vikings,DEF,Min,Free Agent,,3,15,13,6,73.0,46.0,32.14,32.14,100016
+28,2026-09-24 12:46,3,Olave To See It,drop,49ers,DEF,SF,To Waivers,Trash Cans,6,7,2,2,6.0,0,-7.62,-0.0,100025
+29,2026-09-24 13:13,3,Olave To See It,add,Harrison Butker,K,KC,Free Agent,,3,3,1,1,6.4,0,-1.75,-1.75,30346
+29,2026-09-24 13:13,3,Olave To See It,drop,Eddy Pineiro,K,SF,To Waivers,Everyone is Dead,6,7,2,2,5.3,0,-11.0,-0.0,31482
+30,2026-09-24 17:57,3,Burrows and Warrens,add,Braelon Allen,RB,NYJ,Free Agent,,3,15,13,4,50.3,82.0,9.94,9.94,40981
+31,2026-09-27 02:11,3,Olave To See It,add,Oronde Gadsden,TE,LAC,Free Agent,,3,3,1,0,0,0.0,0,0,41951
+31,2026-09-27 02:11,3,Olave To See It,drop,Jayden Daniels,QB,Was,To Waivers,Ken You Digg It?,4,13,10,8,128.12,0.0,-7.8,-0.0,40896
+32,2026-09-29 08:31,4,Henry’s Chuba & Skatty’s Fatty,drop,Baker Mayfield,QB,TB,To Waivers,Maybe F is for Fox,7,15,9,1,6.66,94.6,-10.33,-0.0,30971
+33,2026-09-30 03:02,4,Olave To See It,add,Darren Waller,TE,Car,Free Agent,,4,4,1,1,5.1,0,-2.05,-2.05,28592
+33,2026-09-30 03:02,4,Olave To See It,drop,Oronde Gadsden,TE,LAC,To Waivers,,,,0,0,0,0,0,-0.0,41951
+34,2026-09-30 03:22,4,Olave To See It,add,Chris Bell,WR,Mia,Free Agent,,,,0,0,0,0,0,0,42716
+34,2026-09-30 03:22,4,Olave To See It,drop,Michael Pittman Jr.,WR,Pit,To Waivers,,,,0,0,0,0,0,-0.0,32704
+35,2026-09-30 04:29,4,Trash Cans,add,Ollie Gordon II,RB,Mia,Waiver,,4,15,12,9,103.0,0.0,12.19,12.19,41969
+35,2026-09-30 04:29,4,Trash Cans,drop,Makai Lemon,WR,Phi,To Waivers,Everyone is Dead,4,6,3,0,0,14.4,0,-0.0,42642
+36,2026-09-30 04:29,4,Burrows and Warrens,add,Evan McPherson,K,Cin,Waiver,,4,5,2,2,11.5,0,-4.8,-4.8,33537
+36,2026-09-30 04:29,4,Burrows and Warrens,drop,Cameron Dicker,K,LAC,To Waivers,,,,0,0,0,0,0,-0.0,34344
+37,2026-09-30 04:29,4,Everyone is Dead,add,George Holani,RB,Sea,Waiver,,4,4,1,0,0,2.5,0,0,41344
+37,2026-09-30 04:29,4,Everyone is Dead,drop,Jalen McMillan,WR,TB,To Waivers,,,,0,0,0,0,0,-0.0,40954
+38,2026-09-30 04:29,4,Henry’s Chuba & Skatty’s Fatty,add,Marcus Mariota,QB,Was,Waiver,,4,4,1,1,5.34,0,-11.65,-11.65,28390
+39,2026-09-30 04:29,4,Everyone is Dead,add,Raheim Sanders,RB,Cle,Waiver,,4,4,1,1,3.92,0,-6.17,-6.17,42139
+39,2026-09-30 04:29,4,Everyone is Dead,drop,Jonathon Brooks,RB,Car,To Waivers,You Lil Nix Can See Me,15,15,1,1,4.5,0,-5.59,-0.0,40926
+40,2026-09-30 08:36,4,Trash Cans,add,Jake Ferguson,TE,Dal,Free Agent,,4,6,3,2,6.0,2.3,-8.3,-8.3,34085
+40,2026-09-30 08:36,4,Trash Cans,drop,Rashid Shaheed,WR,Sea,To Waivers,Everyone is Dead,7,7,1,0,0,1.74,0,-0.0,34659
+41,2026-09-30 08:38,4,Trash Cans,add,Spencer Shrader,K,Ind,Free Agent,,4,15,12,11,110.1,0.0,20.45,20.45,41499
+41,2026-09-30 08:38,4,Trash Cans,drop,Wil Lutz,K,Den,To Waivers,Brown Marks,9,9,1,1,9.4,0,1.25,-1.25,29754
+42,2026-09-30 08:39,4,Trash Cans,add,Bears,DEF,Chi,Free Agent,,4,5,2,2,8.0,0,-5.62,-5.62,100003
+42,2026-09-30 08:39,4,Trash Cans,drop,Lions,DEF,Det,To Waivers,Skoolisforfoolsloookaammeeee,9,9,1,1,10.0,0,3.19,-3.19,100008
+43,2026-09-30 09:10,4,Ken You Digg It?,add,Bengals,DEF,Cin,Free Agent,,4,5,2,2,13.0,0,-0.62,-0.62,100004
+43,2026-09-30 09:10,4,Ken You Digg It?,drop,Chiefs,DEF,KC,To Waivers,Maybe F is for Fox,15,15,1,1,7.0,0,0.19,-0.19,100012
+44,2026-09-30 09:22,4,Ken You Digg It?,add,Sam Darnold,QB,Sea,Free Agent,,4,4,1,1,13.32,0,-3.67,-3.67,30973
+44,2026-09-30 09:22,4,Ken You Digg It?,drop,Drake Maye,QB,NE,To Waivers,Henry’s Chuba & Skatty’s Fatty,5,14,10,6,134.44,0.0,32.5,-32.5,40881
+45,2026-09-30 09:23,4,Ken You Digg It?,add,Jayden Daniels,QB,Was,Free Agent,,4,13,10,8,128.12,0.0,-7.8,-7.8,40896
+45,2026-09-30 09:23,4,Ken You Digg It?,drop,Terrance Ferguson,TE,LAR,To Waivers,,,,0,0,0,0,0,-0.0,41831
+46,2026-09-30 11:24,4,Everyone is Dead,add,Emanuel Wilson,RB,Sea,Free Agent,,4,8,5,3,35.4,25.5,5.13,5.13,40707
+46,2026-09-30 11:24,4,Everyone is Dead,drop,De'Von Achane,RB,Mia,To Waivers,,,,0,0,0,0,0,-0.0,40118
+47,2026-10-01 18:57,4,You Lil Nix Can See Me,add,Browns,DEF,Cle,Free Agent,,4,4,1,1,9.0,0,2.19,2.19,100005
+47,2026-10-01 18:57,4,You Lil Nix Can See Me,drop,Buccaneers,DEF,TB,To Waivers,Ken You Digg It?,10,13,4,2,10.0,0.0,-3.62,-0.0,100027
+48,2026-10-02 13:05,4,Olave To See It,add,Dallas Goedert,TE,Phi,Free Agent,,11,12,2,1,4.3,1.4,-2.85,-2.85,31019
+48,2026-10-02 13:05,4,Olave To See It,drop,Chris Bell,WR,Mia,To Waivers,,,,0,0,0,0,0,-0.0,42716
+49,2026-10-02 13:27,4,Olave To See It,add,Jaguars,DEF,Jax,Free Agent,,4,13,10,6,46.0,17.0,5.14,5.14,100030
+49,2026-10-02 13:27,4,Olave To See It,drop,Dallas Goedert,TE,Phi,To Free Agent,Ken You Digg It?,5,9,5,4,26.8,9.1,-1.8,-0.0,31019
+50,2026-10-03 00:33,4,Olave To See It,add,Nick Folk,K,Atl,Free Agent,,4,6,3,3,22.4,0,-2.05,-2.05,8432
+50,2026-10-03 00:33,4,Olave To See It,drop,Harrison Butker,K,KC,To Waivers,Injured Reserve,7,12,6,6,38.5,0,-10.4,-0.0,30346
+51,2026-10-03 18:26,4,Everyone is Dead,add,Makai Lemon,WR,Phi,Free Agent,,4,6,3,0,0,14.4,0,0,42642
+51,2026-10-03 18:26,4,Everyone is Dead,drop,Rashod Bateman,WR,Bal,To Waivers,,,,0,0,0,0,0,-0.0,33415
+52,2026-10-04 01:10,4,Maybe F is for Fox,add,Jaylen Wright,RB,Mia,Free Agent,,4,6,3,0,0,4.8,0,0,41010
+52,2026-10-04 01:10,4,Maybe F is for Fox,drop,Ray Davis,RB,Buf,To Waivers,,,,0,0,0,0,0,-0.0,40980
+53,2026-10-04 01:11,4,Maybe F is for Fox,add,Bills,DEF,Buf,Free Agent,,4,4,1,1,4.0,0,-2.81,-2.81,100002
+53,2026-10-04 01:11,4,Maybe F is for Fox,drop,Jets,DEF,NYJ,To Waivers,Everyone is Dead,15,15,1,1,13.0,0,6.19,-6.19,100020
+54,2026-10-07 04:27,5,Brown Marks,add,Keon Coleman,WR,Buf,Waiver,,5,10,6,0,0,26.8,0,0,40911
+54,2026-10-07 04:27,5,Brown Marks,drop,Kaelon Black,RB,SF,To Waivers,Everyone is Dead,9,9,1,0,0,7.62,0,-0.0,42712
+55,2026-10-07 04:27,5,You Lil Nix Can See Me,add,Will Shipley,RB,Phi,Waiver,,5,5,1,0,0,7.8,0,0,41002
+55,2026-10-07 04:27,5,You Lil Nix Can See Me,drop,Browns,DEF,Cle,To Waivers,Everyone is Dead,7,7,1,1,6.0,0,-0.81,-0.0,100005
+56,2026-10-07 04:27,5,Giving Zay his Flowers,add,Tyreek Hill,WR,Mia,Waiver,,5,9,5,0,0,0.0,0,0,29399
+56,2026-10-07 04:27,5,Giving Zay his Flowers,drop,De'Zhaun Stribling,WR,SF,To Waivers,,,,0,0,0,0,0,-0.0,42655
+57,2026-10-07 04:27,5,Henry’s Chuba & Skatty’s Fatty,add,Drake Maye,QB,NE,Waiver,,5,14,10,6,134.44,0.0,32.5,32.5,40881
+57,2026-10-07 04:27,5,Henry’s Chuba & Skatty’s Fatty,drop,Marcus Mariota,QB,Was,To Waivers,,,,0,0,0,0,0,-0.0,28390
+58,2026-10-07 08:49,5,Everyone is Dead,add,Jacoby Brissett,QB,Bal,Free Agent,,5,6,2,2,31.7,0,-2.28,-2.28,29325
+58,2026-10-07 08:49,5,Everyone is Dead,drop,Dylan Sampson,RB,Cle,To Waivers,,,,0,0,0,0,0,-0.0,41907
+59,2026-10-07 08:51,5,Everyone is Dead,add,Cowboys,DEF,Dal,Free Agent,,5,5,1,1,2.0,0,-4.81,-4.81,100006
+59,2026-10-07 08:51,5,Everyone is Dead,drop,George Holani,RB,Sea,To Waivers,,,,0,0,0,0,0,-0.0,41344
+60,2026-10-07 14:41,5,Ken You Digg It?,add,Austin Ekeler,RB,Was,Free Agent,,,,0,0,0,0,0,0,30423
+60,2026-10-07 14:41,5,Ken You Digg It?,drop,Sam Darnold,QB,Sea,To Waivers,Burrows and Warrens,6,8,3,1,11.02,31.5,-5.97,-0.0,30973
+61,2026-10-07 16:47,5,Ken You Digg It?,add,Rashid Shaheed,WR,Sea,Free Agent,,,,0,0,0,0,0,0,34659
+61,2026-10-07 16:47,5,Ken You Digg It?,drop,Adonai Mitchell,WR,NYJ,To Waivers,,,,0,0,0,0,0,-0.0,40915
+62,2026-10-08 20:29,5,Olave To See It,add,Mike Gesicki,TE,Cin,Free Agent,,5,6,2,0,0,6.9,0,0,31012
+62,2026-10-08 20:29,5,Olave To See It,drop,Darren Waller,TE,Car,To Waivers,Everyone is Dead,6,6,1,0,0,0.0,0,-0.0,28592
+63,2026-10-08 23:56,5,Ken You Digg It?,add,Dallas Goedert,TE,Phi,Free Agent,,5,9,5,4,26.8,9.1,-1.8,-1.8,31019
+63,2026-10-08 23:56,5,Ken You Digg It?,drop,Austin Ekeler,RB,Was,To Waivers,You Lil Nix Can See Me,9,15,7,2,12.9,27.92,-7.28,-0.0,30423
+64,2026-10-09 09:31,5,Ken You Digg It?,add,Roman Wilson,WR,Pit,Free Agent,,5,5,1,0,0,0.0,0,0,40952
+64,2026-10-09 09:31,5,Ken You Digg It?,drop,Rashid Shaheed,WR,Sea,To Waivers,Everyone is Dead,7,7,1,0,0,1.74,0,-0.0,34659
+65,2026-10-09 11:43,5,Trash Cans,add,Pat Freiermuth,TE,Pit,Free Agent,,5,15,11,5,25.7,51.5,-10.05,-10.05,33443
+65,2026-10-09 11:43,5,Trash Cans,drop,Justin Herbert,QB,LAC,To Waivers,You Lil Nix Can See Me,13,15,3,1,32.58,27.4,15.59,-15.59,32676
+66,2026-10-09 16:20,5,Ken You Digg It?,add,Mike Washington Jr.,RB,LV,Free Agent,,5,5,1,0,0,1.5,0,0,42744
+66,2026-10-09 16:20,5,Ken You Digg It?,drop,Jonah Coleman,RB,Den,To Waivers,,,,0,0,0,0,0,-0.0,42730
+67,2026-10-11 01:59,5,Maybe F is for Fox,add,Commanders,DEF,Was,Free Agent,,5,6,2,2,10.0,0,-3.62,-3.62,100028
+67,2026-10-11 01:59,5,Maybe F is for Fox,drop,Bills,DEF,Buf,To Waivers,Brown Marks,9,14,6,6,47.0,0,6.14,-6.14,100002
+68,2026-10-11 12:30,5,Everyone is Dead,add,Tre' Harris,WR,LAC,Free Agent,,5,5,1,0,0,2.6,0,0,41840
+68,2026-10-11 12:30,5,Everyone is Dead,drop,Raheim Sanders,RB,Cle,To Waivers,Skoolisforfoolsloookaammeeee,15,15,1,1,11.2,0,1.11,-1.11,42139
+69,2026-10-13 09:57,6,Ken You Digg It?,drop,Bengals,DEF,Cin,To Waivers,Everyone is Dead,8,8,1,1,5.0,0,-1.81,-0.0,100004
+70,2026-10-13 23:41,6,Ken You Digg It?,drop,Roman Wilson,WR,Pit,To Waivers,,,,0,0,0,0,0,-0.0,40952
+71,2026-10-14 04:28,6,Olave To See It,add,Dameon Pierce,RB,Chi,Waiver,,6,6,1,1,13.0,0,2.91,2.91,34063
+71,2026-10-14 04:28,6,Olave To See It,drop,Jordyn Tyson,WR,NO,To Waivers,Ken You Digg It?,10,14,5,0,0,35.2,0,-0.0,42630
+72,2026-10-14 04:28,6,Skoolisforfoolsloookaammeeee,add,Kendre Miller,RB,Dal,Waiver,,6,11,6,1,8.0,4.3,-2.09,-2.09,40108
+72,2026-10-14 04:28,6,Skoolisforfoolsloookaammeeee,drop,Shedeur Sanders,QB,Cle,To Waivers,,,,0,0,0,0,0,-0.0,41930
+73,2026-10-14 04:28,6,Trash Cans,add,Kirk Cousins,QB,Min,Waiver,,6,6,1,1,18.52,0,1.53,1.53,25812
+73,2026-10-14 04:28,6,Trash Cans,drop,Tre Tucker,WR,LV,To Waivers,Giving Zay his Flowers,6,12,7,1,24.2,36.6,14.36,-14.36,40114
+74,2026-10-14 04:28,6,Burrows and Warrens,add,Dominic Zvada,K,NYG,Waiver,,,,0,0,0,0,0,0,43171
+74,2026-10-14 04:28,6,Burrows and Warrens,drop,Evan McPherson,K,Cin,To Waivers,Everyone is Dead,8,15,8,8,77.6,0,12.4,-12.4,33537
+75,2026-10-14 04:28,6,Everyone is Dead,add,Germie Bernard,WR,Pit,Waiver,,6,10,5,3,25.4,5.5,-4.12,-4.12,42669
+75,2026-10-14 04:28,6,Everyone is Dead,drop,Tre' Harris,WR,LAC,To Waivers,,,,0,0,0,0,0,-0.0,41840
+76,2026-10-14 04:28,6,Everyone is Dead,add,Darren Waller,TE,Car,Waiver,,6,6,1,0,0,0.0,0,0,28592
+76,2026-10-14 04:28,6,Everyone is Dead,drop,Cowboys,DEF,Dal,To Waivers,,,,0,0,0,0,0,-0.0,100006
+77,2026-10-14 04:28,6,Everyone is Dead,add,Eddy Pineiro,K,SF,Waiver,,6,7,2,2,5.3,0,-11.0,-11.0,31482
+77,2026-10-14 04:28,6,Everyone is Dead,drop,Jake Bates,K,Det,To Waivers,You Lil Nix Can See Me,7,9,3,3,30.8,0,6.35,-6.35,40835
+78,2026-10-14 08:52,6,Ken You Digg It?,add,Chiefs,DEF,KC,Free Agent,,6,11,6,6,55.0,0,14.14,14.14,100012
+79,2026-10-14 09:03,6,Ken You Digg It?,add,Aaron Rodgers,QB,Pit,Free Agent,,6,7,2,1,13.08,16.02,-3.91,-3.91,7200
+80,2026-10-14 09:06,6,Burrows and Warrens,add,Sam Darnold,QB,Sea,Free Agent,,6,8,3,1,11.02,31.5,-5.97,-5.97,30973
+80,2026-10-14 09:06,6,Burrows and Warrens,drop,Kalif Raymond,WR,Chi,To Waivers,,,,0,0,0,0,0,-0.0,29631
+81,2026-10-14 09:46,6,Ken You Digg It?,add,Ja'Kobi Lane,WR,Bal,Free Agent,,6,8,3,0,0,11.8,0,0,42702
+81,2026-10-14 09:46,6,Ken You Digg It?,drop,Mike Washington Jr.,RB,LV,To Waivers,Olave To See It,9,9,1,0,0,-0.3,0,-0.0,42744
+82,2026-10-14 12:00,6,Injured Reserve,add,Blake Grupe,K,LAR,Free Agent,,6,6,1,1,4.4,0,-3.75,-3.75,40296
+82,2026-10-14 12:00,6,Injured Reserve,drop,Harrison Mevis,K,LAR,To Waivers,,,,0,0,0,0,0,-0.0,41312
+83,2026-10-14 12:22,6,Everyone is Dead,add,Colts,DEF,Ind,Free Agent,,6,6,1,1,2.0,0,-4.81,-4.81,100011
+83,2026-10-14 12:22,6,Everyone is Dead,drop,Chris Rodriguez Jr.,RB,Jax,To Waivers,You Lil Nix Can See Me,10,15,6,3,29.1,2.0,-1.17,-0.0,40231
+84,2026-10-15 15:53,6,You Lil Nix Can See Me,add,Kimani Vidal,RB,LAC,Free Agent,,6,6,1,1,5.5,0,-4.59,-4.59,41052
+84,2026-10-15 15:53,6,You Lil Nix Can See Me,drop,Will Shipley,RB,Phi,To Waivers,Trash Cans,13,15,3,0,0,9.12,0,-0.0,41002
+85,2026-10-15 18:20,6,Trash Cans,add,Ty Johnson,RB,Buf,Free Agent,,6,6,1,0,0,3.7,0,0,32018
+85,2026-10-15 18:20,6,Trash Cans,drop,Quentin Johnston,WR,LAC,To Waivers,,,,0,0,0,0,0,-0.0,40051
+86,2026-10-16 01:00,6,Giving Zay his Flowers,add,Tyler Bass,K,Buf,Free Agent,,6,15,10,1,18.7,86.9,10.55,10.55,32858
+86,2026-10-16 01:00,6,Giving Zay his Flowers,drop,Tank Bigsby,RB,Phi,To Waivers,,,,0,0,0,0,0,-0.0,40095
+87,2026-10-16 20:16,6,Trash Cans,add,49ers,DEF,SF,Free Agent,,6,7,2,2,6.0,0,-7.62,-7.62,100025
+87,2026-10-16 20:16,6,Trash Cans,drop,Bears,DEF,Chi,To Waivers,Maybe F is for Fox,11,11,1,1,17.0,0,10.19,-10.19,100003
+88,2026-10-16 23:36,6,Burrows and Warrens,add,Andy Borregales,K,NE,Free Agent,,6,6,1,1,6.9,0,-1.25,-1.25,41980
+88,2026-10-16 23:36,6,Burrows and Warrens,drop,Dominic Zvada,K,NYG,To Waivers,Olave To See It,12,13,2,2,13.6,0,-2.7,-0.0,43171
+89,2026-10-18 15:16,6,Giving Zay his Flowers,add,Tre Tucker,WR,LV,Free Agent,,6,12,7,1,24.2,36.6,14.36,14.36,40114
+90,2026-10-20 10:58,7,Everyone is Dead,drop,Colts,DEF,Ind,To Waivers,Maybe F is for Fox,10,10,1,1,14.0,0,7.19,-7.19,100011
+91,2026-10-20 10:58,7,Everyone is Dead,drop,Makai Lemon,WR,Phi,To Waivers,Henry’s Chuba & Skatty’s Fatty,8,14,7,1,8.7,33.8,-1.14,-0.0,42642
+92,2026-10-21 04:31,7,Injured Reserve,add,Michael Penix Jr.,QB,Atl,Waiver,,7,10,4,0,0,44.34,0,0,40889
+92,2026-10-21 04:31,7,Injured Reserve,drop,Jalen Hurts,QB,Phi,To Waivers,,,,0,0,0,0,0,-0.0,32723
+93,2026-10-21 04:31,7,You Lil Nix Can See Me,add,Jake Bates,K,Det,Waiver,,7,9,3,3,30.8,0,6.35,6.35,40835
+93,2026-10-21 04:31,7,You Lil Nix Can See Me,drop,Kimani Vidal,RB,LAC,To Waivers,Everyone is Dead,8,9,2,0,0,10.06,0,-0.0,41052
+94,2026-10-21 04:31,7,Burrows and Warrens,add,Chase McLaughlin,K,TB,Waiver,,7,14,8,7,52.8,0.0,-4.25,-4.25,32417
+94,2026-10-21 04:31,7,Burrows and Warrens,drop,Andy Borregales,K,NE,To Waivers,,,,0,0,0,0,0,-0.0,41980
+95,2026-10-21 04:31,7,Everyone is Dead,add,Kendrick Bourne,WR,Ari,Waiver,,,,0,0,0,0,0,0,30551
+96,2026-10-21 04:31,7,Injured Reserve,add,Harrison Butker,K,KC,Waiver,,7,12,6,6,38.5,0,-10.4,-10.4,30346
+96,2026-10-21 04:31,7,Injured Reserve,drop,Blake Grupe,K,LAR,To Waivers,,,,0,0,0,0,0,-0.0,40296
+97,2026-10-21 04:31,7,Everyone is Dead,add,Rashid Shaheed,WR,Sea,Waiver,,7,7,1,0,0,1.74,0,0,34659
+98,2026-10-21 04:31,7,Everyone is Dead,add,Browns,DEF,Cle,Waiver,,7,7,1,1,6.0,0,-0.81,-0.81,100005
+98,2026-10-21 04:31,7,Everyone is Dead,drop,Darren Waller,TE,Car,To Waivers,Brown Marks,11,11,1,1,5.7,0,-1.45,-0.0,28592
+99,2026-10-21 09:00,7,Ken You Digg It?,drop,Kenyon Sadiq,TE,NYJ,To Waivers,,,,0,0,0,0,0,-0.0,42638
+100,2026-10-21 09:05,7,Ken You Digg It?,drop,Chris Godwin Jr.,WR,TB,To Waivers,Everyone is Dead,7,8,2,1,0.0,4.7,-9.84,-0.0,30197
+101,2026-10-21 09:05,7,Ken You Digg It?,add,Terrance Ferguson,TE,LAR,Free Agent,,7,10,4,0,0,0.0,0,0,41831
+102,2026-10-21 09:07,7,Ken You Digg It?,add,DeMario Douglas,WR,NE,Free Agent,,7,7,1,0,0,3.8,0,0,40222
+103,2026-10-21 09:19,7,Trash Cans,add,Omar Cooper Jr.,WR,NYJ,Free Agent,,7,15,9,5,31.7,3.4,-17.5,-17.5,42652
+103,2026-10-21 09:19,7,Trash Cans,drop,Terry McLaurin,WR,Was,To Waivers,,,,0,0,0,0,0,-0.0,31908
+104,2026-10-21 09:20,7,Trash Cans,add,Ryan Flournoy,WR,Dal,Free Agent,,9,12,4,2,17.7,6.3,-1.98,-1.98,41087
+104,2026-10-21 09:20,7,Trash Cans,drop,Jake Ferguson,TE,Dal,To Waivers,Maybe F is for Fox,8,15,8,2,9.1,0.0,-5.2,-0.0,34085
+105,2026-10-21 09:42,7,Everyone is Dead,add,Tyrone Tracy Jr.,RB,NYG,Free Agent,,7,7,1,0,0,9.26,0,0,41048
+105,2026-10-21 09:42,7,Everyone is Dead,drop,Jacoby Brissett,QB,Bal,To Waivers,Olave To See It,7,8,2,1,3.46,16.48,-13.53,-0.0,29325
+106,2026-10-21 17:28,7,Olave To See It,add,Matt Gay,K,LV,Free Agent,,7,9,3,3,26.6,0,2.15,2.15,31977
+106,2026-10-21 17:28,7,Olave To See It,drop,Nick Folk,K,Atl,To Waivers,,,,0,0,0,0,0,-0.0,8432
+107,2026-10-21 22:55,7,Olave To See It,add,Tyler Higbee,TE,LAR,Free Agent,,7,7,1,0,0,2.4,0,0,29344
+107,2026-10-21 22:55,7,Olave To See It,drop,Mike Gesicki,TE,Cin,To Waivers,Everyone is Dead,8,12,5,1,1.4,29.5,-5.75,-0.0,31012
+108,2026-10-22 11:47,7,Trash Cans,add,Roschon Johnson,RB,Chi,Free Agent,,7,7,1,0,0,1.3,0,0,40162
+108,2026-10-22 11:47,7,Trash Cans,drop,Ty Johnson,RB,Buf,To Waivers,Giving Zay his Flowers,13,15,3,1,2.2,4.0,-7.89,-0.0,32018
+109,2026-10-22 11:51,7,Trash Cans,add,Bam Knight,RB,Ari,Free Agent,,10,12,3,0,0,12.3,0,0,34357
+109,2026-10-22 11:51,7,Trash Cans,drop,Ryan Flournoy,WR,Dal,To Waivers,,,,0,0,0,0,0,-0.0,41087
+110,2026-10-22 11:52,7,Henry’s Chuba & Skatty’s Fatty,add,Chris Boswell,K,Pit,Free Agent,,7,7,1,0,0,12.4,0,0,28188
+110,2026-10-22 11:52,7,Henry’s Chuba & Skatty’s Fatty,drop,Malik Willis,QB,Mia,To Waivers,Olave To See It,8,9,2,1,3.82,14.64,-13.17,-0.0,34042
+111,2026-10-22 17:46,7,Maybe F is for Fox,add,Jets,DEF,NYJ,Free Agent,,7,9,3,3,1.0,0,-19.43,-19.43,100020
+111,2026-10-22 17:46,7,Maybe F is for Fox,drop,Commanders,DEF,Was,To Waivers,You Lil Nix Can See Me,8,8,1,1,14.0,0,7.19,-7.19,100028
+112,2026-10-22 17:46,7,Maybe F is for Fox,add,Baker Mayfield,QB,TB,Free Agent,,7,15,9,1,6.66,94.6,-10.33,-10.33,30971
+112,2026-10-22 17:46,7,Maybe F is for Fox,drop,Jaylen Wright,RB,Mia,To Waivers,Skoolisforfoolsloookaammeeee,14,15,2,1,13.2,3.6,3.11,-3.11,41010
+113,2026-10-22 18:01,7,Brown Marks,add,Darnell Washington,TE,Pit,Free Agent,,7,10,4,2,7.9,10.9,-6.4,-6.4,40094
+113,2026-10-22 18:01,7,Brown Marks,drop,Pat Bryant,WR,Den,To Waivers,Trash Cans,11,15,5,2,33.8,38.4,14.12,-14.12,41860
+114,2026-10-22 18:03,7,Brown Marks,add,Pierre Strong,RB,Pit,Free Agent,,7,10,4,0,0,4.5,0,0,34083
+114,2026-10-22 18:03,7,Brown Marks,drop,MarShawn Lloyd,RB,GB,To Waivers,,,,0,0,0,0,0,-0.0,40971
+115,2026-10-22 18:07,7,Brown Marks,add,Samaje Perine,RB,Cin,Free Agent,,7,14,8,1,7.6,46.12,-2.49,-2.49,30227
+116,2026-10-24 03:51,7,Everyone is Dead,add,Chris Godwin Jr.,WR,TB,Waiver,,7,8,2,1,0.0,4.7,-9.84,-9.84,30197
+116,2026-10-24 03:51,7,Everyone is Dead,drop,Kendrick Bourne,WR,Ari,To Waivers,Trash Cans,8,8,1,1,3.4,0,-6.44,-0.0,30551
+117,2026-10-24 09:53,7,Trash Cans,add,Jaylin Noel,WR,Hou,Free Agent,,7,7,1,0,0,1.34,0,0,41885
+117,2026-10-24 09:53,7,Trash Cans,drop,Kirk Cousins,QB,Min,To Waivers,Burrows and Warrens,9,15,7,0,0,89.66,0,-0.0,25812
+118,2026-10-24 15:57,7,Everyone is Dead,add,Geno Smith,QB,NYJ,Free Agent,,7,7,1,1,23.48,0,6.49,6.49,26662
+118,2026-10-24 15:57,7,Everyone is Dead,drop,Davante Adams,WR,LAR,To Waivers,Olave To See It,9,15,7,0,0,0.0,0,-0.0,27581
+119,2026-10-25 02:44,7,Olave To See It,add,Jacoby Brissett,QB,Bal,Free Agent,,7,8,2,1,3.46,16.48,-13.53,-13.53,29325
+119,2026-10-25 02:44,7,Olave To See It,drop,Dameon Pierce,RB,Chi,To Waivers,,,,0,0,0,0,0,-0.0,34063
+120,2026-10-25 09:31,7,Trash Cans,add,Darius Cooper,WR,Phi,Free Agent,,7,7,1,0,0,2.2,0,0,42464
+120,2026-10-25 09:31,7,Trash Cans,drop,Bam Knight,RB,Ari,To Waivers,,,,0,0,0,0,0,-0.0,34357
+121,2026-10-25 11:09,7,You Lil Nix Can See Me,add,Justice Hill,RB,Bal,Free Agent,,7,7,1,1,4.8,0,-5.29,-5.29,31945
+121,2026-10-25 11:09,7,You Lil Nix Can See Me,drop,Cam Little,K,Jax,To Waivers,Ken You Digg It?,8,8,1,1,6.0,0,-2.15,-0.0,41062
+122,2026-10-28 04:35,8,Ken You Digg It?,add,Jonah Coleman,RB,Den,Waiver,,8,14,7,5,87.1,18.4,36.65,36.65,42730
+122,2026-10-28 04:35,8,Ken You Digg It?,drop,DeMario Douglas,WR,NE,To Waivers,Trash Cans,8,15,8,5,33.3,18.6,-15.9,-0.0,40222
+123,2026-10-28 04:35,8,Henry’s Chuba & Skatty’s Fatty,add,Makai Lemon,WR,Phi,Waiver,,8,14,7,1,8.7,33.8,-1.14,-1.14,42642
+123,2026-10-28 04:35,8,Henry’s Chuba & Skatty’s Fatty,drop,Chris Boswell,K,Pit,To Waivers,Brown Marks,10,14,5,5,48.5,0,7.75,-7.75,28188
+124,2026-10-28 04:35,8,Trash Cans,add,Dameon Pierce,RB,Chi,Waiver,,,,0,0,0,0,0,0,34063
+124,2026-10-28 04:35,8,Trash Cans,drop,Roschon Johnson,RB,Chi,To Waivers,,,,0,0,0,0,0,-0.0,40162
+125,2026-10-28 04:35,8,Everyone is Dead,add,Bengals,DEF,Cin,Waiver,,8,8,1,1,5.0,0,-1.81,-1.81,100004
+125,2026-10-28 04:35,8,Everyone is Dead,drop,Browns,DEF,Cle,To Waivers,Ken You Digg It?,14,14,1,1,8.0,0,1.19,-1.19,100005
+126,2026-10-28 04:35,8,Ken You Digg It?,add,Cam Little,K,Jax,Waiver,,8,8,1,1,6.0,0,-2.15,-2.15,41062
+126,2026-10-28 04:35,8,Ken You Digg It?,drop,Aaron Rodgers,QB,Pit,To Waivers,,,,0,0,0,0,0,-0.0,7200
+127,2026-10-28 04:35,8,Everyone is Dead,add,Evan McPherson,K,Cin,Waiver,,8,15,8,8,77.6,0,12.4,12.4,33537
+127,2026-10-28 04:35,8,Everyone is Dead,drop,Eddy Pineiro,K,SF,To Waivers,Maybe F is for Fox,10,15,6,6,47.0,0,-1.9,-0.0,31482
+128,2026-10-28 04:35,8,Ken You Digg It?,add,Chig Okonkwo,TE,Was,Waiver,,8,14,7,5,22.7,10.9,-13.05,-13.05,34099
+128,2026-10-28 04:35,8,Ken You Digg It?,drop,Juwan Johnson,TE,NO,To Waivers,,,,0,0,0,0,0,-0.0,33113
+129,2026-10-28 04:35,8,Everyone is Dead,add,Bam Knight,RB,Ari,Waiver,,,,0,0,0,0,0,0,34357
+129,2026-10-28 04:35,8,Everyone is Dead,drop,Rashid Shaheed,WR,Sea,To Waivers,,,,0,0,0,0,0,-0.0,34659
+130,2026-10-28 04:35,8,Everyone is Dead,add,Dylan Sampson,RB,Cle,Waiver,,8,15,8,4,35.78,22.2,-4.58,-4.58,41907
+130,2026-10-28 04:35,8,Everyone is Dead,drop,Tyrone Tracy Jr.,RB,NYG,To Waivers,,,,0,0,0,0,0,-0.0,41048
+131,2026-10-28 08:10,8,Trash Cans,add,Bears,DEF,Chi,Free Agent,,8,9,2,2,24.0,0,10.38,10.38,100003
+131,2026-10-28 08:10,8,Trash Cans,drop,49ers,DEF,SF,To Waivers,Burrows and Warrens,11,15,5,5,61.0,0,26.95,-26.95,100025
+132,2026-10-28 13:00,8,Olave To See It,add,Ryan Flournoy,WR,Dal,Free Agent,,,,0,0,0,0,0,0,41087
+132,2026-10-28 13:00,8,Olave To See It,drop,Tyler Higbee,TE,LAR,To Waivers,Everyone is Dead,14,15,2,1,5.2,0.9,-1.95,-0.0,29344
+133,2026-10-28 14:06,8,You Lil Nix Can See Me,add,Commanders,DEF,Was,Free Agent,,8,8,1,1,14.0,0,7.19,7.19,100028
+133,2026-10-28 14:06,8,You Lil Nix Can See Me,drop,Justice Hill,RB,Bal,To Waivers,Giving Zay his Flowers,10,15,6,4,44.4,13.5,4.04,-4.04,31945
+134,2026-10-28 17:08,8,Trash Cans,add,Kendrick Bourne,WR,Ari,Free Agent,,8,8,1,1,3.4,0,-6.44,-6.44,30551
+134,2026-10-28 17:08,8,Trash Cans,drop,Jaylin Noel,WR,Hou,To Waivers,,,,0,0,0,0,0,-0.0,41885
+135,2026-10-28 17:13,8,Trash Cans,add,Jaydon Blue,RB,NO,Free Agent,,8,8,1,0,0,4.28,0,0,41935
+135,2026-10-28 17:13,8,Trash Cans,drop,Dameon Pierce,RB,Chi,To Waivers,,,,0,0,0,0,0,-0.0,34063
+136,2026-10-28 17:14,8,Trash Cans,add,Elijah Mitchell,RB,Phi,Free Agent,,9,9,1,0,0,4.1,0,0,33582
+136,2026-10-28 17:14,8,Trash Cans,drop,Darius Cooper,WR,Phi,To Waivers,,,,0,0,0,0,0,-0.0,42464
+137,2026-10-29 19:13,8,Maybe F is for Fox,add,Jake Ferguson,TE,Dal,Free Agent,,8,15,8,2,9.1,0.0,-5.2,-5.2,34085
+137,2026-10-29 19:13,8,Maybe F is for Fox,drop,Dontayvion Wicks,WR,Phi,To Waivers,,,,0,0,0,0,0,-0.0,40201
+138,2026-10-30 15:39,8,Everyone is Dead,add,Mike Gesicki,TE,Cin,Free Agent,,8,12,5,1,1.4,29.5,-5.75,-5.75,31012
+138,2026-10-30 15:39,8,Everyone is Dead,drop,Geno Smith,QB,NYJ,To Waivers,,,,0,0,0,0,0,-0.0,26662
+139,2026-10-30 20:51,8,Everyone is Dead,add,Kimani Vidal,RB,LAC,Free Agent,,8,9,2,0,0,10.06,0,0,41052
+139,2026-10-30 20:51,8,Everyone is Dead,drop,Bam Knight,RB,Ari,To Waivers,Trash Cans,10,12,3,0,0,12.3,0,-0.0,34357
+140,2026-10-31 16:40,8,Trash Cans,add,DeMario Douglas,WR,NE,Free Agent,,8,15,8,5,33.3,18.6,-15.9,-15.9,40222
+140,2026-10-31 16:40,8,Trash Cans,drop,Elijah Mitchell,RB,Phi,To Waivers,,,,0,0,0,0,0,-0.0,33582
+141,2026-11-01 12:00,8,Olave To See It,add,Malik Willis,QB,Mia,Free Agent,,8,9,2,1,3.82,14.64,-13.17,-13.17,34042
+141,2026-11-01 12:00,8,Olave To See It,drop,Ryan Flournoy,WR,Dal,To Waivers,Trash Cans,9,12,4,2,17.7,6.3,-1.98,-0.0,41087
+142,2026-11-04 00:43,9,Olave To See It,drop,Jacoby Brissett,QB,Bal,To Waivers,,,,0,0,0,0,0,-0.0,29325
+143,2026-11-04 04:37,9,Olave To See It,add,Mike Washington Jr.,RB,LV,Waiver,,9,9,1,0,0,-0.3,0,0,42744
+143,2026-11-04 04:37,9,Olave To See It,drop,Bryce Young,QB,Car,To Waivers,,,,0,0,0,0,0,-0.0,40029
+144,2026-11-04 04:37,9,Ken You Digg It?,add,Adonai Mitchell,WR,NYJ,Waiver,,9,14,6,3,11.4,20.6,-18.12,-18.12,40915
+144,2026-11-04 04:37,9,Ken You Digg It?,drop,Ja'Kobi Lane,WR,Bal,To Waivers,,,,0,0,0,0,0,-0.0,42702
+145,2026-11-04 04:37,9,Everyone is Dead,add,Devin Singletary,RB,NYG,Waiver,,9,10,2,1,4.9,0.74,-5.19,-5.19,31906
+145,2026-11-04 04:37,9,Everyone is Dead,drop,Bengals,DEF,Cin,To Waivers,Giving Zay his Flowers,10,15,6,6,35.0,0,-5.86,-0.0,100004
+146,2026-11-04 04:37,9,Ken You Digg It?,add,Treylon Burks,WR,Was,Waiver,,,,0,0,0,0,0,0,33973
+146,2026-11-04 04:37,9,Ken You Digg It?,drop,Cam Little,K,Jax,To Waivers,You Lil Nix Can See Me,10,15,6,6,73.2,0,24.3,-24.3,41062
+147,2026-11-04 04:37,9,Everyone is Dead,add,Rashid Shaheed,WR,Sea,Waiver,,9,10,2,0,0,2.8,0,0,34659
+147,2026-11-04 04:37,9,Everyone is Dead,drop,Chris Godwin Jr.,WR,TB,To Waivers,,,,0,0,0,0,0,-0.0,30197
+148,2026-11-04 04:37,9,Everyone is Dead,add,Daniel Jones,QB,Atl,Waiver,,,,0,0,0,0,0,0,31838
+148,2026-11-04 04:37,9,Everyone is Dead,drop,Emanuel Wilson,RB,Sea,To Waivers,Olave To See It,14,15,2,1,7.2,10.1,-2.89,-0.0,40707
+149,2026-11-04 04:37,9,Everyone is Dead,add,Kaelon Black,RB,SF,Waiver,,9,9,1,0,0,7.62,0,0,42712
+149,2026-11-04 04:37,9,Everyone is Dead,drop,Lamar Jackson,QB,Bal,To Waivers,,,,0,0,0,0,0,-0.0,31002
+150,2026-11-04 09:15,9,Ken You Digg It?,add,Malachi Fields,WR,NYG,Free Agent,,9,9,1,0,0,5.5,0,0,42696
+150,2026-11-04 09:15,9,Ken You Digg It?,drop,Treylon Burks,WR,Was,To Waivers,,,,0,0,0,0,0,-0.0,33973
+151,2026-11-04 10:35,9,Trash Cans,add,Ryan Flournoy,WR,Dal,Free Agent,,9,12,4,2,17.7,6.3,-1.98,-1.98,41087
+151,2026-11-04 10:35,9,Trash Cans,drop,Kendrick Bourne,WR,Ari,To Waivers,,,,0,0,0,0,0,-0.0,30551
+152,2026-11-04 11:46,9,Olave To See It,add,Davante Adams,WR,LAR,Free Agent,,9,15,7,0,0,0.0,0,0,27581
+152,2026-11-04 11:46,9,Olave To See It,drop,Devaughn Vele,WR,NO,To Waivers,Skoolisforfoolsloookaammeeee,10,11,2,0,0,13.5,0,-0.0,41097
+153,2026-11-04 11:48,9,Olave To See It,add,Jordyn Tyson,WR,NO,Free Agent,,,,0,0,0,0,0,0,42630
+154,2026-11-04 11:50,9,Olave To See It,add,Seth McGowan,RB,Ind,Free Agent,,,,0,0,0,0,0,0,42859
+154,2026-11-04 11:50,9,Olave To See It,drop,Jordyn Tyson,WR,NO,To Free Agent,Ken You Digg It?,10,14,5,0,0,35.2,0,-0.0,42630
+155,2026-11-04 11:57,9,Olave To See It,add,Chris Rodriguez Jr.,RB,Jax,Free Agent,,,,0,0,0,0,0,0,40231
+155,2026-11-04 11:57,9,Olave To See It,drop,Seth McGowan,RB,Ind,To Free Agent,Everyone is Dead,11,11,1,1,3.64,0,-6.45,-0.0,42859
+156,2026-11-04 19:32,9,You Lil Nix Can See Me,add,Austin Ekeler,RB,Was,Free Agent,,9,15,7,2,12.9,27.92,-7.28,-7.28,30423
+156,2026-11-04 19:32,9,You Lil Nix Can See Me,drop,Commanders,DEF,Was,To Waivers,Trash Cans,10,10,1,1,5.0,0,-1.81,-0.0,100028
+157,2026-11-04 22:17,9,Burrows and Warrens,drop,Sam Darnold,QB,Sea,To Waivers,Olave To See It,9,11,3,0,0,0.0,0,-0.0,30973
+158,2026-11-05 13:50,9,Brown Marks,add,Wil Lutz,K,Den,Free Agent,,9,9,1,1,9.4,0,1.25,1.25,29754
+158,2026-11-05 13:50,9,Brown Marks,drop,Tyler Loop,K,Bal,To Waivers,,,,0,0,0,0,0,-0.0,41988
+159,2026-11-05 13:51,9,Brown Marks,add,Bills,DEF,Buf,Free Agent,,9,14,6,6,47.0,0,6.14,6.14,100002
+159,2026-11-05 13:51,9,Brown Marks,drop,Ravens,DEF,Bal,To Waivers,Everyone is Dead,10,10,1,1,2.0,0,-4.81,-0.0,100033
+160,2026-11-05 14:39,9,Everyone is Dead,add,Drew Lock,QB,Sea,Free Agent,,,,0,0,0,0,0,0,31874
+160,2026-11-05 14:39,9,Everyone is Dead,drop,Daniel Jones,QB,Atl,To Waivers,,,,0,0,0,0,0,-0.0,31838
+161,2026-11-05 15:32,9,Skoolisforfoolsloookaammeeee,add,Lions,DEF,Det,Free Agent,,9,9,1,1,10.0,0,3.19,3.19,100008
+161,2026-11-05 15:32,9,Skoolisforfoolsloookaammeeee,drop,Marvin Harrison Jr.,WR,Hou,To Waivers,,,,0,0,0,0,0,-0.0,40893
+162,2026-11-05 15:33,9,Skoolisforfoolsloookaammeeee,add,Shedeur Sanders,QB,Cle,Free Agent,,9,15,7,4,64.76,0.0,-3.2,-3.2,41930
+162,2026-11-05 15:33,9,Skoolisforfoolsloookaammeeee,drop,C.J. Stroud,QB,Hou,To Waivers,Everyone is Dead,9,15,7,7,134.78,0,15.85,-15.85,40030
+163,2026-11-05 19:20,9,Burrows and Warrens,add,Kirk Cousins,QB,Min,Free Agent,,9,15,7,0,0,89.66,0,0,25812
+164,2026-11-05 19:52,9,Olave To See It,add,Juwan Johnson,TE,NO,Free Agent,,,,0,0,0,0,0,0,33113
+164,2026-11-05 19:52,9,Olave To See It,drop,Chris Rodriguez Jr.,RB,Jax,To Waivers,You Lil Nix Can See Me,10,15,6,3,29.1,2.0,-1.17,-0.0,40231
+165,2026-11-06 03:58,9,Trash Cans,add,Elijah Mitchell,RB,Phi,Free Agent,,9,9,1,0,0,4.1,0,0,33582
+165,2026-11-06 03:58,9,Trash Cans,drop,Jaydon Blue,RB,NO,To Waivers,,,,0,0,0,0,0,-0.0,41935
+166,2026-11-07 04:02,9,Olave To See It,add,Sam Darnold,QB,Sea,Waiver,,9,11,3,0,0,0.0,0,0,30973
+166,2026-11-07 04:02,9,Olave To See It,drop,Juwan Johnson,TE,NO,To Waivers,,,,0,0,0,0,0,-0.0,33113
+167,2026-11-08 13:26,9,Everyone is Dead,add,C.J. Stroud,QB,Hou,Free Agent,,9,15,7,7,134.78,0,15.85,15.85,40030
+167,2026-11-08 13:26,9,Everyone is Dead,drop,Drew Lock,QB,Sea,To Waivers,,,,0,0,0,0,0,-0.0,31874
+168,2026-11-11 04:44,10,Skoolisforfoolsloookaammeeee,add,Devaughn Vele,WR,NO,Waiver,,10,11,2,0,0,13.5,0,0,41097
+168,2026-11-11 04:44,10,Skoolisforfoolsloookaammeeee,drop,Lions,DEF,Det,To Waivers,Everyone is Dead,11,15,5,1,6.0,37.0,-0.81,-0.0,100008
+169,2026-11-11 04:44,10,You Lil Nix Can See Me,add,Cam Little,K,Jax,Waiver,,10,15,6,6,73.2,0,24.3,24.3,41062
+169,2026-11-11 04:44,10,You Lil Nix Can See Me,drop,Jake Bates,K,Det,To Waivers,Henry’s Chuba & Skatty’s Fatty,11,14,4,3,27.8,8.1,3.35,-3.35,40835
+170,2026-11-11 04:44,10,Henry’s Chuba & Skatty’s Fatty,add,Packers,DEF,GB,Waiver,,10,10,1,1,4.0,0,-2.81,-2.81,100009
+170,2026-11-11 04:44,10,Henry’s Chuba & Skatty’s Fatty,drop,Tyjae Spears,RB,Ten,To Waivers,,,,0,0,0,0,0,-0.0,40119
+171,2026-11-11 04:44,10,Everyone is Dead,add,Corey Kiner,RB,NE,Waiver,,10,10,1,1,4.32,0,-5.77,-5.77,42386
+171,2026-11-11 04:44,10,Everyone is Dead,drop,Kimani Vidal,RB,LAC,To Waivers,Maybe F is for Fox,12,14,3,1,5.4,0.0,-4.69,-0.0,41052
+172,2026-11-11 04:44,10,You Lil Nix Can See Me,add,Chris Rodriguez Jr.,RB,Jax,Waiver,,10,15,6,3,29.1,2.0,-1.17,-1.17,40231
+172,2026-11-11 04:44,10,You Lil Nix Can See Me,drop,TreVeyon Henderson,RB,NE,To Waivers,,,,0,0,0,0,0,-0.0,41823
+173,2026-11-11 04:44,10,Everyone is Dead,add,Ravens,DEF,Bal,Waiver,,10,10,1,1,2.0,0,-4.81,-4.81,100033
+173,2026-11-11 04:44,10,Everyone is Dead,drop,Seahawks,DEF,Sea,To Waivers,Burrows and Warrens,10,10,1,1,10.0,0,3.19,-3.19,100026
+174,2026-11-11 04:55,10,Everyone is Dead,add,Audric Estime,RB,NO,Free Agent,,10,10,1,0,0,1.6,0,0,41019
+174,2026-11-11 04:55,10,Everyone is Dead,drop,Kaelon Black,RB,SF,To Waivers,Olave To See It,10,15,6,0,0,41.4,0,-0.0,42712
+175,2026-11-11 08:19,10,Burrows and Warrens,add,Andre Szmyt,K,Cle,Free Agent,,10,10,1,1,10.5,0,2.35,2.35,40496
+175,2026-11-11 08:19,10,Burrows and Warrens,drop,Michael Wilson,WR,Ari,To Waivers,,,,0,0,0,0,0,-0.0,40121
+176,2026-11-11 10:33,10,Ken You Digg It?,add,Jordyn Tyson,WR,NO,Free Agent,,10,14,5,0,0,35.2,0,0,42630
+176,2026-11-11 10:33,10,Ken You Digg It?,drop,Dallas Goedert,TE,Phi,To Waivers,Olave To See It,11,12,2,1,4.3,1.4,-2.85,-0.0,31019
+177,2026-11-11 12:21,10,Trash Cans,add,Tutu Atwell,WR,LAR,Free Agent,,10,10,1,0,0,3.6,0,0,33445
+177,2026-11-11 12:21,10,Trash Cans,drop,RJ Harvey,RB,Den,To Waivers,Everyone is Dead,12,13,2,0,0,15.1,0,-0.0,41845
+178,2026-11-11 12:23,10,Trash Cans,add,Bam Knight,RB,Ari,Free Agent,,10,12,3,0,0,12.3,0,0,34357
+178,2026-11-11 12:23,10,Trash Cans,drop,Elijah Mitchell,RB,Phi,To Waivers,,,,0,0,0,0,0,-0.0,33582
+179,2026-11-11 12:24,10,Trash Cans,add,Commanders,DEF,Was,Free Agent,,10,10,1,1,5.0,0,-1.81,-1.81,100028
+179,2026-11-11 12:24,10,Trash Cans,drop,Bears,DEF,Chi,To Waivers,Maybe F is for Fox,11,11,1,1,17.0,0,10.19,-10.19,100003
+180,2026-11-11 16:51,10,Olave To See It,add,Tank Dell,WR,Hou,Free Agent,,10,10,1,0,0,3.6,0,0,40097
+180,2026-11-11 16:51,10,Olave To See It,drop,Malik Willis,QB,Mia,To Waivers,,,,0,0,0,0,0,-0.0,34042
+181,2026-11-12 09:33,10,Ken You Digg It?,add,Buccaneers,DEF,TB,Free Agent,,10,13,4,2,10.0,0.0,-3.62,-3.62,100027
+181,2026-11-12 09:33,10,Ken You Digg It?,drop,Malachi Fields,WR,NYG,To Waivers,Brown Marks,13,14,2,0,0,3.4,0,-0.0,42696
+182,2026-11-12 14:36,10,Maybe F is for Fox,add,Eddy Pineiro,K,SF,Free Agent,,10,15,6,6,47.0,0,-1.9,-1.9,31482
+182,2026-11-12 14:36,10,Maybe F is for Fox,drop,Cairo Santos,K,Chi,To Waivers,Olave To See It,11,11,1,1,7.6,0,-0.55,-0.0,28227
+183,2026-11-12 14:36,10,Maybe F is for Fox,add,Colts,DEF,Ind,Free Agent,,10,10,1,1,14.0,0,7.19,7.19,100011
+183,2026-11-12 14:36,10,Maybe F is for Fox,drop,Jets,DEF,NYJ,To Waivers,Everyone is Dead,15,15,1,1,13.0,0,6.19,-6.19,100020
+184,2026-11-12 21:35,10,Brown Marks,add,Chris Boswell,K,Pit,Free Agent,,10,14,5,5,48.5,0,7.75,7.75,28188
+184,2026-11-12 21:35,10,Brown Marks,drop,Wil Lutz,K,Den,To Waivers,Injured Reserve,13,14,2,2,27.2,0,10.9,-10.9,29754
+185,2026-11-14 00:21,10,Olave To See It,add,Chad Ryland,K,Ari,Free Agent,,,,0,0,0,0,0,0,40159
+185,2026-11-14 00:21,10,Olave To See It,drop,Matt Gay,K,LV,To Waivers,,,,0,0,0,0,0,-0.0,31977
+186,2026-11-14 00:44,10,Olave To See It,add,Charlie Smyth,K,NO,Free Agent,,10,10,1,1,7.5,0,-0.65,-0.65,40873
+186,2026-11-14 00:44,10,Olave To See It,drop,Chad Ryland,K,Ari,To Free Agent,,,,0,0,0,0,0,-0.0,40159
+187,2026-11-14 04:07,10,Olave To See It,add,Kaelon Black,RB,SF,Waiver,,10,15,6,0,0,41.4,0,0,42712
+187,2026-11-14 04:07,10,Olave To See It,drop,Mike Washington Jr.,RB,LV,To Waivers,Everyone is Dead,11,11,1,1,4.2,0,-5.89,-0.0,42744
+188,2026-11-14 10:53,10,Burrows and Warrens,add,Seahawks,DEF,Sea,Free Agent,,10,10,1,1,10.0,0,3.19,3.19,100026
+188,2026-11-14 10:53,10,Burrows and Warrens,drop,Patriots,DEF,NE,To Waivers,Maybe F is for Fox,12,13,2,2,18.0,0,4.38,-4.38,100017
+189,2026-11-15 12:01,10,Giving Zay his Flowers,add,Bengals,DEF,Cin,Free Agent,,10,15,6,6,35.0,0,-5.86,-5.86,100004
+189,2026-11-15 12:01,10,Giving Zay his Flowers,drop,Eagles,DEF,Phi,To Waivers,Skoolisforfoolsloookaammeeee,14,14,1,1,4.0,0,-2.81,-0.0,100021
+190,2026-11-15 12:02,10,Giving Zay his Flowers,add,Justice Hill,RB,Bal,Free Agent,,10,15,6,4,44.4,13.5,4.04,4.04,31945
+190,2026-11-15 12:02,10,Giving Zay his Flowers,drop,Tyreek Hill,WR,Mia,To Waivers,,,,0,0,0,0,0,-0.0,29399
+191,2026-11-17 12:35,11,Burrows and Warrens,drop,Andre Szmyt,K,Cle,To Waivers,,,,0,0,0,0,0,-0.0,40496
+192,2026-11-18 04:49,11,Maybe F is for Fox,add,Bears,DEF,Chi,Waiver,,11,11,1,1,17.0,0,10.19,10.19,100003
+192,2026-11-18 04:49,11,Maybe F is for Fox,drop,Colts,DEF,Ind,To Waivers,,,,0,0,0,0,0,-0.0,100011
+193,2026-11-18 04:49,11,Brown Marks,add,Elic Ayomanor,WR,Ten,Waiver,,11,14,4,0,0,29.3,0,0,41904
+193,2026-11-18 04:49,11,Brown Marks,drop,Pierre Strong,RB,Pit,To Waivers,,,,0,0,0,0,0,-0.0,34083
+194,2026-11-18 04:49,11,Burrows and Warrens,add,49ers,DEF,SF,Waiver,,11,15,5,5,61.0,0,26.95,26.95,100025
+194,2026-11-18 04:49,11,Burrows and Warrens,drop,Seahawks,DEF,Sea,To Waivers,Trash Cans,12,15,4,4,43.0,0,15.76,-15.76,100026
+195,2026-11-18 04:49,11,Injured Reserve,add,Cam Ward,QB,Ten,Waiver,,11,14,4,1,22.22,72.06,5.23,5.23,41786
+195,2026-11-18 04:49,11,Injured Reserve,drop,Michael Penix Jr.,QB,Atl,To Waivers,,,,0,0,0,0,0,-0.0,40889
+196,2026-11-18 04:49,11,Henry’s Chuba & Skatty’s Fatty,add,Jake Bates,K,Det,Waiver,,11,14,4,3,27.8,8.1,3.35,3.35,40835
+196,2026-11-18 04:49,11,Henry’s Chuba & Skatty’s Fatty,drop,Packers,DEF,GB,To Waivers,Everyone is Dead,13,13,1,1,11.0,0,4.19,-4.19,100009
+197,2026-11-18 04:49,11,Everyone is Dead,add,Kimani Vidal,RB,LAC,Waiver,,,,0,0,0,0,0,0,41052
+197,2026-11-18 04:49,11,Everyone is Dead,drop,Corey Kiner,RB,NE,To Waivers,,,,0,0,0,0,0,-0.0,42386
+198,2026-11-18 04:49,11,Olave To See It,add,Dallas Goedert,TE,Phi,Waiver,,11,12,2,1,4.3,1.4,-2.85,-2.85,31019
+198,2026-11-18 04:49,11,Olave To See It,drop,Charlie Smyth,K,NO,To Waivers,,,,0,0,0,0,0,-0.0,40873
+199,2026-11-18 04:49,11,Brown Marks,add,Xavier Hutchinson,WR,Hou,Waiver,,11,14,4,1,2.3,25.6,-7.54,-7.54,40232
+199,2026-11-18 04:49,11,Brown Marks,drop,Keon Coleman,WR,Buf,To Waivers,,,,0,0,0,0,0,-0.0,40911
+200,2026-11-18 04:49,11,Everyone is Dead,add,Seth McGowan,RB,Ind,Waiver,,11,11,1,1,3.64,0,-6.45,-6.45,42859
+200,2026-11-18 04:49,11,Everyone is Dead,drop,Devin Singletary,RB,NYG,To Waivers,Skoolisforfoolsloookaammeeee,13,13,1,0,0,10.2,0,-0.0,31906
+201,2026-11-18 04:49,11,Everyone is Dead,add,Tre' Harris,WR,LAC,Waiver,,11,11,1,0,0,3.8,0,0,41840
+201,2026-11-18 04:49,11,Everyone is Dead,drop,Audric Estime,RB,NO,To Waivers,Injured Reserve,14,14,1,1,2.06,0,-8.03,-0.0,41019
+202,2026-11-18 04:49,11,Everyone is Dead,add,Lions,DEF,Det,Waiver,,11,15,5,1,6.0,37.0,-0.81,-0.81,100008
+202,2026-11-18 04:49,11,Everyone is Dead,drop,Ravens,DEF,Bal,To Waivers,,,,0,0,0,0,0,-0.0,100033
+203,2026-11-18 09:38,11,Everyone is Dead,add,Tyjae Spears,RB,Ten,Free Agent,,,,0,0,0,0,0,0,40119
+203,2026-11-18 09:38,11,Everyone is Dead,drop,Rashid Shaheed,WR,Sea,To Waivers,,,,0,0,0,0,0,-0.0,34659
+204,2026-11-18 09:38,11,Everyone is Dead,add,Chimere Dike,WR,Ten,Free Agent,,11,15,5,1,12.84,8.72,3.0,3.0,41903
+204,2026-11-18 09:38,11,Everyone is Dead,drop,Germie Bernard,WR,Pit,To Waivers,,,,0,0,0,0,0,-0.0,42669
+205,2026-11-18 12:23,11,Brown Marks,add,Darren Waller,TE,Car,Free Agent,,11,11,1,1,5.7,0,-1.45,-1.45,28592
+205,2026-11-18 12:23,11,Brown Marks,drop,Darnell Washington,TE,Pit,To Waivers,,,,0,0,0,0,0,-0.0,40094
+206,2026-11-18 12:31,11,Trash Cans,add,Pat Bryant,WR,Den,Free Agent,,11,15,5,2,33.8,38.4,14.12,14.12,41860
+206,2026-11-18 12:31,11,Trash Cans,drop,Tutu Atwell,WR,LAR,To Waivers,,,,0,0,0,0,0,-0.0,33445
+207,2026-11-18 12:33,11,Trash Cans,add,Chargers,DEF,LAC,Free Agent,,11,11,1,1,1.0,0,-5.81,-5.81,100024
+207,2026-11-18 12:33,11,Trash Cans,drop,Commanders,DEF,Was,To Waivers,Everyone is Dead,12,12,1,1,20.0,0,13.19,-13.19,100028
+208,2026-11-18 13:00,11,Olave To See It,add,Cairo Santos,K,Chi,Free Agent,,11,11,1,1,7.6,0,-0.55,-0.55,28227
+208,2026-11-18 13:00,11,Olave To See It,drop,Tank Dell,WR,Hou,To Waivers,Skoolisforfoolsloookaammeeee,12,13,2,0,0,12.9,0,-0.0,40097
+209,2026-11-19 01:09,11,Injured Reserve,add,Panthers,DEF,Car,Free Agent,,11,11,1,1,7.0,0,0.19,0.19,100029
+209,2026-11-19 01:09,11,Injured Reserve,drop,Brian Robinson Jr.,RB,Atl,To Waivers,,,,0,0,0,0,0,-0.0,34054
+210,2026-11-19 10:59,11,Everyone is Dead,add,Michael Mayer,TE,LV,Free Agent,,11,11,1,1,0.9,0,-6.25,-6.25,40065
+210,2026-11-19 10:59,11,Everyone is Dead,drop,Kimani Vidal,RB,LAC,To Waivers,Maybe F is for Fox,12,14,3,1,5.4,0.0,-4.69,-0.0,41052
+211,2026-11-21 13:48,11,Everyone is Dead,add,Mike Washington Jr.,RB,LV,Free Agent,,11,11,1,1,4.2,0,-5.89,-5.89,42744
+211,2026-11-21 13:48,11,Everyone is Dead,drop,Tyjae Spears,RB,Ten,To Waivers,,,,0,0,0,0,0,-0.0,40119
+212,2026-11-23 16:20,11,Ken You Digg It?,drop,Terrance Ferguson,TE,LAR,To Waivers,,,,0,0,0,0,0,-0.0,41831
+213,2026-11-24 09:22,12,Everyone is Dead,drop,Seth McGowan,RB,Ind,To Waivers,,,,0,0,0,0,0,-0.0,42859
+214,2026-11-24 09:22,12,Everyone is Dead,drop,Alec Pierce,WR,Ind,To Waivers,,,,0,0,0,0,0,-0.0,34008
+215,2026-11-24 09:29,12,Ken You Digg It?,drop,Chiefs,DEF,KC,To Waivers,Maybe F is for Fox,15,15,1,1,7.0,0,0.19,-0.19,100012
+216,2026-11-24 23:07,12,Brown Marks,drop,Darren Waller,TE,Car,To Waivers,Burrows and Warrens,14,14,1,1,0.0,0,-7.15,-0.0,28592
+217,2026-11-25 04:36,12,Skoolisforfoolsloookaammeeee,add,Tank Dell,WR,Hou,Waiver,,12,13,2,0,0,12.9,0,0,40097
+217,2026-11-25 04:36,12,Skoolisforfoolsloookaammeeee,drop,Kendre Miller,RB,Dal,To Waivers,,,,0,0,0,0,0,-0.0,40108
+218,2026-11-25 04:36,12,Maybe F is for Fox,add,Patriots,DEF,NE,Waiver,,12,13,2,2,18.0,0,4.38,4.38,100017
+218,2026-11-25 04:36,12,Maybe F is for Fox,drop,Bears,DEF,Chi,To Waivers,Everyone is Dead,14,14,1,1,5.0,0,-1.81,-0.0,100003
+219,2026-11-25 04:36,12,Everyone is Dead,add,RJ Harvey,RB,Den,Waiver,,12,13,2,0,0,15.1,0,0,41845
+220,2026-11-25 04:36,12,Everyone is Dead,add,Commanders,DEF,Was,Waiver,,12,12,1,1,20.0,0,13.19,13.19,100028
+220,2026-11-25 04:36,12,Everyone is Dead,drop,Wan'Dale Robinson,WR,Ten,To Waivers,,,,0,0,0,0,0,-0.0,33998
+221,2026-11-25 09:14,12,Ken You Digg It?,add,Fernando Mendoza,QB,LV,Free Agent,,12,14,3,1,10.34,11.96,-6.65,-6.65,42623
+222,2026-11-25 09:32,12,Everyone is Dead,add,Konata Mumpfield,WR,LAR,Free Agent,,12,15,4,3,25.9,8.9,-3.62,-3.62,42035
+222,2026-11-25 09:32,12,Everyone is Dead,drop,Michael Mayer,TE,LV,To Waivers,Olave To See It,13,15,3,0,0,7.0,0,-0.0,40065
+223,2026-11-25 09:43,12,Ken You Digg It?,add,Brandon Aiyuk,WR,Was,Free Agent,,12,14,3,0,0,0.0,0,0,32695
+223,2026-11-25 09:43,12,Ken You Digg It?,drop,Jordan Mason,RB,Min,To Waivers,Everyone is Dead,12,15,4,3,35.0,3.3,4.73,-4.73,34320
+224,2026-11-25 15:17,12,Olave To See It,add,Dominic Zvada,K,NYG,Free Agent,,12,13,2,2,13.6,0,-2.7,-2.7,43171
+224,2026-11-25 15:17,12,Olave To See It,drop,Cairo Santos,K,Chi,To Waivers,Skoolisforfoolsloookaammeeee,14,15,2,1,13.4,4.0,5.25,-5.25,28227
+225,2026-11-25 16:26,12,Olave To See It,add,Deshaun Watson,QB,Cle,Free Agent,,12,12,1,1,17.4,0,0.41,0.41,30125
+225,2026-11-25 16:26,12,Olave To See It,drop,Sam Darnold,QB,Sea,To Waivers,Henry’s Chuba & Skatty’s Fatty,13,14,2,0,0,35.64,0,-0.0,30973
+226,2026-11-25 22:49,12,Skoolisforfoolsloookaammeeee,add,Giants,DEF,NYG,Free Agent,,12,12,1,1,8.0,0,1.19,1.19,100019
+226,2026-11-25 22:49,12,Skoolisforfoolsloookaammeeee,drop,Devaughn Vele,WR,NO,To Waivers,,,,0,0,0,0,0,-0.0,41097
+227,2026-11-27 11:33,12,Trash Cans,add,Seahawks,DEF,Sea,Free Agent,,12,15,4,4,43.0,0,15.76,15.76,100026
+227,2026-11-27 11:33,12,Trash Cans,drop,Chargers,DEF,LAC,To Waivers,,,,0,0,0,0,0,-0.0,100024
+228,2026-11-27 18:22,12,Everyone is Dead,add,Josh Cameron,WR,Jax,Free Agent,,12,14,3,2,10.8,7.4,-8.88,-8.88,42813
+228,2026-11-27 18:22,12,Everyone is Dead,drop,Tre' Harris,WR,LAC,To Waivers,,,,0,0,0,0,0,-0.0,41840
+229,2026-11-27 20:33,12,Maybe F is for Fox,add,Kimani Vidal,RB,LAC,Free Agent,,12,14,3,1,5.4,0.0,-4.69,-4.69,41052
+229,2026-11-27 20:33,12,Maybe F is for Fox,drop,Keaton Mitchell,RB,LAC,To Waivers,Skoolisforfoolsloookaammeeee,14,15,2,0,0,4.38,0,-0.0,40641
+230,2026-11-28 04:09,12,Everyone is Dead,add,Jordan Mason,RB,Min,Waiver,,12,15,4,3,35.0,3.3,4.73,4.73,34320
+230,2026-11-28 04:09,12,Everyone is Dead,drop,Mike Washington Jr.,RB,LV,To Waivers,,,,0,0,0,0,0,-0.0,42744
+231,2026-11-28 22:40,12,Injured Reserve,add,Mack Hollins,WR,NE,Free Agent,,12,14,3,1,10.7,9.1,0.86,0.86,30231
+231,2026-11-28 22:40,12,Injured Reserve,drop,Panthers,DEF,Car,To Waivers,Maybe F is for Fox,14,14,1,1,4.0,0,-2.81,-0.0,100029
+232,2026-12-01 04:24,13,Brown Marks,trade_in,Tucker Kraft,TE,GB,Trade,Olave To See It,13,14,2,2,9.4,0,-4.9,-4.9,40102
+232,2026-12-01 04:24,13,Olave To See It,trade_out,Tucker Kraft,TE,GB,Trade,Brown Marks,13,14,2,2,9.4,0,-4.9,4.9,40102
+232,2026-12-01 04:24,13,Olave To See It,trade_in,Trevor Lawrence,QB,Jax,Trade,Brown Marks,13,15,3,1,10.56,7.2,-6.43,-6.43,33389
+232,2026-12-01 04:24,13,Brown Marks,trade_out,Trevor Lawrence,QB,Jax,Trade,Olave To See It,13,15,3,1,10.56,7.2,-6.43,6.43,33389
+233,2026-12-01 16:16,13,Henry’s Chuba & Skatty’s Fatty,drop,Malik Washington,WR,Mia,To Waivers,,,,0,0,0,0,0,-0.0,41058
+234,2026-12-02 04:41,13,Injured Reserve,add,AJ Barner,TE,Sea,Waiver,,13,14,2,1,16.1,1.5,8.95,8.95,41001
+234,2026-12-02 04:41,13,Injured Reserve,drop,Mark Andrews,TE,Bal,To Waivers,,,,0,0,0,0,0,-0.0,31056
+235,2026-12-02 04:41,13,Henry’s Chuba & Skatty’s Fatty,add,Joe Milton,QB,Phi,Waiver,,13,14,2,0,0,11.76,0,0,41060
+236,2026-12-02 04:41,13,Brown Marks,add,Malachi Fields,WR,NYG,Waiver,,13,14,2,0,0,3.4,0,0,42696
+237,2026-12-02 04:41,13,Everyone is Dead,add,Packers,DEF,GB,Waiver,,13,13,1,1,11.0,0,4.19,4.19,100009
+237,2026-12-02 04:41,13,Everyone is Dead,drop,Commanders,DEF,Was,To Waivers,,,,0,0,0,0,0,-0.0,100028
+238,2026-12-02 04:41,13,Injured Reserve,add,Wil Lutz,K,Den,Waiver,,13,14,2,2,27.2,0,10.9,10.9,29754
+238,2026-12-02 04:41,13,Injured Reserve,drop,Harrison Butker,K,KC,To Waivers,,,,0,0,0,0,0,-0.0,30346
+239,2026-12-02 04:41,13,Henry’s Chuba & Skatty’s Fatty,add,Sam Darnold,QB,Sea,Waiver,,13,14,2,0,0,35.64,0,0,30973
+240,2026-12-02 09:30,13,Everyone is Dead,add,Devin Singletary,RB,NYG,Free Agent,,,,0,0,0,0,0,0,31906
+241,2026-12-02 11:43,13,Olave To See It,add,Greg Dulcich,TE,Mia,Free Agent,,13,13,1,1,3.0,0,-4.15,-4.15,34036
+241,2026-12-02 11:43,13,Olave To See It,drop,Deshaun Watson,QB,Cle,To Waivers,,,,0,0,0,0,0,-0.0,30125
+242,2026-12-02 11:59,13,Olave To See It,add,Bryce Young,QB,Car,Free Agent,,13,15,3,2,58.68,20.2,24.7,24.7,40029
+242,2026-12-02 11:59,13,Olave To See It,drop,Tyler Shough,QB,NO,To Waivers,,,,0,0,0,0,0,-0.0,41825
+243,2026-12-03 01:54,13,You Lil Nix Can See Me,add,Sione Vaki,RB,Det,Free Agent,,13,14,2,1,5.4,5.9,-4.69,-4.69,41006
+243,2026-12-03 01:54,13,You Lil Nix Can See Me,drop,J.K. Dobbins,RB,Jax,To Waivers,,,,0,0,0,0,0,-0.0,32725
+244,2026-12-03 02:15,13,You Lil Nix Can See Me,add,Justin Herbert,QB,LAC,Free Agent,,13,15,3,1,32.58,27.4,15.59,15.59,32676
+244,2026-12-03 02:15,13,You Lil Nix Can See Me,drop,Bo Nix,QB,Den,To Waivers,,,,0,0,0,0,0,-0.0,40875
+245,2026-12-03 11:45,13,Trash Cans,add,Drew Stevens,K,Was,Free Agent,,13,15,3,1,11.1,11.7,2.95,2.95,43370
+245,2026-12-03 11:45,13,Trash Cans,drop,Bam Knight,RB,Ari,To Waivers,,,,0,0,0,0,0,-0.0,34357
+246,2026-12-03 11:47,13,Trash Cans,add,Will Shipley,RB,Phi,Free Agent,,13,15,3,0,0,9.12,0,0,41002
+246,2026-12-03 11:47,13,Trash Cans,drop,Ryan Flournoy,WR,Dal,To Waivers,,,,0,0,0,0,0,-0.0,41087
+247,2026-12-03 16:10,13,Everyone is Dead,add,Sam Roush,TE,Chi,Free Agent,,13,13,1,1,0.0,0,-7.15,-7.15,42691
+247,2026-12-03 16:10,13,Everyone is Dead,drop,Mike Gesicki,TE,Cin,To Waivers,,,,0,0,0,0,0,-0.0,31012
+248,2026-12-03 23:10,13,Everyone is Dead,add,Rashid Shaheed,WR,Sea,Free Agent,,13,15,3,0,0,12.42,0,0,34659
+248,2026-12-03 23:10,13,Everyone is Dead,drop,Devin Singletary,RB,NYG,To Waivers,Skoolisforfoolsloookaammeeee,13,13,1,0,0,10.2,0,-0.0,31906
+249,2026-12-06 01:08,13,Olave To See It,add,Michael Mayer,TE,LV,Free Agent,,13,15,3,0,0,7.0,0,0,40065
+249,2026-12-06 01:08,13,Olave To See It,drop,Dallas Goedert,TE,Phi,To Waivers,,,,0,0,0,0,0,-0.0,31019
+250,2026-12-06 03:38,13,Skoolisforfoolsloookaammeeee,add,Devin Singletary,RB,NYG,Waiver,,13,13,1,0,0,10.2,0,0,31906
+250,2026-12-06 03:38,13,Skoolisforfoolsloookaammeeee,drop,Giants,DEF,NYG,To Waivers,,,,0,0,0,0,0,-0.0,100019
+251,2026-12-06 10:08,13,Giving Zay his Flowers,add,Ameer Abdullah,RB,Jax,Free Agent,,13,13,1,1,8.36,0,-1.73,-1.73,28442
+251,2026-12-06 10:08,13,Giving Zay his Flowers,drop,Kyler Murray,QB,Min,To Waivers,,,,0,0,0,0,0,-0.0,31833
+252,2026-12-06 10:11,13,Giving Zay his Flowers,add,Ty Johnson,RB,Buf,Free Agent,,13,15,3,1,2.2,4.0,-7.89,-7.89,32018
+252,2026-12-06 10:11,13,Giving Zay his Flowers,drop,Tre Tucker,WR,LV,To Waivers,,,,0,0,0,0,0,-0.0,40114
+253,2026-12-09 04:30,14,Burrows and Warrens,add,Darren Waller,TE,Car,Waiver,,14,14,1,1,0.0,0,-7.15,-7.15,28592
+254,2026-12-09 04:30,14,Olave To See It,add,Emanuel Wilson,RB,Sea,Waiver,,14,15,2,1,7.2,10.1,-2.89,-2.89,40707
+254,2026-12-09 04:30,14,Olave To See It,drop,Jadarian Price,RB,Sea,To Waivers,,,,0,0,0,0,0,-0.0,42654
+255,2026-12-09 04:30,14,Everyone is Dead,add,Tyler Higbee,TE,LAR,Waiver,,14,15,2,1,5.2,0.9,-1.95,-1.95,29344
+255,2026-12-09 04:30,14,Everyone is Dead,drop,Sam Roush,TE,Chi,To Waivers,,,,0,0,0,0,0,-0.0,42691
+256,2026-12-09 04:30,14,Injured Reserve,add,Audric Estime,RB,NO,Waiver,,14,14,1,1,2.06,0,-8.03,-8.03,41019
+256,2026-12-09 04:30,14,Injured Reserve,drop,Kayshon Boutte,WR,Hou,To Waivers,,,,0,0,0,0,0,-0.0,40224
+257,2026-12-09 04:30,14,Skoolisforfoolsloookaammeeee,add,Cairo Santos,K,Chi,Waiver,,14,15,2,1,13.4,4.0,5.25,5.25,28227
+257,2026-12-09 04:30,14,Skoolisforfoolsloookaammeeee,drop,Devin Singletary,RB,NYG,To Waivers,,,,0,0,0,0,0,-0.0,31906
+258,2026-12-09 09:18,14,Everyone is Dead,add,Bears,DEF,Chi,Free Agent,,14,14,1,1,5.0,0,-1.81,-1.81,100003
+258,2026-12-09 09:18,14,Everyone is Dead,drop,Packers,DEF,GB,To Waivers,Olave To See It,14,15,2,1,9.0,0.0,2.19,-2.19,100009
+259,2026-12-09 20:00,14,Maybe F is for Fox,add,Panthers,DEF,Car,Free Agent,,14,14,1,1,4.0,0,-2.81,-2.81,100029
+259,2026-12-09 20:00,14,Maybe F is for Fox,drop,Patriots,DEF,NE,To Waivers,,,,0,0,0,0,0,-0.0,100017
+260,2026-12-09 21:36,14,Ken You Digg It?,add,Browns,DEF,Cle,Free Agent,,14,14,1,1,8.0,0,1.19,1.19,100005
+260,2026-12-09 21:36,14,Ken You Digg It?,drop,Buccaneers,DEF,TB,To Waivers,,,,0,0,0,0,0,-0.0,100027
+261,2026-12-10 16:00,14,Ken You Digg It?,add,Harrison Wallace III,WR,Ari,Free Agent,,14,14,1,0,0,0.0,0,0,42979
+261,2026-12-10 16:00,14,Ken You Digg It?,drop,Jayden Daniels,QB,Was,To Waivers,,,,0,0,0,0,0,-0.0,40896
+262,2026-12-10 19:03,14,Skoolisforfoolsloookaammeeee,add,Keaton Mitchell,RB,LAC,Free Agent,,14,15,2,0,0,4.38,0,0,40641
+262,2026-12-10 19:03,14,Skoolisforfoolsloookaammeeee,drop,Tank Dell,WR,Hou,To Waivers,,,,0,0,0,0,0,-0.0,40097
+263,2026-12-10 20:00,14,Giving Zay his Flowers,add,Anthony Richardson Sr.,QB,Ind,Free Agent,,14,15,2,2,42.9,0,8.92,8.92,40040
+263,2026-12-10 20:00,14,Giving Zay his Flowers,drop,Ameer Abdullah,RB,Jax,To Waivers,,,,0,0,0,0,0,-0.0,28442
+264,2026-12-11 10:18,14,Olave To See It,add,Cade Otton,TE,TB,Free Agent,,14,15,2,2,21.2,0,6.9,6.9,34062
+264,2026-12-11 10:18,14,Olave To See It,drop,Greg Dulcich,TE,Mia,To Waivers,,,,0,0,0,0,0,-0.0,34036
+265,2026-12-11 13:07,14,Olave To See It,add,Matt Gay,K,LV,Free Agent,,14,15,2,2,29.9,0,13.6,13.6,31977
+265,2026-12-11 13:07,14,Olave To See It,drop,Dominic Zvada,K,NYG,To Waivers,,,,0,0,0,0,0,-0.0,43171
+266,2026-12-12 16:46,14,Olave To See It,add,Packers,DEF,GB,Free Agent,,14,15,2,1,9.0,0.0,2.19,2.19,100009
+266,2026-12-12 16:46,14,Olave To See It,drop,Jaguars,DEF,Jax,To Waivers,,,,0,0,0,0,0,-0.0,100030
+267,2026-12-12 18:04,14,Skoolisforfoolsloookaammeeee,add,Jaylen Wright,RB,Mia,Free Agent,,14,15,2,1,13.2,3.6,3.11,3.11,41010
+267,2026-12-12 18:04,14,Skoolisforfoolsloookaammeeee,drop,Rachaad White,RB,Was,To Waivers,,,,0,0,0,0,0,-0.0,34047
+268,2026-12-13 11:53,14,Everyone is Dead,add,Isiah Pacheco,RB,Det,Free Agent,,14,14,1,0,0,9.34,0,0,34207
+268,2026-12-13 11:53,14,Everyone is Dead,drop,RJ Harvey,RB,Den,To Waivers,,,,0,0,0,0,0,-0.0,41845
+269,2026-12-13 12:38,14,Skoolisforfoolsloookaammeeee,add,Eagles,DEF,Phi,Free Agent,,14,14,1,1,4.0,0,-2.81,-2.81,100021
+269,2026-12-13 12:38,14,Skoolisforfoolsloookaammeeee,drop,Steelers,DEF,Pit,To Waivers,,,,0,0,0,0,0,-0.0,100023
+270,2026-12-13 16:11,14,Injured Reserve,add,Savion Williams,WR,GB,Free Agent,,14,14,1,1,7.7,0,-2.14,-2.14,41851
+271,2026-12-16 04:03,15,Ken You Digg It?,add,Sean Tucker,RB,TB,Waiver,,,,0,0,0,0,0,0,40742
+271,2026-12-16 04:03,15,Ken You Digg It?,drop,Adonai Mitchell,WR,NYJ,To Waivers,,,,0,0,0,0,0,-0.0,40915
+272,2026-12-16 04:03,15,Maybe F is for Fox,add,Chiefs,DEF,KC,Waiver,,15,15,1,1,7.0,0,0.19,0.19,100012
+272,2026-12-16 04:03,15,Maybe F is for Fox,drop,Panthers,DEF,Car,To Waivers,,,,0,0,0,0,0,-0.0,100029
+273,2026-12-16 04:03,15,Burrows and Warrens,add,Jason Sanders,K,NYJ,Waiver,,15,15,1,1,8.4,0,0.25,0.25,31199
+273,2026-12-16 04:03,15,Burrows and Warrens,drop,Chase McLaughlin,K,TB,To Waivers,,,,0,0,0,0,0,-0.0,32417
+274,2026-12-16 09:04,15,Everyone is Dead,add,RJ Harvey,RB,Den,Free Agent,,15,15,1,1,8.7,0,-1.39,-1.39,41845
+274,2026-12-16 09:04,15,Everyone is Dead,drop,Isiah Pacheco,RB,Det,To Waivers,,,,0,0,0,0,0,-0.0,34207
+275,2026-12-16 09:05,15,Everyone is Dead,add,Jets,DEF,NYJ,Free Agent,,15,15,1,1,13.0,0,6.19,6.19,100020
+275,2026-12-16 09:05,15,Everyone is Dead,drop,Bears,DEF,Chi,To Waivers,,,,0,0,0,0,0,-0.0,100003
+276,2026-12-16 09:12,15,Ken You Digg It?,add,Buccaneers,DEF,TB,Free Agent,,,,0,0,0,0,0,0,100027
+276,2026-12-16 09:12,15,Ken You Digg It?,drop,Browns,DEF,Cle,To Waivers,Skoolisforfoolsloookaammeeee,15,15,1,1,4.0,0,-2.81,-0.0,100005
+277,2026-12-16 09:17,15,Ken You Digg It?,add,Juwan Johnson,TE,NO,Free Agent,,,,0,0,0,0,0,0,33113
+277,2026-12-16 09:17,15,Ken You Digg It?,drop,Chig Okonkwo,TE,Was,To Waivers,,,,0,0,0,0,0,-0.0,34099
+278,2026-12-16 09:46,15,Skoolisforfoolsloookaammeeee,add,Raheim Sanders,RB,Cle,Free Agent,,15,15,1,1,11.2,0,1.11,1.11,42139
+278,2026-12-16 09:46,15,Skoolisforfoolsloookaammeeee,drop,David Montgomery,RB,Hou,To Waivers,,,,0,0,0,0,0,-0.0,31905
+279,2026-12-16 11:03,15,You Lil Nix Can See Me,add,Jonathon Brooks,RB,Car,Free Agent,,15,15,1,1,4.5,0,-5.59,-5.59,40926
+279,2026-12-16 11:03,15,You Lil Nix Can See Me,drop,Sione Vaki,RB,Det,To Waivers,,,,0,0,0,0,0,-0.0,41006
+280,2026-12-16 11:13,15,Maybe F is for Fox,add,Josh Williams,RB,TB,Free Agent,,15,15,1,0,0,8.58,0,0,42086
+280,2026-12-16 11:13,15,Maybe F is for Fox,drop,Kimani Vidal,RB,LAC,To Waivers,,,,0,0,0,0,0,-0.0,41052
+281,2026-12-17 23:53,15,Henry’s Chuba & Skatty’s Fatty,add,Ted Hurst III,WR,TB,Free Agent,,,,0,0,0,0,0,0,42706
+281,2026-12-17 23:53,15,Henry’s Chuba & Skatty’s Fatty,drop,Joe Milton,QB,Phi,To Waivers,,,,0,0,0,0,0,-0.0,41060
+282,2026-12-18 15:09,15,Ken You Digg It?,drop,Brandon Aiyuk,WR,Was,To Waivers,,,,0,0,0,0,0,-0.0,32695
+283,2026-12-19 02:24,15,Ken You Digg It?,add,J.K. Dobbins,RB,Jax,Free Agent,,,,0,0,0,0,0,0,32725
+284,2026-12-19 03:37,15,Skoolisforfoolsloookaammeeee,add,Browns,DEF,Cle,Waiver,,15,15,1,1,4.0,0,-2.81,-2.81,100005
+284,2026-12-19 03:37,15,Skoolisforfoolsloookaammeeee,drop,Eagles,DEF,Phi,To Waivers,,,,0,0,0,0,0,-0.0,100021
+285,2026-12-19 13:28,15,Everyone is Dead,add,Tommy Tremble,TE,Car,Free Agent,,15,15,1,1,14.0,0,6.85,6.85,33471
+285,2026-12-19 13:28,15,Everyone is Dead,drop,Josh Cameron,WR,Jax,To Waivers,,,,0,0,0,0,0,-0.0,42813
+286,2026-12-19 15:17,15,Burrows and Warrens,drop,Darren Waller,TE,Car,To Waivers,,,,0,0,0,0,0,-0.0,28592

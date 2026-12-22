@@ -1,0 +1,4 @@
+severity,check,week,team,detail
+info,all_good,,,No problems found.
+info,playoffs,,,"Week 15 is a playoff week, so it's left out of the regular-season standings."
+info,summary,,,Checked 88 matchups over 15 weeks and 2881 player rows for 12 teams.
