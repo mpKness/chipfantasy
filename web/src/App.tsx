@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { api, Status, VIEWER } from "./api";
+import { ALL_TIME, api, Status, VIEWER } from "./api";
 import PublishPanel from "./components/PublishPanel";
 import RefreshPanel from "./components/RefreshPanel";
 import { ago, DataScope } from "./hooks";
@@ -13,6 +13,12 @@ import Recap from "./tabs/Recap";
 import Settings from "./tabs/Settings";
 import Transactions from "./tabs/Transactions";
 import WhatIf from "./tabs/WhatIf";
+import Legends from "./tabs/alltime/Legends";
+import LuckAndShame from "./tabs/alltime/LuckAndShame";
+import Managers, { NameCheck } from "./tabs/alltime/Managers";
+import RecordBook from "./tabs/alltime/RecordBook";
+import Rivalries from "./tabs/alltime/Rivalries";
+import TrophyCase from "./tabs/alltime/TrophyCase";
 
 const ALL_TABS = [
   { id: "matchups", label: "Matchups", step: "season" },
@@ -26,22 +32,32 @@ const ALL_TABS = [
   { id: "checks", label: "Data check", step: "checks" },
   { id: "settings", label: "Settings", step: null },
 ] as const;
-type TabId = (typeof ALL_TABS)[number]["id"];
+// "All time" in the season picker swaps in these instead.
+const ALLTIME_TABS = [
+  { id: "trophies", label: "Trophy case", step: "alltime" },
+  { id: "records", label: "Record book", step: "alltime" },
+  { id: "rivalries", label: "Rivalries", step: "alltime" },
+  { id: "shame", label: "Luck & shame", step: "alltime" },
+  { id: "legends", label: "Legends & moves", step: "alltime" },
+  { id: "managers", label: "Managers", step: "alltime" },
+] as const;
+type TabId = (typeof ALL_TABS)[number]["id"] | (typeof ALLTIME_TABS)[number]["id"];
 // The published copy is read-only: no Settings.
 const TABS = ALL_TABS.filter((t) => !VIEWER || t.id !== "settings");
 
-const initialTab = (): TabId => {
-  const h = window.location.hash.slice(1);
-  return (TABS.find((t) => t.id === h)?.id ?? "matchups") as TabId;
-};
-
-// ?season=2025 in the address, so a link to an old season opens on it. The current season has none.
+// ?season=2025 (or ?season=all) in the address, so a link to an old season opens on it. The current season has none.
 const urlSeason = () => new URLSearchParams(window.location.search).get("season") ?? "";
 const setUrlSeason = (season: string) => {
   const url = new URL(window.location.href);
   if (season) url.searchParams.set("season", season);
   else url.searchParams.delete("season");
   window.history.replaceState(null, "", url);
+};
+const tabsFor = (season: string) => (season === ALL_TIME ? ALLTIME_TABS : TABS);
+const initialTab = (): TabId => {
+  const h = window.location.hash.slice(1);
+  const tabs = tabsFor(urlSeason());
+  return tabs.find((t) => t.id === h)?.id ?? tabs[0].id;
 };
 
 export default function App() {
@@ -53,15 +69,21 @@ export default function App() {
   const [version, setVersion] = useState(0);
   // "" means the current season; the picker shows it as the current year.
   const [season, setSeasonState] = useState(urlSeason);
+  const allTime = season === ALL_TIME;
+  const setTab = (t: TabId) => {
+    setTabState(t);
+    window.history.replaceState(null, "", `#${t}`);
+  };
   const setSeason = (year: string) => {
     const s = year === status?.season ? "" : year;
     setSeasonState(s);
     setUrlSeason(s);
+    // All time and the seasons have different tabs: start on the first one.
+    if ((s === ALL_TIME) !== allTime) setTab(tabsFor(s)[0].id);
   };
-
-  const setTab = (t: TabId) => {
-    setTabState(t);
-    window.history.replaceState(null, "", `#${t}`);
+  const goSettings = () => {
+    if (allTime) setSeason(status?.season ?? "");
+    setTab("settings");
   };
 
   const loadStatus = useCallback(
@@ -70,9 +92,11 @@ export default function App() {
         .status(season || undefined)
         .then((s) => {
           // A link to a season that isn't here (any more): show the current one instead.
-          if (season && !s.seasons.some((x) => x.year === season)) {
+          const missing = season === ALL_TIME ? VIEWER && !s.alltime : !s.seasons.some((x) => x.year === season);
+          if (season && missing) {
             setSeasonState("");
             setUrlSeason("");
+            setTabState(initialTab());
           }
           setStatus(s);
           setStatusError(null);
@@ -115,7 +139,8 @@ export default function App() {
     step && status
       ? Math.max(0, ...Object.values(status.datasets).filter((d) => d.step === step).map((d) => d.updated ?? 0))
       : 0;
-  const current = TABS.find((t) => t.id === tab)!;
+  const tabs = tabsFor(season);
+  const current = tabs.find((t) => t.id === tab) ?? tabs[0];
   const shown = season || status?.season || "";
   const seasons = status?.seasons ?? [];
   const shownInfo = seasons.find((x) => x.year === shown);
@@ -130,7 +155,7 @@ export default function App() {
           <div>
             <h1>Chip Fantasy</h1>
             <div className="muted small">
-              Bottle Drop · league {shownInfo?.league_id ?? status?.league_id ?? "…"} · data updated{" "}
+              Bottle Drop · {allTime ? "all seasons" : `league ${shownInfo?.league_id ?? status?.league_id ?? "…"}`} · data updated{" "}
               {ago(lastUpdate || null)}
               {VIEWER && status?.published ? <> · published {ago(status.published)}</> : null}
             </div>
@@ -148,6 +173,7 @@ export default function App() {
                     {!VIEWER && !x.has_data ? " · no data yet" : ""}
                   </option>
                 ))}
+                {(!VIEWER || status?.alltime) && <option value={ALL_TIME}>All time</option>}
               </select>
             </label>
           )}
@@ -164,8 +190,8 @@ export default function App() {
         </div>
       </header>
       <nav>
-        {TABS.map((t) => (
-          <button key={t.id} className={t.id === tab ? "active" : ""} onClick={() => setTab(t.id)}>
+        {tabs.map((t) => (
+          <button key={t.id} className={t.id === current.id ? "active" : ""} onClick={() => setTab(t.id)}>
             {t.label}
           </button>
         ))}
@@ -178,10 +204,10 @@ export default function App() {
               : `Can't reach the app's server: ${statusError}. Is python app.py running?`}
           </div>
         )}
-        {status?.refresh.state === "login" && tab !== "settings" && (
+        {status?.refresh.state === "login" && current.id !== "settings" && (
           <div className="banner warn">
             The last refresh stopped because Yahoo didn't accept your cookie.{" "}
-            <button className="link" onClick={() => setTab("settings")}>
+            <button className="link" onClick={goSettings}>
               Paste a fresh one in Settings
             </button>
           </div>
@@ -189,7 +215,7 @@ export default function App() {
         {current.step && stepUpdated(current.step) > 0 && (
           <div className="muted small updated">Updated {ago(stepUpdated(current.step))}</div>
         )}
-        {shownInfo && !shownInfo.current && tab !== "settings" && (
+        {shownInfo && !shownInfo.current && current.id !== "settings" && (
           <div className="banner info">
             Looking back at the {shown} season.{" "}
             <button className="link" onClick={() => setSeason(status!.season)}>
@@ -197,16 +223,23 @@ export default function App() {
             </button>
           </div>
         )}
-        {tab === "matchups" && <Matchups />}
-        {tab === "recap" && <Recap />}
-        {tab === "playoffs" && <Playoffs />}
-        {tab === "whatif" && <WhatIf />}
-        {tab === "players" && <Players />}
-        {tab === "draft" && <Draft />}
-        {tab === "injuries" && <Injuries />}
-        {tab === "transactions" && <Transactions />}
-        {tab === "checks" && <DataCheck />}
-        {tab === "settings" && (
+        {allTime && !VIEWER && current.id !== "managers" && <NameCheck onFix={() => setTab("managers")} />}
+        {current.id === "trophies" && <TrophyCase />}
+        {current.id === "records" && <RecordBook />}
+        {current.id === "rivalries" && <Rivalries />}
+        {current.id === "shame" && <LuckAndShame />}
+        {current.id === "legends" && <Legends />}
+        {current.id === "managers" && <Managers onChange={() => (loadStatus(), setVersion((v) => v + 1))} />}
+        {current.id === "matchups" && <Matchups />}
+        {current.id === "recap" && <Recap />}
+        {current.id === "playoffs" && <Playoffs />}
+        {current.id === "whatif" && <WhatIf />}
+        {current.id === "players" && <Players />}
+        {current.id === "draft" && <Draft />}
+        {current.id === "injuries" && <Injuries />}
+        {current.id === "transactions" && <Transactions />}
+        {current.id === "checks" && <DataCheck />}
+        {current.id === "settings" && (
           <Settings key={`${status?.season}-${status?.league_id}`} status={status} onChange={() => loadStatus()} />
         )}
         {VIEWER && status && (
@@ -233,16 +266,16 @@ export default function App() {
           onFinished={loadStatus}
           goSettings={() => {
             setPublishPanel(false);
-            setTab("settings");
+            goSettings();
           }}
         />
       )}
       {panel && status && (
         <RefreshPanel
           status={status}
-          season={shown}
+          season={allTime ? status.season : shown}
           onSeasonsChanged={loadStatus}
-          onPickSeason={setSeason}
+          onPickSeason={(year) => !allTime && setSeason(year)}
           onClose={() => {
             setPanel(false);
             loadStatus();
@@ -253,7 +286,7 @@ export default function App() {
           }}
           goSettings={() => {
             setPanel(false);
-            setTab("settings");
+            goSettings();
           }}
         />
       )}

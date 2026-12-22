@@ -1,5 +1,8 @@
 export type Row = Record<string, string | number | null>;
 
+/** The season picker's "All time" choice, with its own files and tabs. */
+export const ALL_TIME = "all";
+
 /** True in the read-only copy published to Cloudflare (npm run build:viewer). */
 export const VIEWER = import.meta.env.MODE === "viewer";
 
@@ -54,6 +57,8 @@ export interface Status {
   season: string;
   /** Newest first. */
   seasons: SeasonInfo[];
+  /** Whether the all-time files exist. */
+  alltime?: boolean;
   cookie: { set: boolean; updated: number | null };
   /** The files of the season that was asked for. */
   datasets: Datasets;
@@ -72,6 +77,7 @@ interface PublishedStatus {
   datasets: Datasets;
   season?: string;
   seasons?: (SeasonInfo & { datasets: Datasets })[];
+  alltime?: { datasets: Datasets } | null;
 }
 
 // The viewer has no server: data/status.json sits next to index.html, with each season's
@@ -87,7 +93,8 @@ const viewerApi = {
       league_id: picked?.league_id ?? s.league_id,
       season: s.season ?? "",
       seasons: seasons.map(({ datasets: _d, ...info }) => ({ ...info, has_data: true })),
-      datasets: picked?.datasets ?? s.datasets,
+      alltime: Boolean(s.alltime),
+      datasets: (season === ALL_TIME ? s.alltime?.datasets : picked?.datasets) ?? s.datasets,
       published: s.published,
       cookie: { set: true, updated: null },
       steps: [],
@@ -98,6 +105,7 @@ const viewerApi = {
     try {
       return await request<Row[]>("GET", season ? `data/${season}/${name}.json` : `data/${name}.json`);
     } catch {
+      if (season === ALL_TIME) throw new Error("No all-time stats have been published.");
       throw new Error(season ? `No ${season} data has been published.` : "No data yet: this hasn't been published.");
     }
   },
@@ -149,6 +157,8 @@ export const api = {
   saveSeason: (body: { year: string; league_id: string; playoff_start_week: number }) =>
     request<Status>("POST", "/api/settings/seasons", body),
   removeSeason: (year: string) => request<Status>("DELETE", `/api/settings/seasons/${encodeURIComponent(year)}`),
+  /** Say who managed a team in a season (team = its id, or its name); "" goes back to Yahoo's name. */
+  setManager: (body: { year: string; team: string; manager: string }) => request<Row[]>("POST", "/api/managers", body),
   startPublish: () => request<PublishSnapshot>("POST", "/api/publish"),
   publish: (since: number) => request<PublishSnapshot>("GET", `/api/publish?since=${since}`),
   setCloudflare: (body: { account_id: string; project: string; domain: string; api_token: string; method: PublishMethod }) =>

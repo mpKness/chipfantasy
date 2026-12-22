@@ -241,11 +241,19 @@ def _team_projected(team):
     return None
 
 
+def _team_managers(team) -> str:
+    """Manager nicknames from a team's metadata ("Ann & Bob" for co-managers), or ""."""
+    names = [n["manager"]["nickname"] for n in _walk(team[0] if isinstance(team, list) and team else None)
+             if isinstance(n, dict) and isinstance(n.get("manager"), dict) and n["manager"].get("nickname")]
+    return " & ".join(dict.fromkeys(names))
+
+
 def parse_scoreboard(scoreboard_json, week: int):
     """
     Parse the league scoreboard into one dict per matchup:
       {week, matchup_index, team1, team1_key, team1_points,
-       team2, team2_key, team2_points, winner, status, is_playoffs}
+       team2, team2_key, team2_points, winner, status, is_playoffs,
+       team1_manager, team2_manager}
     winner is "" until the matchup is final.
     """
     try:
@@ -281,6 +289,7 @@ def parse_scoreboard(scoreboard_json, week: int):
                 "key": _team_field(team, "team_key", matchup_number),
                 "points": _team_points(team, name, matchup_number),
                 "projected": _team_projected(team),
+                "manager": _team_managers(team),
             })
         t1, t2 = parsed
         info = matchups[matchup_index]["matchup"]
@@ -301,6 +310,8 @@ def parse_scoreboard(scoreboard_json, week: int):
             "winner": records.winner(t1, t2, status),
             "status": status,
             "is_playoffs": is_playoffs,
+            "team1_manager": t1["manager"],
+            "team2_manager": t2["manager"],
         })
 
     return out
@@ -308,7 +319,8 @@ def parse_scoreboard(scoreboard_json, week: int):
 
 def write_matchups_csv(rows, out_path: str):
     fieldnames = ["week", "matchup_index", "team1", "team1_points", "team2", "team2_points", "winner",
-                  "team1_projected", "team2_projected", "status", "is_playoffs"]
+                  "team1_projected", "team2_projected", "status", "is_playoffs",
+                  "team1_key", "team2_key", "team1_manager", "team2_manager"]
     with open(out_path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fieldnames, extrasaction="ignore")
         w.writeheader()

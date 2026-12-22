@@ -3,7 +3,7 @@
 import csv
 import os
 
-from .config import data_path, load_settings, move_legacy_files
+from .config import ALL_TIME, data_path, load_settings, move_legacy_files
 
 # name -> (file, which refresh step writes it)
 DATASETS = {
@@ -26,9 +26,20 @@ DATASETS = {
     "data_checks": ("data_checks.csv", "checks"),
 }
 
+# The same for "All time" (season "all"), written by alltime.py from every season's CSVs.
+ALLTIME_DATASETS = {name: (f"{name}.csv", "alltime")
+                    for name in ("managers", "seasons", "records", "h2h", "players", "moves")}
+
+
+def tables(season=None):
+    return ALLTIME_DATASETS if season == ALL_TIME else DATASETS
+
+
 # Columns that look numeric but are labels, so they stay strings.
 TEXT_COLUMNS = {"player_key", "team_key", "player_id", "txn_id", "team_id", "date",
-                "game_status", "status_now", "injury_status", "absence_reason"}
+                "game_status", "status_now", "injury_status", "absence_reason",
+                "team1_key", "team2_key", "team1_manager", "team2_manager", "manager", "yahoo_name",
+                "opponent", "nemesis", "favorite_victim", "year", "years", "title_years", "last_place_years"}
 
 
 def _value(col, raw):
@@ -49,7 +60,7 @@ def migrate(settings=None):
 
 
 def read_rows(name, season=None):
-    path = data_path(DATASETS[name][0], season)
+    path = data_path(tables(season)[name][0], season)
     if not os.path.exists(path):
         return None
     with open(path, newline="", encoding="utf-8") as f:
@@ -59,7 +70,7 @@ def read_rows(name, season=None):
 def summary(season=None):
     season = season or load_settings()["season"]
     out = {}
-    for name, (fname, step) in DATASETS.items():
+    for name, (fname, step) in tables(season).items():
         path = data_path(fname, season)
         out[name] = {
             "step": step,
@@ -70,4 +81,4 @@ def summary(season=None):
 
 
 def has_data(season):
-    return any(os.path.exists(data_path(fname, season)) for fname, _step in DATASETS.values())
+    return any(os.path.exists(data_path(fname, season)) for fname, _step in tables(season).values())

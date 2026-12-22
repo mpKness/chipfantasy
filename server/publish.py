@@ -19,8 +19,9 @@ import threading
 import time
 
 from . import datasets
-from .config import (DATA_DIR, DEFAULTS, PUBLISH_DIR, ROOT, VIEWER_DIST, data_path, load_settings,
+from .config import (ALL_TIME, DATA_DIR, DEFAULTS, PUBLISH_DIR, ROOT, VIEWER_DIST, data_path, load_settings,
                      save_settings, seasons)
+from .refresh import alltime_stale, build_alltime
 
 WEB = os.path.join(ROOT, "web")
 STEPS = {
@@ -152,7 +153,7 @@ def stage(dest=PUBLISH_DIR, viewer_dist=VIEWER_DIST, settings=None):
     def write_season(year, out_dir):
         os.makedirs(out_dir, exist_ok=True)
         included = []
-        for name, (fname, _step) in datasets.DATASETS.items():
+        for name, (fname, _step) in datasets.tables(year).items():
             rows = datasets.read_rows(name, year)
             if rows is None:
                 continue
@@ -178,6 +179,13 @@ def stage(dest=PUBLISH_DIR, viewer_dist=VIEWER_DIST, settings=None):
         raise PublishError("There's no league data to publish yet. Click Refresh league data first.")
     included = write_season(current, data_dir) if datasets.has_data(current) else []
 
+    # All time, in data/all/.
+    alltime = None
+    if datasets.has_data(ALL_TIME):
+        names = write_season(ALL_TIME, os.path.join(data_dir, ALL_TIME))
+        summary = datasets.summary(ALL_TIME)
+        alltime = {"datasets": {n: {**summary[n], "file": datasets.ALLTIME_DATASETS[n][0]} for n in names}}
+
     # The season people see first: the current one, or the newest with data if it has none yet.
     default = current if included else published[0]["year"]
     first = next(p for p in published if p["year"] == default)
@@ -187,6 +195,7 @@ def stage(dest=PUBLISH_DIR, viewer_dist=VIEWER_DIST, settings=None):
         "season": default,
         "seasons": published,
         "datasets": first["datasets"],
+        "alltime": alltime,
     }
     with open(os.path.join(data_dir, "status.json"), "w", encoding="utf-8") as f:
         json.dump(status, f, indent=1)
@@ -365,12 +374,18 @@ class PublishJob:
             # 2. Stage site + data.
             i, t0 = 1, time.time()
             self._set_step(i, state="running")
+            if alltime_stale(settings):
+                problem = build_alltime(settings)
+                if problem:
+                    self._add(f"The all-time stats couldn't be updated: {problem}")
             included = stage(settings=settings)
             self._add("Including: " + ", ".join(f"{datasets.DATASETS[n][0]}" for n in included))
             others = sorted(y for y in os.listdir(os.path.join(PUBLISH_DIR, "data"))
                             if y.isdigit() and y != str(settings["season"]))
             if others:
                 self._add("Older seasons: " + ", ".join(others))
+            if os.path.isdir(os.path.join(PUBLISH_DIR, "data", ALL_TIME)):
+                self._add("All-time stats: yes")
             self._set_step(i, state="done", seconds=round(time.time() - t0))
 
             if settings.get("cf_method") == "github":

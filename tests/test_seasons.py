@@ -113,6 +113,9 @@ class SeasonDataTests(unittest.TestCase):
         self.assertEqual(states[:2], [("2024", "season", "failed"), ("2024", "draft", "skipped")])
         self.assertIn(("2026", "draft", "done"), states)
         self.assertTrue(snap["steps"][0]["label"].startswith("2024: "))
+        # All time comes once, at the very end (skipped here: no season wrote any matchups).
+        self.assertEqual(states[-1], ("all", "alltime", "skipped"))
+        self.assertEqual(sum(s[1] == "alltime" for s in states), 1)
 
     def test_api_reads_picked_season(self):
         self.write(os.path.join("seasons", "2024", "draft_grades.csv"), "rank,team\n1,Old Champs\n")
@@ -163,6 +166,54 @@ class SeasonDataTests(unittest.TestCase):
         self.assertEqual([s["year"] for s in status["seasons"]], ["2026", "2024"])
         self.assertEqual(status["seasons"][1]["league_id"], "111")
         self.assertEqual(list(status["datasets"]), ["draft_grades"])
+
+    def write_games(self, year, manager):
+        self.write(os.path.join("seasons", year, "matchups.csv"),
+                   "week,matchup_index,team1,team1_points,team2,team2_points,winner,status,is_playoffs,"
+                   "team1_key,team2_key,team1_manager,team2_manager\n"
+                   f"1,1,Cans,100,Dogs,90,Cans,final,0,1.l.1.t.1,1.l.1.t.2,{manager},Dee\n")
+
+    def test_all_time_and_name_corrections(self):
+        self.write_games("2024", "Al")
+        self.write_games("2026", "Alan")
+        self.write_games("2019", "Old")  # not in Settings, so it doesn't count
+        self.assertFalse(api.status()["alltime"])
+        self.assertTrue(refresh.alltime_stale())
+        self.assertEqual(api.update_alltime(only_if_stale=True), "")
+        self.assertFalse(refresh.alltime_stale())
+        self.assertTrue(api.status("all")["alltime"])
+        self.assertEqual({r["manager"] for r in api.data("managers", "all")}, {"Al", "Alan", "Dee"})
+        # Same person, two nicknames: correct the older one and the seasons join up.
+        api.set_manager(api.ManagerRequest(year="2024", team="1", manager=" Alan "))
+        alan = next(r for r in api.data("managers", "all") if r["manager"] == "Alan")
+        self.assertEqual((alan["seasons"], alan["wins"], alan["years"]), (2, 2, "2024, 2026"))
+        self.assertEqual(config.load_names(), {"2024": {"1": "Alan"}})
+        with self.assertRaises(HTTPException):  # Dee has the other team
+            api.set_manager(api.ManagerRequest(year="2024", team="1", manager="dee"))
+        with self.assertRaises(HTTPException):
+            api.set_manager(api.ManagerRequest(year="2024", team="9", manager="X"))
+        api.set_manager(api.ManagerRequest(year="2024", team="1"))
+        self.assertEqual(config.load_names(), {})
+        with self.assertRaises(HTTPException):
+            api.data("matchups", "all")  # season datasets aren't all-time ones
+        api.remove_season("2024")
+        self.assertEqual({r["years"] for r in api.data("managers", "all")}, {"2026"})
+
+    def test_publish_all_time(self):
+        self.write_games("2026", "Al")
+        api.update_alltime()
+        viewer = os.path.join(self.tmp, "viewer")
+        os.makedirs(viewer)
+        with open(os.path.join(viewer, "index.html"), "w") as f:
+            f.write("<html></html>")
+        config.save_name("2026", "1", "Cans", "Al")
+        dest = os.path.join(self.tmp, "out")
+        publish.stage(dest, viewer)
+        for name in datasets.ALLTIME_DATASETS:
+            self.assertTrue(os.path.exists(os.path.join(dest, "data", "all", f"{name}.json")), name)
+        with open(os.path.join(dest, "data", "status.json")) as f:
+            self.assertEqual(json.load(f)["alltime"]["datasets"]["managers"]["file"], "managers.csv")
+        self.assertFalse(os.path.exists(os.path.join(dest, "data", "managers.json")))
 
     def test_publish_past_season_only(self):
         viewer = os.path.join(self.tmp, "viewer")

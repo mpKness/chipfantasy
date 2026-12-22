@@ -280,6 +280,18 @@ def _parse_player_cell(td, pts_td=None, slot=""):
     }
 
 
+def _manager_name(link, team_re) -> str:
+    """The manager's Yahoo nickname under a team's name in the matchup header ("" if it isn't
+    there). Co-managers come out as "Ann & Bob"."""
+    for box in link.parents:
+        if len({m.group(1) for a in box.select("a[href]") if (m := team_re.search(a["href"]))}) > 1:
+            return ""  # this box holds both teams, so the name could be either's
+        names = [n for n in (_text(el) for el in box.select(".user-id")) if n]
+        if names:
+            return " & ".join(dict.fromkeys(names))
+    return ""
+
+
 def _parse_header(soup, league_id: str):
     header = soup.select_one("#matchup-header")
     if header is None:
@@ -290,7 +302,7 @@ def _parse_header(soup, league_id: str):
         m = team_re.search(a["href"])
         name = _text(a)
         if m and name and m.group(1) not in [t["id"] for t in teams]:
-            teams.append({"id": m.group(1), "name": name})
+            teams.append({"id": m.group(1), "name": name, "manager": _manager_name(a, team_re)})
     if len(teams) != 2:
         raise WebParseError(f"Expected 2 teams in the matchup header, found {len(teams)}.")
     scores = [_num(_text(td)) for td in header.select("td.Fz-xxl")]
@@ -407,6 +419,8 @@ def parse_matchup_page(html: str, league_id: str, week: int, game_key: str,
         "team2_projected": t2.get("projected"),
         "winner": records.winner(t1, t2, status),
         "status": status,
+        "team1_manager": t1["manager"],
+        "team2_manager": t2["manager"],
     }
     return matchup, player_rows
 
