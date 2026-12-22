@@ -67,7 +67,8 @@ class ApiProjectionTests(unittest.TestCase):
 
     def test_team_projected_points_from_scoreboard(self):
         def team(key, name, pts, proj):
-            return {"team": [[{"team_key": key}, {"name": name}],
+            return {"team": [[{"team_key": key}, {"name": name},
+                              {"managers": [{"manager": {"nickname": f"Mgr {key}"}}]}],
                              {"team_points": {"total": pts},
                               "team_projected_points": {"total": proj}}]}
         sb = {"fantasy_content": {"league": [{}, {"scoreboard": {"0": {"matchups": {
@@ -78,6 +79,7 @@ class ApiProjectionTests(unittest.TestCase):
         m = main.parse_scoreboard(sb, 1)[0]
         self.assertEqual((m["team1_projected"], m["team2_projected"]), (93.24, 111.15))
         self.assertEqual((m["status"], m["winner"]), ("final", "Brown Marks"))
+        self.assertEqual((m["team1_manager"], m["team2_manager"]), ("Mgr t.8", "Mgr t.1"))
 
         # Before kickoff Yahoo says preevent and both sides have 0: no winner, not a tie.
         info = sb["fantasy_content"]["league"][1]["scoreboard"]["0"]["matchups"]["0"]["matchup"]

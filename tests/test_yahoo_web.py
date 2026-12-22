@@ -49,6 +49,7 @@ class MatchupTests(unittest.TestCase):
             "team2": "Everyone is Dead", "team2_key": "470.l.199661.t.1", "team2_points": 97.16,
             "team2_projected": 111.15,
             "winner": "Brown Marks", "status": "final",
+            "team1_manager": "Michael", "team2_manager": "Charles",
         })
 
     def test_players(self):
@@ -80,6 +81,14 @@ class MatchupTests(unittest.TestCase):
         self.assertEqual((addison["roster_slot"], addison["was_starter"], addison["points"]),
                          ("BN", 0, 0.0))
 
+    def test_manager_names(self):
+        self.assertEqual((self.m["team1_manager"], self.m["team2_manager"]), ("Michael", "Charles"))
+
+    def test_manager_name_missing_is_blank(self):
+        html = fixture("matchup_week_1_8_vs_1.html").replace('<span class="user-id">Michael</span>', "")
+        m, _ = yw.parse_matchup_page(html, "199661", 1, "470", 1)
+        self.assertEqual((m["team1_manager"], m["team2_manager"]), ("", "Charles"))
+
     def test_header_missing_falls_back_to_total_row(self):
         html = fixture("matchup_week_1_8_vs_1.html").replace(
             '<td class="Fz-xxl Ta-end">103.50</td>', "").replace(
@@ -108,6 +117,7 @@ class PastSeasonMatchupTests(unittest.TestCase):
         self.assertEqual((self.m["team1"], self.m["team1_points"], self.m["team2"], self.m["team2_points"]),
                          ("Team Five", 103.78, "Team Four", 128.8))
         self.assertEqual(self.m["winner"], "Team Four")
+        self.assertEqual((self.m["team1_manager"], self.m["team2_manager"]), ("Manager Five", "Manager Four"))
 
     def test_every_player_is_read(self):
         self.assertEqual(len(self.rows), 10)

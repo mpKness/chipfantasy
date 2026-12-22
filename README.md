@@ -250,6 +250,30 @@ How it's worked out:
 
 Without the luck CSV only the points-for ranking is filled in. Options: `--league-id`, `--matchups-csv`, `--luck-csv`, `--playoff-teams` (default 6), `--tiebreak` (`h2h` or `points`), `--playoff-start-week` (default 15, same as `main.py`), `--bracket-out`, `--whatif-out`.
 
+### All-time stats
+
+Adds up every season you've pulled, by manager. It reads the season folders the web app's refresh fills (`app_data/seasons/<year>/`), never Yahoo, and the refresh runs it once at the end. In the app, pick **All time** in the season picker.
+
+```
+python alltime.py
+python alltime.py --years 2024,2025,2026
+```
+
+It writes to `app_data/alltime/`:
+
+- `managers.csv`: one row per manager. Titles, runner-ups, playoff trips and last places (with their years), career record, `win_pct`, points, playoff record, career `luck`, `wins_left_on_bench`, `worst_manager_awards` (seasons finished as worst manager) and `worst_manager_rank` (1 = most wins left on the bench over all seasons), `heartbreak_losses` (by under 5 points), the best score that still lost, `nemesis` and `favorite_victim`.
+- `seasons.csv`: one row per manager per season, with the team name, record, seed, result, and how the team was matched to the manager (`yahoo_name`, `matched_by`, `check`).
+- `records.csv`: the record book, top 10 in each category (highest and lowest score, blowouts, closest games, streaks, best and worst seasons and so on).
+- `h2h.csv`: every manager's record against every other manager, with the playoff games also counted apart.
+- `players.csv`: points each player started for each manager over the years, and how many seasons the manager rostered him. Each manager's top 15, plus everyone kept for more than one season.
+- `moves.csv`: top 10 draft steals, draft busts, pickups and trades of all time, from the scores in `draft.py` and `transactions.py`.
+
+**Who's who.** Team names change from year to year, so stats follow the manager's Yahoo name, which `main.py` saves at the end of the matchups CSV (`team1_manager`, `team2_manager`, next to `team1_key`, `team2_key`). A season pulled before those columns existed has no names: refresh it once to fill them in. Until then its teams are matched to whoever used the same team name in another season, or stand alone. If two teams share a Yahoo name in one season, the team name is added to tell them apart. You can correct any of it on the **Managers** tab (two seasons with the same name count as one person). Corrections are saved in `app_data/managers.json` and win over Yahoo.
+
+**What counts.** Final regular-season games, and playoff games between teams still in the running for the title. Consolation and placement games count nowhere. Career records are regular season only, with the playoff record next to them; the record book, streaks, heartbreaks and head-to-head include playoffs. A tie in a playoff game goes to the team that went through. Last place is the bottom seed after the regular season. A streak carries over from one season to the next, but not over a season the manager isn't in. Playoff trips, last places and best and worst seasons wait until a season's playoff weeks have been pulled.
+
+Options: `--seasons-dir`, `--years`, `--names-file`, `--out-dir`, and a flag per file (`--managers-out`, `--seasons-out`, `--records-out`, `--h2h-out`, `--players-out`, `--moves-out`).
+
 ### Data check
 
 Looks for anything in the matchups and players CSVs that doesn't add up. It only reads the CSVs (no Yahoo), and the web app runs it after every refresh (the **Data check** tab).
@@ -288,7 +312,7 @@ The first run builds the site (about a minute), then opens http://localhost:8000
 Using it:
 
 1. Open **Settings**, paste your Yahoo cookie (same steps as web mode above) and click **Save cookie**. It checks the cookie with Yahoo right away, and saves it to `yahoo_cookie.txt`, so the command-line scripts use it too.
-2. Click **Refresh league data**, pick what to pull and click **Start refresh**. It runs the same commands as above (`main.py --season --source web`, `draft.py`, `transactions.py`, then `insights.py`, `playoffs.py` and `validate.py`) and shows their output as they go. The season pull takes a few minutes. You can close the panel and keep browsing; the tabs update when it finishes.
+2. Click **Refresh league data**, pick what to pull and click **Start refresh**. It runs the same commands as above (`main.py --season --source web`, `draft.py`, `transactions.py`, then `insights.py`, `playoffs.py` and `validate.py`, and `alltime.py` at the very end) and shows their output as they go. The season pull takes a few minutes. You can close the panel and keep browsing; the tabs update when it finishes.
 3. If the cookie has expired, the refresh stops and the app tells you to paste a new one.
 
 The data is saved in `app_data/seasons/<year>/` (gitignored), so the app opens instantly next time and only goes to Yahoo when you click Refresh. Each table has a **Download CSV** link. (Files left straight in `app_data/` by older versions move into the current season's folder the first time the app starts.)
@@ -297,13 +321,15 @@ The data is saved in `app_data/seasons/<year>/` (gitignored), so the app opens i
 
 The **Season** picker at the top switches every tab to another season; the current season is the default, and a link with `?season=2024` opens straight on that season. To pull an old season, click **Refresh league data** and paste the league's Yahoo address for that year under **Seasons** (for example `https://football.fantasysports.yahoo.com/2025/f1/418123`, which any page of that season's league shows; each season of the league has its own league ID), or type the year and league ID, and click **Add**. Tick every season you want and click **Refresh**: they run one after another, oldest first, each with its own league ID and `--year`, and a failure in one season skips the rest of that season but carries on with the next. **Settings → Seasons** lists the same seasons, where you can also change the week a season's playoffs started (15 lately; before 2021 the NFL season was a week shorter). When the league renews for a new year, change the current season's year and league ID in Settings; the old season stays in the picker with its data. Removing a past season only takes it out of the picker; its files stay in `app_data/seasons/<year>/`.
 
+**All time**, at the bottom of the picker, swaps the tabs for a separate set covering every season in the picker that has data: **Trophy case**, **Record book**, **Rivalries**, **Luck & shame**, **Legends & moves** and **Managers** (see [All-time stats](#all-time-stats)). A link with `?season=all` opens it.
+
 After pulling new code, run `python app.py --rebuild` once so the site picks up the changes. Other options: `--port 8001`, `--no-browser`.
 
 To work on the site itself: run `python app.py --api-only` in one terminal and `npm run dev` in `web/` in another, then open http://localhost:5173 (it reloads as you edit). The site is React + TypeScript (Vite) in `web/src/`, one file per tab in `web/src/tabs/`. The backend is FastAPI in `server/`.
 
 ### Publish to the web (Cloudflare Pages)
 
-The app can put a read-only copy of these tabs online for the league, for free, on Cloudflare Pages, e.g. at `fantasy.michaelkness.com`. Pulling data still happens on your computer: click **Refresh league data**, then **Publish to web**. Publish uploads the built site plus the latest CSVs (as JSON for the pages and the raw CSVs for downloading). The published site has no Refresh button or Settings tab, and every table keeps its **Download CSV** link, with links to the raw files at the bottom of each page. Every season with data goes up (in `data/<year>/`, with the current season also in `data/` itself), so the published site has the same season picker. Your Yahoo cookie, `app_data/settings.json` and the Cloudflare token are never uploaded.
+The app can put a read-only copy of these tabs online for the league, for free, on Cloudflare Pages, e.g. at `fantasy.michaelkness.com`. Pulling data still happens on your computer: click **Refresh league data**, then **Publish to web**. Publish uploads the built site plus the latest CSVs (as JSON for the pages and the raw CSVs for downloading). The published site has no Refresh button or Settings tab, and every table keeps its **Download CSV** link, with links to the raw files at the bottom of each page. Every season with data goes up (in `data/<year>/`, with the current season also in `data/` itself), so the published site has the same season picker, **All time** included (in `data/all/`; managers show under the names on the Managers tab). Your Yahoo cookie, `app_data/settings.json` and the Cloudflare token are never uploaded.
 
 One-time setup (the same steps are on the Settings tab):
 

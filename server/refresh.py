@@ -2,7 +2,8 @@
 
 Each step is the same command you'd type by hand (main.py --season --source web,
 draft.py, transactions.py), writing its CSVs into app_data/seasons/<year>/. Every refresh ends
-with insights.py, playoffs.py and validate.py, which only read those CSVs (no Yahoo). The output of the
+with insights.py, playoffs.py and validate.py, then alltime.py over every season; those only
+read the CSVs (no Yahoo). The output of the
 scripts is kept as a log the web page shows while it runs.
 """
 
@@ -13,7 +14,7 @@ import threading
 import time
 
 from . import datasets
-from .config import DEFAULTS, ROOT, cookie_path, load_settings, season_dir
+from .config import ALL_TIME, DEFAULTS, ROOT, cookie_path, load_settings, names_path, season_dir
 from .config import data_path as _data_path
 from .config import seasons as all_seasons
 
@@ -24,10 +25,13 @@ STEPS = {
     "insights": "Luck, lineups, trades and season recaps (from the files above, no Yahoo)",
     "playoffs": "Playoff bracket and what-if seeding (from the files above, no Yahoo)",
     "checks": "Data check (reads the files above, no Yahoo)",
+    "alltime": "All-time stats (from every season's files, no Yahoo)",
 }
 STEP_ORDER = ["season", "draft", "transactions"]
 # Runs after any refresh; not offered as its own checkbox.
 AUTO_STEPS = ["insights", "playoffs", "checks"]
+# Runs once at the very end, over every season with data.
+FINAL_STEP = "alltime"
 LOGIN_HINT = "cookie is missing or expired"
 MAX_LOG = 3000
 
@@ -37,6 +41,13 @@ def step_command(step, settings, season=None):
     season has its own league ID and its own folder, app_data/seasons/<year>/."""
     settings = {**DEFAULTS, **settings}
     known = all_seasons(settings)
+    if step == FINAL_STEP:
+        return [sys.executable, "-u", "alltime.py",
+                "--seasons-dir", os.path.dirname(season_dir("0")),
+                "--years", ",".join(y for y in known if datasets.has_data(y)),
+                "--names-file", names_path()] + [
+            arg for name, (fname, _step) in datasets.ALLTIME_DATASETS.items()
+            for arg in (f"--{name}-out", _data_path(fname, ALL_TIME))]
     season = str(season or settings["season"])
     if season not in known:
         raise ValueError(f"Season {season} isn't set up. Add its league ID under Settings > Seasons.")
@@ -93,6 +104,28 @@ def step_command(step, settings, season=None):
     raise ValueError(step)
 
 
+def build_alltime(settings=None):
+    """Redo the all-time CSVs now, outside a refresh: after an update, a name correction or a
+    change to the list of seasons. Returns "" or what went wrong. Takes about a second."""
+    settings = settings or load_settings()
+    if not any(os.path.exists(_data_path("matchups.csv", y)) for y in all_seasons(settings)):
+        return ""
+    r = subprocess.run(step_command(FINAL_STEP, settings), cwd=ROOT, capture_output=True, text=True,
+                       encoding="utf-8", errors="replace", env=dict(os.environ, PYTHONIOENCODING="utf-8"))
+    return "" if r.returncode == 0 else (r.stderr or r.stdout).strip()[-500:]
+
+
+def alltime_stale(settings=None):
+    """True when a season's files, a name correction or alltime.py is newer than the all-time CSVs."""
+    outs = [_data_path(f, ALL_TIME) for f, _step in datasets.ALLTIME_DATASETS.values()]
+    if not all(os.path.exists(p) for p in outs):
+        return True
+    built = min(os.path.getmtime(p) for p in outs)
+    inputs = [os.path.join(ROOT, "alltime.py"), names_path()] + [
+        _data_path(f, y) for y in all_seasons(settings) for f, _step in datasets.DATASETS.values()]
+    return any(os.path.getmtime(p) > built for p in inputs if os.path.exists(p))
+
+
 class RefreshJob:
     def __init__(self):
         self.lock = threading.Lock()
@@ -141,6 +174,8 @@ class RefreshJob:
             self.steps = [{"id": s, "season": year, "state": "waiting", "seconds": None,
                            "label": f"{year}: {STEPS[s]}" if multi else STEPS[s]}
                           for year in picked for s in steps + AUTO_STEPS]
+            self.steps.append({"id": FINAL_STEP, "season": ALL_TIME, "state": "waiting", "seconds": None,
+                               "label": STEPS[FINAL_STEP]})
             self.log = []
             self.started = time.time()
             self.finished = None
@@ -194,7 +229,11 @@ class RefreshJob:
             if season in failed_seasons:
                 continue  # left "waiting", which _finish shows as skipped
             os.makedirs(season_dir(season), exist_ok=True)
-            label = f"{season}: {STEPS[step]}" if multi else STEPS[step]
+            label = f"{season}: {STEPS[step]}" if multi and step != FINAL_STEP else STEPS[step]
+            if step == FINAL_STEP and not any(os.path.exists(_data_path("matchups.csv", y))
+                                              for y in all_seasons(settings)):
+                self._set_step(i, state="skipped")
+                continue
             if step in AUTO_STEPS and not (os.path.exists(data_path("matchups.csv"))
                                            and os.path.exists(data_path("players.csv"))):
                 self._set_step(i, state="skipped")
@@ -240,7 +279,7 @@ class RefreshJob:
                     self._set_step(i, state="warning", seconds=secs)
                     warnings.append(f"The data check found problems in {season}; see the Data check tab.")
                     continue
-                if step in AUTO_STEPS:
+                if step in AUTO_STEPS or step == FINAL_STEP:
                     self._set_step(i, state="warning", seconds=secs)
                     warnings.append(f"{label} didn't finish; see the log.")
                     continue

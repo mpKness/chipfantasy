@@ -83,13 +83,45 @@ def seasons(settings: dict = None) -> dict:
     return dict(sorted(out.items(), key=lambda kv: kv[0], reverse=True))
 
 
+# "All time" in the season picker: its CSVs (alltime.py) sit in app_data/alltime/.
+ALL_TIME = "all"
+
+
 def season_dir(season) -> str:
+    if season == ALL_TIME:
+        return os.path.join(DATA_DIR, "alltime")
     return os.path.join(DATA_DIR, "seasons", str(season))
 
 
 def data_path(name: str, season=None) -> str:
     """Where a season's CSV lives: app_data/seasons/<year>/<name>. No season means the current one."""
     return os.path.join(season_dir(season or load_settings()["season"]), name)
+
+
+def names_path() -> str:
+    """Corrections to who managed which team: {"2025": {"<team id or name>": "Mike"}}."""
+    return os.path.join(DATA_DIR, "managers.json")
+
+
+def load_names() -> dict:
+    if not os.path.exists(names_path()):
+        return {}
+    with open(names_path(), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def save_name(year: str, team_id: str, team_name: str, manager: str):
+    """Say who managed a team that season; a blank manager goes back to Yahoo's name. Saved by
+    team id when it's known, since the name can still change during the season."""
+    names = load_names()
+    fixes = names.setdefault(str(year), {})
+    fixes.pop(team_id, None)
+    fixes.pop(team_name, None)
+    if manager:
+        fixes[team_id or team_name] = manager
+    os.makedirs(DATA_DIR, exist_ok=True)
+    with open(names_path(), "w", encoding="utf-8") as f:
+        json.dump({y: teams for y, teams in names.items() if teams}, f, indent=2, ensure_ascii=False)
 
 
 def pin_season():

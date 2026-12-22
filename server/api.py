@@ -11,9 +11,9 @@ from pydantic import BaseModel
 
 from . import datasets
 from . import publish as publisher
-from .config import (DEFAULT_PLAYOFF_START_WEEK, WEB_DIST, cookie_path, default_season, load_settings,
-                     pin_season, save_settings, seasons)
-from .refresh import JOB, STEP_ORDER, STEPS
+from .config import (ALL_TIME, DEFAULT_PLAYOFF_START_WEEK, WEB_DIST, cookie_path, default_season,
+                     load_settings, pin_season, save_name, save_settings, seasons)
+from .refresh import JOB, STEP_ORDER, STEPS, alltime_stale, build_alltime
 
 
 @asynccontextmanager
@@ -23,18 +23,35 @@ async def lifespan(_app):
         datasets.migrate()  # CSVs from before seasons move into app_data/seasons/<current year>/
     except OSError as e:
         print(f"Note: couldn't move the old data files into a season folder: {e}")
+    update_alltime(only_if_stale=True)
     yield
 
 
 app = FastAPI(title="Chip Fantasy", lifespan=lifespan)
 
 
+def update_alltime(only_if_stale=False):
+    """Rebuild the all-time CSVs, unless a refresh is running (it rebuilds them at the end).
+    Never raises: every other tab works without them. Returns "" or what went wrong."""
+    if JOB.snapshot(since=10**9)["state"] == "running" or (only_if_stale and not alltime_stale()):
+        return ""
+    try:
+        problem = build_alltime()
+    except OSError as e:
+        problem = str(e)
+    if problem:
+        print(f"Note: couldn't work out the all-time stats: {problem}")
+    return problem
+
+
 def pick_season(season, settings=None):
-    """The season asked for (default: the current one). Only seasons set up in Settings are
-    allowed, which also keeps the value safe to use in a file path."""
+    """The season asked for (default: the current one), or "all" for all time. Otherwise only
+    seasons set up in Settings are allowed, which also keeps the value safe to use in a file path."""
     s = settings or load_settings()
     if not season:
         return str(s["season"])
+    if season == ALL_TIME:
+        return season
     if season not in seasons(s):
         raise HTTPException(404, f"Season {season} isn't set up. Add it under Settings > Seasons.")
     return season
@@ -52,6 +69,7 @@ def status(season: str = None):
         "season": str(s["season"]),
         "seasons": [{"year": year, **info, "has_data": datasets.has_data(year)}
                     for year, info in seasons(s).items()],
+        "alltime": datasets.has_data(ALL_TIME),
         "cookie": {
             "set": os.path.exists(path),
             "updated": os.path.getmtime(path) if os.path.exists(path) else None,
@@ -81,13 +99,46 @@ def publish_info(s):
 
 @app.get("/api/data/{name}")
 def data(name: str, season: str = None):
-    if name not in datasets.DATASETS:
-        raise HTTPException(404, f"Unknown dataset {name}")
     season = pick_season(season)
+    if name not in datasets.tables(season):
+        raise HTTPException(404, f"Unknown dataset {name}")
     rows = datasets.read_rows(name, season)
+    if rows is None and season == ALL_TIME:
+        raise HTTPException(404, "No data yet. Refresh a season first.")
     if rows is None:
         raise HTTPException(404, f"No {season} data yet. Click Refresh league data.")
     return rows
+
+
+# ---------- All time ----------
+
+class ManagerRequest(BaseModel):
+    year: str
+    team: str           # the team's id that season, or its name when the id isn't known
+    manager: str = ""   # blank goes back to Yahoo's name
+
+
+@app.post("/api/managers")
+def set_manager(req: ManagerRequest):
+    """Correct who managed a team in a season, then redo the all-time stats."""
+    if JOB.snapshot(since=10**9)["state"] == "running":
+        raise HTTPException(409, "Wait for the refresh to finish, then change names.")
+    if req.year not in seasons():
+        raise HTTPException(404, f"Season {req.year} isn't set up.")
+    rows = [r for r in datasets.read_rows("seasons", ALL_TIME) or [] if r["year"] == req.year]
+    mine = next((r for r in rows if req.team in (r["team_id"], str(r["team_name"]))), None)
+    if mine is None:
+        raise HTTPException(404, f"No team {req.team} in {req.year}.")
+    manager = " ".join(req.manager.split())
+    if len(manager) > 60:
+        raise HTTPException(400, "That name is too long.")
+    if manager and any(r is not mine and str(r["manager"]).casefold() == manager.casefold() for r in rows):
+        raise HTTPException(400, f"{manager} already has another team in {req.year}. Change that one first.")
+    save_name(req.year, mine["team_id"] or "", str(mine["team_name"]), manager)
+    problem = update_alltime()
+    if problem:
+        raise HTTPException(500, f"Saved, but the all-time stats couldn't be redone: {problem}")
+    return datasets.read_rows("seasons", ALL_TIME)
 
 
 # ---------- Refresh ----------
@@ -228,6 +279,7 @@ def update_settings(req: SettingsRequest):
         past.pop(year, None)
         updates.update({"season": year, "past_seasons": past})
     save_settings(updates)
+    update_alltime()
     return status()
 
 
@@ -242,6 +294,7 @@ def save_season(req: SeasonRequest):
     past[year] = {"league_id": _league_id(req.league_id),
                   "playoff_start_week": _playoff_week(req.playoff_start_week)}
     save_settings({"past_seasons": past})
+    update_alltime()  # its files may still be here from before
     return status()
 
 
@@ -253,6 +306,7 @@ def remove_season(year: str):
     if past.pop(year, None) is None:
         raise HTTPException(404, f"No past season {year}.")
     save_settings({"past_seasons": past})
+    update_alltime()
     return status()
 
 
